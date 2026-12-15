@@ -25,16 +25,16 @@ export function WinterCoursePage({ language }: { language: Language }) {
   return (
     <div className={`${site.page} ${styles.course}`} lang={en ? "en" : "zh-CN"}>
       <header className={site.header}>
-        <div className={`${site.wrap} ${site.nav}`}>
-          <a className={site.brand} href={path("/")}>
+        <div className={`${site.wrap} ${site.nav} ${styles.headerNav}`}>
+          <a className={site.brand} href={path("/")} aria-label={t.nav.siteName}>
             <BrandMark className={site.brandMark} />
-            <span className={`${site.brandText} ${en ? site.brandTextEn : ""}`}>{t.nav.siteName}</span>
+            <span className={`${site.brandText} ${en ? site.brandTextEn : styles.compactWordmark}`}>{t.nav.siteName}</span>
           </a>
-          <nav className={site.navLinks} aria-label={en ? "Main navigation" : "站点导航"}>
+          <nav className={`${site.navLinks} ${styles.headerLinks}`} aria-label={en ? "Main navigation" : "站点导航"}>
             {siteLinks.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
           </nav>
           <div className={site.langSlot}><LanguageSwitcher /></div>
-          <JoinCta src="course-nav" label={t.home.hero.joinCta} small />
+          <JoinCta src="course-nav" label={t.home.hero.joinCta} className={styles.navJoin} small />
         </div>
         <nav className={`${site.wrap} ${site.mobileNav}`} aria-label={en ? "Main navigation" : "站点导航"}>
           {siteLinks.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
@@ -73,10 +73,20 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
           </div>
+          <nav className={styles.trackChooser} aria-label={c.trackNavLabel}>
+            <ul role="list">
+              {c.track.map((track) => (
+                <li key={track.id}>
+                  <a href={`#${track.id}`}>{track.name}</a>
+                  <p>{track.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <div className={styles.tracks}>
             {c.track.map((track) => (
-              <section className={styles.track} key={track.name}>
-                <header><h3>{track.name}</h3><p>{track.fit}</p></header>
+              <section className={styles.track} key={track.id} id={track.id} aria-labelledby={`${track.id}-title`}>
+                <header><h3 id={`${track.id}-title`}>{track.name}<span className={styles.trackDetail}>{en ? " syllabus" : "课纲"}</span></h3><p>{track.fit}</p></header>
                 <ol className={styles.weekList}>
                   {track.weeks.map(([title, body], i) => (
                     <li key={title}>
@@ -152,7 +162,12 @@ export function WinterCoursePage({ language }: { language: Language }) {
                 </li>
               ))}
             </ol>
-            <a className={styles.jumpLink} href="#course-form">{en ? "Back to application link" : "返回报名入口"}</a>
+            <div className={styles.closingAction}>
+              <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
+              <p className={styles.closingDeadline}>
+                {c.deadlineLabel}{en ? ": " : "："}<time dateTime={COURSE_DEADLINE}>{c.deadline}</time>{" "}<span>{c.timeZone}</span>
+              </p>
+            </div>
           </div>
         </section>
       </main>

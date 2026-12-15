@@ -29,9 +29,12 @@ export const winterCourse = {
     places: "每方向约 20 人",
     study: "两条学习方向",
     studyIntro: "选择一个方向参加六周研讨。技术方向把国内模型评测案例带进课堂；治理方向结合国内技术标准和监管实践，比较不同制度的做法。",
+    trackNavLabel: "比较学习方向",
     track: [
       {
+        id: "track-technical",
         name: "技术安全",
+        summary: "适合有机器学习、计算机或数学基础的读者。学习模型评测、对齐与可解释性。",
         fit: "适合有机器学习、计算机或数学基础，希望参与 AI 安全研究和工程实践的读者。",
         weeks: [
           ["AI 安全的技术挑战", "了解对齐、评测、可解释性和控制分别在解决什么问题。"],
@@ -43,7 +46,9 @@ export const winterCourse = {
         ],
       },
       {
+        id: "track-governance",
         name: "前沿治理",
+        summary: "适合关注前沿 AI 风险的读者。比较技术标准、监管实践与治理方案。",
         fit: "适合关注前沿 AI 风险的读者，也欢迎有政策、法律、公共事务或投资背景的从业者。",
         weeks: [
           ["前沿 AI 发展到了哪里", "阅读能力声明与评测报告，区分已有证据、预测和未解问题。"],
@@ -108,18 +113,21 @@ export const winterCourse = {
     glance: "Course at a glance",
     startLabel: "First session",
     starts: winterCourseBrief.en.starts,
-    deadlineLabel: "Application deadline",
+    deadlineLabel: "Deadline",
     deadline: winterCourseBrief.en.deadline,
     timeZone: winterCourseBrief.en.timeZone,
     formatLabel: "Format",
     format: "Six weeks · Online on weekends",
-    placesLabel: "Planned group size",
+    placesLabel: "Group size",
     places: "Around 20 participants per track",
     study: "Choose your track",
     studyIntro: "Join one track for the six weeks. The technical track studies evaluations of models developed in China. The governance track compares approaches across jurisdictions alongside Chinese technical standards and regulatory practice.",
+    trackNavLabel: "Compare tracks",
     track: [
       {
+        id: "track-technical",
         name: "Technical AI Safety",
+        summary: "For readers with an ML, computing or maths background. Study model evaluation, alignment and interpretability.",
         fit: "For readers with a background in machine learning, computer science or mathematics who want to work on AI safety research or engineering.",
         weeks: [
           ["Technical challenges in AI safety", "Learn what alignment, evaluation, interpretability and control each aim to address."],
@@ -131,7 +139,9 @@ export const winterCourse = {
         ],
       },
       {
+        id: "track-governance",
         name: "Frontier AI Governance",
+        summary: "For readers interested in frontier AI risk. Compare technical standards, regulatory practice and governance tools.",
         fit: "For readers interested in frontier AI risk, including people working in policy, law, public affairs or investment.",
         weeks: [
           ["Where frontier AI stands", "Read capability claims and evaluations to separate evidence, forecasts and open questions."],
