@@ -308,9 +308,9 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: '前沿 AI 安全课程',
-            body: 'BlueDot Impact 课程的中文版，覆盖 AGI 战略、技术安全与前沿治理，六周研讨式共学。',
-            link: '课程介绍',
-            url: 'https://mp.weixin.qq.com/s/Eca3ROQZ4_1ub1x4Nzl_vA',
+            body: '2026 冬季课程设技术安全和前沿治理两个方向，六周中文小班研讨。',
+            link: '查看冬季课程',
+            url: '/course',
           },
           {
             no: '02',
@@ -390,8 +390,8 @@ export const translations: Record<Language, Translations> = {
             {
               name: '前沿 AI 安全课程（中文）',
               kind: '本社课程',
-              note: 'BlueDot Impact 课程的中文版，六周研讨式共学，覆盖 AGI 战略、技术安全与前沿治理。',
-              url: 'https://mp.weixin.qq.com/s/Eca3ROQZ4_1ub1x4Nzl_vA',
+              note: '六周中文小班研讨，设技术安全和前沿治理两个方向。',
+              url: '/course',
             },
             {
               name: 'BlueDot Impact · Technical AI Safety',
@@ -716,9 +716,9 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: 'Frontier AI safety course',
-            body: 'The Chinese edition of BlueDot Impact’s course: AGI strategy, technical safety and frontier governance, in six weeks of seminars.',
-            link: 'About the course',
-            url: 'https://mp.weixin.qq.com/s/Eca3ROQZ4_1ub1x4Nzl_vA',
+            body: 'A six-week course taught in Chinese, with tracks in technical AI safety and frontier AI governance.',
+            link: 'View winter course',
+            url: '/course',
           },
           {
             no: '02',
@@ -798,8 +798,8 @@ export const translations: Record<Language, Translations> = {
             {
               name: 'Frontier AI Safety Course (Chinese)',
               kind: 'Our own course',
-              note: 'The Chinese edition of the BlueDot Impact curriculum: six weeks of seminar-style co-learning across AGI strategy, technical safety and frontier governance.',
-              url: 'https://mp.weixin.qq.com/s/Eca3ROQZ4_1ub1x4Nzl_vA',
+              note: 'Six weeks of small-group seminars in Chinese, with technical safety and frontier AI governance tracks.',
+              url: '/course',
             },
             {
               name: 'BlueDot Impact · Technical AI Safety',

@@ -154,7 +154,7 @@ export default function HomePage() {
                   <p>{item.body}</p>
                   <a
                     className={styles.trackLink}
-                    href={item.url}
+                    href={item.url.startsWith("/") ? localePath(language, item.url) : item.url}
                     {...(item.url.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}

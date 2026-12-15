@@ -23,12 +23,11 @@ export default function ResourcesPage() {
         <div key={row.url} className={styles.rRow}>
           <a
             className={styles.rName}
-            href={row.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={row.url.startsWith("/") ? localePath(language, row.url) : row.url}
+            {...(row.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
           >
             {row.name}
-            <span aria-hidden="true"> ↗</span>
+            <span aria-hidden="true"> {row.url.startsWith("/") ? "→" : "↗"}</span>
           </a>
           <span className={styles.rKind}>{row.kind}</span>
           <span className={styles.rNote}>{row.note}</span>

@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site'
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL
 
-  const routes = ['/', '/about', '/resources']
+  const routes = ['/', '/about', '/resources', '/course']
 
   return routes.flatMap((route) => {
     const zh = `${baseUrl}${route === '/' ? '' : route}`

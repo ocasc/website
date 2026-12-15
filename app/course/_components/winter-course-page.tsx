@@ -1,0 +1,144 @@
+import { BrandMark } from "@/components/brand-mark";
+import { IcpNotice } from "@/components/icp-notice";
+import { JoinCta } from "@/components/join-cta";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { type Language, translations } from "@/lib/i18n";
+import { localePath } from "@/lib/locale";
+import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
+import { COURSE_DEADLINE, COURSE_FORM, COURSE_START, winterCourse } from "@/lib/winter-course";
+import site from "../../page.module.css";
+import styles from "../course.module.css";
+
+export function WinterCoursePage({ language }: { language: Language }) {
+  const t = translations[language];
+  const c = winterCourse[language];
+  const en = language === "en";
+  const path = (href: string) => localePath(language, href);
+  const siteLinks = [
+    [path("/#events"), t.nav.events],
+    [path("/resources"), t.nav.resources],
+    [path("/about"), t.nav.about],
+  ];
+  const sections = [["syllabus", c.study], ["format", c.learning], ["apply", c.application]];
+
+  return (
+    <div className={`${site.page} ${styles.course}`} lang={en ? "en" : "zh-CN"}>
+      <header className={site.header}>
+        <div className={`${site.wrap} ${site.nav}`}>
+          <a className={site.brand} href={path("/")}>
+            <BrandMark className={site.brandMark} />
+            <span className={`${site.brandText} ${en ? site.brandTextEn : ""}`}>{t.nav.siteName}</span>
+          </a>
+          <nav className={site.navLinks} aria-label={en ? "Main navigation" : "站点导航"}>
+            {siteLinks.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
+          </nav>
+          <div className={site.langSlot}><LanguageSwitcher /></div>
+          <JoinCta src="course-nav" label={t.home.hero.joinCta} small />
+        </div>
+        <nav className={`${site.wrap} ${site.mobileNav}`} aria-label={en ? "Main navigation" : "站点导航"}>
+          {siteLinks.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
+        </nav>
+      </header>
+
+      <main className={site.wrap} id="course-main">
+        <div className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <p className={styles.season}>{c.season}</p>
+            <h1 className={en ? styles.titleEn : styles.title}>{c.title}</h1>
+            <p className={styles.lede}>{c.intro}</p>
+            <div className={styles.actions}>
+              <a id="course-form" className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
+              <a className={styles.jumpLink} href="#syllabus">{c.syllabusLink}</a>
+            </div>
+            <p className={styles.platform}>{c.applyPlatform}</p>
+          </div>
+          <aside className={styles.facts} aria-labelledby="course-glance">
+            <h2 id="course-glance">{c.glance}</h2>
+            <dl>
+              <div><dt>{c.startLabel}</dt><dd><time dateTime={COURSE_START}>{c.starts}</time></dd></div>
+              <div><dt>{c.deadlineLabel}</dt><dd><time dateTime={COURSE_DEADLINE}>{c.deadline}</time><small>{c.timeZone}</small></dd></div>
+              <div><dt>{c.formatLabel}</dt><dd>{c.format}</dd></div>
+              <div><dt>{c.placesLabel}</dt><dd>{c.places}</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <nav className={styles.sections} aria-label={c.navLabel}>
+          {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </nav>
+
+        <section className={styles.section} id="syllabus" aria-labelledby="syllabus-title">
+          <div className={styles.sectionIntro}>
+            <h2 id="syllabus-title">{c.study}</h2>
+            <p>{c.studyIntro}</p>
+          </div>
+          <div className={styles.tracks}>
+            {c.track.map((track) => (
+              <section className={styles.track} key={track.name}>
+                <header><h3>{track.name}</h3><p>{track.fit}</p></header>
+                <ol className={styles.weekList}>
+                  {track.weeks.map(([title, body], i) => (
+                    <li key={title}>
+                      <span aria-hidden="true" className={styles.week}>{String(i + 1).padStart(2, "0")}</span>
+                      <div><h4>{title}</h4><p>{body}</p></div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.editorial}`} id="format" aria-labelledby="format-title">
+          <h2 id="format-title">{c.learning}</h2>
+          <div className={styles.rows}>
+            {c.learningItems.map(({ title, body }) => (
+              <div className={styles.row} key={title}><h3>{title}</h3><p>{body}</p></div>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.editorial}`} aria-labelledby="finish-title">
+          <h2 id="finish-title">{c.finish}</h2>
+          <div>
+            <p className={styles.prose}>{c.finishIntro}</p>
+            <div className={styles.rows}>
+              {c.finishItems.map(({ title, body }) => (
+                <div className={styles.row} key={title}><h3>{title}</h3><p>{body}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.editorial}`} aria-labelledby="background-title">
+          <h2 id="background-title">{c.background}</h2>
+          <p className={styles.prose}>{c.backgroundText}</p>
+        </section>
+
+        <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
+          <h2 id="apply-title">{c.application}</h2>
+          <div>
+            <p className={styles.prose}>{c.applicationIntro}</p>
+            <ol className={styles.steps}>
+              {c.applicationSteps.map(({ title, body }, i) => (
+                <li className={styles.row} key={title}>
+                  <span className={styles.week} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div><h3>{title}</h3><p>{body}</p></div>
+                </li>
+              ))}
+            </ol>
+            <a className={styles.jumpLink} href="#course-form">{en ? "Back to application link" : "返回报名入口"}</a>
+          </div>
+        </section>
+      </main>
+
+      <footer className={`${site.wrap} ${styles.footer}`}>
+        <div><strong>{t.nav.siteName}</strong><p>{OPERATOR_NAME[language]} · <IcpNotice /></p></div>
+        <nav aria-label={en ? "Footer links" : "页脚链接"}>
+          <a href={path("/")}>{c.home}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{en ? "Contact" : "联系我们"}</a>
+        </nav>
+      </footer>
+    </div>
+  );
+}
