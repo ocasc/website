@@ -6,6 +6,7 @@ import { type Language, translations } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
 import { COURSE_DEADLINE, COURSE_FORM, COURSE_START, winterCourse } from "@/lib/winter-course";
+import Image from "next/image";
 import site from "../../page.module.css";
 import styles from "../course.module.css";
 
@@ -107,9 +108,13 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <section className={styles.speakerGroup} key={track} aria-labelledby={`guest-track-${i}`}>
               <h3 id={`guest-track-${i}`}>{track}</h3>
               <ul className={styles.speakerList} role="list">
-                {guests.map(([affiliation, topic, anonymous]) => (
+                {guests.map(([affiliation, topic, portrait]) => (
                   <li className={styles.speaker} key={topic}>
-                    {anonymous && <svg className={styles.silhouette} viewBox="0 0 48 48" role="img" aria-label={c.mysteryLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>}
+                    {portrait ? (
+                      <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={72} height={72} alt={c.portraitLabel} />
+                    ) : (
+                      <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={c.placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
+                    )}
                     <div><h4>{affiliation}</h4><p>{topic}</p></div>
                   </li>
                 ))}
