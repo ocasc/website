@@ -19,7 +19,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
     [path("/resources"), t.nav.resources],
     [path("/about"), t.nav.about],
   ];
-  const sections = [["syllabus", c.study], ["format", c.learning], ["apply", c.application]];
+  const sections = [["syllabus", c.study], ["format", c.learning], ["speakers", c.speakersTitle], ["apply", c.application]];
 
   return (
     <div className={`${site.page} ${styles.course}`} lang={en ? "en" : "zh-CN"}>
@@ -96,6 +96,26 @@ export function WinterCoursePage({ language }: { language: Language }) {
               <div className={styles.row} key={title}><h3>{title}</h3><p>{body}</p></div>
             ))}
           </div>
+        </section>
+
+        <section className={styles.section} id="speakers" aria-labelledby="speakers-title">
+          <div className={styles.sectionIntro}>
+            <h2 id="speakers-title">{c.speakersTitle}</h2>
+            <p>{c.speakersIntro}</p>
+          </div>
+          {c.speakerTracks.map(([track, guests], i) => (
+            <section className={styles.speakerGroup} key={track} aria-labelledby={`guest-track-${i}`}>
+              <h3 id={`guest-track-${i}`}>{track}</h3>
+              <ul className={styles.speakerList} role="list">
+                {guests.map(([affiliation, topic, anonymous]) => (
+                  <li className={styles.speaker} key={topic}>
+                    {anonymous && <svg className={styles.silhouette} viewBox="0 0 48 48" role="img" aria-label={c.mysteryLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>}
+                    <div><h4>{affiliation}</h4><p>{topic}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </section>
 
         <section className={`${styles.section} ${styles.editorial}`} aria-labelledby="finish-title">

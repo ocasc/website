@@ -56,6 +56,24 @@ export const winterCourse = {
       },
     ],
     learning: "六周怎么学",
+    speakersTitle: "拟邀讲者",
+    speakersIntro: "每周专题讲座邀请来自研究和产业一线的讲者。以下是拟邀背景与拟议讲题，出席和讲题以最终确认为准。",
+    mysteryLabel: "灰色匿名剪影，非本人照片",
+    speakerTracks: [
+      ["技术安全", [
+        ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", false],
+        ["Google DeepMind", "AI 滥用与网络安全风险评测", false],
+        ["布兰矩阵", "智能体安全防护与实践案例", false],
+        ["伯明翰大学", "AI 安全核验与零知识证明", false],
+        ["苏黎世联邦理工学院", "大模型安全约束与评测", false],
+      ]],
+      ["前沿治理", [
+        ["安澜奇点", "技术安全与前沿治理课程导论", false],
+        ["清华大学人工智能国际治理研究院", "AI 验证与治理", false],
+        ["神秘嘉宾 · 大模型公司", "大模型企业合规落地", true],
+        ["方寸跃迁", "AI 治理的业界落地经验", false],
+      ]],
+    ],
     learningItems: [
       { title: "中文小班研讨", body: "课前阅读论文与案例、准备作业。研讨时，学员轮流讲解材料，其他人提问；导师补充背景，和大家一起核对证据和假设。" },
       { title: "每周专题讲座", body: "围绕当周主题，讨论模型训练、安全评测及标准如何落实到实践。学员可以带着阅读和作业中的问题参加交流。具体讲题和出席安排以确认后的通知为准。" },
@@ -73,7 +91,7 @@ export const winterCourse = {
     applicationIntro: "报名时选择技术安全或前沿治理方向，写清相关经历、你关心的问题，以及这门课与你下一步学习或工作的关系。还没确定研究方向，也可以结合一个具体问题来申请。",
     applicationSteps: [
       { title: "提交申请", body: "通过腾讯问卷填写信息，说明参与动机和能投入的时间。" },
-      { title: "滚动审核", body: "计划从 12 月 24 日起审核，综合考虑申请背景、关注方向和参与时间。" },
+      { title: "滚动审核", body: "计划从 1 月 7 日起审核，综合考虑申请背景、关注方向和参与时间。" },
       { title: "接收录取通知", body: "录取及后续安排将另行通知。每周上课时间和具体研讨安排以报名说明及通知为准。" },
     ],
     navLabel: "课程章节",
@@ -125,6 +143,24 @@ export const winterCourse = {
       },
     ],
     learning: "How the course works",
+    speakersTitle: "Proposed guest speakers",
+    speakersIntro: "The weekly guest sessions bring in speakers from research and industry. These are proposed affiliations and topics. Participation and topics are subject to confirmation.",
+    mysteryLabel: "Anonymous gray silhouette, not a photo of the speaker",
+    speakerTracks: [
+      ["Technical AI Safety", [
+        ["Former ByteDance Seed team member", "Model training and alignment methods", false],
+        ["Google DeepMind", "Evaluating AI misuse and cybersecurity risks", false],
+        ["BraneMatrix", "Agent safety: practical examples and safeguards", false],
+        ["University of Birmingham", "AI safety verification and zero-knowledge proofs", false],
+        ["ETH Zurich", "Safety constraints and evaluations for large models", false],
+      ]],
+      ["Frontier AI Governance", [
+        ["OCASC", "Introduction to technical AI safety and frontier AI governance", false],
+        ["Institute for AI International Governance, Tsinghua University", "AI verification and governance", false],
+        ["Mystery guest · AI model company", "Putting AI compliance into practice", true],
+        ["Fangcun AI", "Putting AI governance into practice in industry", false],
+      ]],
+    ],
     learningItems: [
       { title: "Small-group seminars", body: "Read papers and cases and prepare assignments before each session. Participants take turns presenting the readings. The facilitator adds context and helps the group examine the evidence and assumptions." },
       { title: "Weekly guest sessions", body: "Sessions connect the readings to research and practice, from model training and safety evaluation to applying standards. Participants can bring questions from their work. Topics and speakers are subject to confirmation." },
@@ -142,7 +178,7 @@ export const winterCourse = {
     applicationIntro: "Choose Technical AI Safety or Frontier AI Governance. Describe your experience, the questions you care about and how the course fits your next step. If you have not settled on a research direction, start with a specific question you would like to explore.",
     applicationSteps: [
       { title: "Submit an application", body: "Use the Tencent Survey form to describe your motivation and the time you can commit." },
-      { title: "Rolling review", body: "We plan to start reviewing on 24 December. We consider your background, interests and availability." },
+      { title: "Rolling review", body: "We plan to start reviewing on 7 January. We consider your background, interests and availability." },
       { title: "Admissions notification", body: "Applicants who are offered a place will receive further details. See the application instructions and notices for session times and arrangements." },
     ],
     navLabel: "On this page",
