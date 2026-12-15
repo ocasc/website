@@ -1,0 +1,38 @@
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 16px;
+  align-items: center;
+  margin-top: 22px;
+  padding: 14px 18px;
+  max-width: 40em;
+  background: #ebe6e3;
+}
+.feature h2 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -.015em; }
+.when { margin: 4px 0 0; color: #514c4d; font-size: 13px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.when time { display: inline-block; }
+.feature a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  width: fit-content;
+  color: var(--home-ink);
+  font-size: 13px;
+  font-weight: 760;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.feature a:hover { color: var(--home-crimson); }
+.feature a:focus-visible { outline: 2px solid var(--home-crimson); outline-offset: 4px; }
+@media (min-width: 769px) and (max-width: 1024px) {
+  .navFit.navFit { gap: 11px; padding-inline: 29px; }
+  .navFit .navLinksFit { gap: clamp(9px, 1.6vw, 16px); }
+}
+@media (min-width: 769px) and (max-width: 885px) {
+  .navFit.navFit { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px 16px; padding-block: 11px 8px; }
+  .navFit .navLinksFit { grid-area: 2 / 1 / 3 / -1; margin-left: 0; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .feature { grid-template-columns: 1fr; gap: 2px; margin-top: 20px; padding: 12px 14px 7px; }
+}

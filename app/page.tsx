@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import styles from "./page.module.css";
+import feature from "./home-course-feature.module.css";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { BrandMark } from "@/components/brand-mark";
@@ -9,6 +10,7 @@ import { localePath } from "@/lib/locale";
 import { JoinCta } from "@/components/join-cta";
 import { WeChatQrDialog } from "@/components/wechat-qr-dialog";
 import { useEvents } from "@/lib/use-events";
+import { COURSE_DEADLINE, COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
 
 const PROPOSE_TALK_URL =
   "https://docs.google.com/forms/d/1-LlnyTAXhM8c8YvQZDddWkfrE-Qp0SwxwYJZbPB-yXo/viewform";
@@ -36,6 +38,7 @@ export default function HomePage() {
   const [expanded, setExpanded] = useState(false);
   const [showWechatQR, setShowWechatQR] = useState(false);
   const home = t.home;
+  const winter = winterCourseBrief[language];
 
   const sorted = useMemo(() => {
     const list = [...(events ?? [])];
@@ -51,7 +54,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <div className={`${styles.wrap} ${styles.nav}`}>
+        <div className={`${styles.wrap} ${styles.nav} ${feature.navFit}`}>
           <a href={localePath(language, "/")} className={styles.brand}>
             <BrandMark className={styles.brandMark} />
             <span className={`${styles.brandText} ${language === "en" ? styles.brandTextEn : ""}`}>
@@ -60,7 +63,7 @@ export default function HomePage() {
             </span>
           </a>
 
-          <nav className={styles.navLinks}>
+          <nav className={`${styles.navLinks} ${feature.navLinksFit}`}>
             <a href="#events">{t.nav.events}</a>
             <a href={localePath(language, "/resources")}>{t.nav.resources}</a>
             <a href={localePath(language, "/about")}>{t.nav.about}</a>
@@ -116,6 +119,16 @@ export default function HomePage() {
               <div className={styles.heroCta}>
                 <JoinCta src="hero" label={home.hero.joinCta} />
               </div>
+              <section id="featured-winter-course" className={feature.feature} aria-labelledby="featured-winter-title">
+                <div>
+                  <h2 id="featured-winter-title">{winter.title}</h2>
+                  <p className={feature.when}>
+                    <time dateTime={COURSE_START}>{winter.startShort}</time>{" · "}
+                    <time dateTime={COURSE_DEADLINE}>{winter.deadlineShort}</time>{" "}({winter.timeZone})
+                  </p>
+                </div>
+                <a href={localePath(language, COURSE_PATH)}>{winter.homeLink}</a>
+              </section>
             </div>
 
             <aside className={styles.pyramid} aria-label={home.statsLabel}>

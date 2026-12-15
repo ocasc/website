@@ -2,27 +2,27 @@ import type { Metadata } from "next";
 import type { Language } from "@/lib/i18n";
 import { OG_IMAGE, OG_IMAGE_EN, SITE_URL } from "@/lib/site";
 
-export const COURSE_PATH = "/course";
+import { COURSE_PATH, winterCourseBrief } from "@/lib/winter-course-brief";
+
+export { COURSE_DEADLINE, COURSE_PATH, COURSE_START } from "@/lib/winter-course-brief";
 export const COURSE_FORM = "https://wj.qq.com/s2/29060585/7ri2/";
-export const COURSE_START = "2027-01-02";
-export const COURSE_DEADLINE = "2026-12-26T22:00:00+08:00";
 
 // Source: OCASC winter course brief, Feishu Hbj0dcotYo2nttx8ONkcXZgsnIc, revision 331.
 // This is the public course overview. Keep tentative names, portraits and payment details off the site.
 export const winterCourse = {
   zh: {
     season: "2026 冬季 · 中文小班研讨",
-    title: "冬季 AI 安全课程",
+    title: winterCourseBrief.zh.title,
     intro: "六周读论文、讨论案例、做作业。选择技术安全或前沿治理方向，和导师及同学一起练习用证据判断模型风险，找到一个值得继续研究的问题。",
     apply: "填写报名表",
     applyPlatform: "腾讯问卷 · 约 10 分钟，建议在电脑上填写",
     syllabusLink: "查看六周课纲",
     glance: "课程安排",
     startLabel: "开课日期",
-    starts: "2027 年 1 月 2 日",
+    starts: winterCourseBrief.zh.starts,
     deadlineLabel: "申请截止",
-    deadline: "2026 年 12 月 26 日 22:00",
-    timeZone: "北京时间",
+    deadline: winterCourseBrief.zh.deadline,
+    timeZone: winterCourseBrief.zh.timeZone,
     formatLabel: "形式",
     format: "六周 · 北京时间周末线上",
     placesLabel: "计划名额",
@@ -81,17 +81,17 @@ export const winterCourse = {
   },
   en: {
     season: "Winter 2026 · Taught in Chinese",
-    title: "Winter AI Safety Course",
+    title: winterCourseBrief.en.title,
     intro: "Six weeks of papers, case studies and assignments. Join a small group in Technical AI Safety or Frontier AI Governance to assess the evidence for model risks and find a question worth pursuing.",
     apply: "Open application form",
     applyPlatform: "Tencent Survey · In Chinese · About 10 minutes",
     syllabusLink: "View the six-week syllabus",
     glance: "Course at a glance",
     startLabel: "First session",
-    starts: "2 January 2027",
+    starts: winterCourseBrief.en.starts,
     deadlineLabel: "Application deadline",
-    deadline: "26 December 2026, 22:00",
-    timeZone: "Beijing time (UTC+8)",
+    deadline: winterCourseBrief.en.deadline,
+    timeZone: winterCourseBrief.en.timeZone,
     formatLabel: "Format",
     format: "Six weeks · Online on weekends",
     placesLabel: "Planned group size",
