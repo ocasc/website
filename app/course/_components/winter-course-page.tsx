@@ -119,6 +119,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
           <div className={styles.sectionIntro}>
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
+            <p><small>{c.curriculumCredit}</small></p>
           </div>
           <div className={styles.tracks}>
             {c.track.map((track) => (
@@ -158,15 +159,9 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.editorial}`} aria-labelledby="background-title">
-          <h2 id="background-title">{c.background}</h2>
-          <p className={styles.prose}>{c.backgroundText}</p>
-        </section>
-
         <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
           <h2 id="apply-title">{c.application}</h2>
           <div>
-            <p className={styles.prose}>{c.applicationIntro}</p>
             <ol className={styles.steps}>
               {c.applicationSteps.map(({ title, body }, i) => (
                 <li className={styles.row} key={title}>

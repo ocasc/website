@@ -74,7 +74,7 @@ export const winterCourse = {
         ["Xin Cynthia Chen", "大模型安全约束与评测", "eth-cel", ["苏黎世联邦理工学院博士研究生"]],
       ]],
       ["前沿治理", [
-        ["Sarah Sun", "技术安全与前沿治理课程导论", "ocasc-cel", ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点联合创始人"]],
+        ["Sarah Sun", "技术安全与前沿治理课程导论", "ocasc-cel", ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点CEO"]],
         ["宋雨鑫", "AI验证与治理", "tsinghua-cel", ["清华大学人工智能国际治理研究院助理研究员", "清华大学公共管理学院博士后"]],
         ["神秘嘉宾", "大模型企业合规落地", null, ["大模型公司合规负责人"]],
         ["曾承", "AI 治理的业界落地经验", "fangcun-v3", ["方寸跃迁", "往期课程学员"]],
@@ -91,10 +91,8 @@ export const winterCourse = {
       { title: "结课证明", body: "达到结课要求的学员可获得 OCASC 出具的结课证明。" },
       { title: "研究与职业路径", body: "课程介绍 MATS Scholars、Anthropic Fellows 等研究项目，也讲如何积累研究经历、准备项目作品。方向匹配且有合适机会时，社区可推荐。录取和招聘由相关机构独立决定。" },
     ],
-    background: "从夏季共学到冬季课程",
-    backgroundText: "2026 年夏，OCASC 参考 BlueDot Impact 的 AI Safety Fundamentals 公开材料，独立组织了中文共学。冬季课程保留课前阅读、小班研讨和作业，增加专题讲座和国内安全评测、治理案例。",
+    curriculumCredit: "部分课纲参考 BlueDot Impact 的公开课程材料。",
     application: "申请流程",
-    applicationIntro: "报名时选一个方向，写明相关经历、关注的问题，以及这门课与下一步学习或工作的关系。还没确定研究方向，可以从一个具体问题写起。",
     applicationSteps: [
       { title: "提交申请", body: "在腾讯问卷填写申请，说明参与动机和可投入的时间。" },
       { title: "滚动审核", body: "计划从 1 月 7 日起审核，综合考虑申请背景、关注方向和参与时间。" },
@@ -167,7 +165,7 @@ export const winterCourse = {
         ["Xin Cynthia Chen", "Safety constraints and evaluations for large models", "eth-cel", ["PhD student, ETH Zurich"]],
       ]],
       ["Frontier AI Governance", [
-        ["Sarah Sun", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel", ["Research Affiliate, Oxford Martin AI Governance Initiative", "Co-founder, Beijing Anlan Singularity Technology Co., Ltd."]],
+        ["Sarah Sun", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel", ["Research Affiliate, Oxford Martin AI Governance Initiative", "CEO, Beijing Anlan Singularity Technology Co., Ltd."]],
         ["宋雨鑫", "AI verification and governance", "tsinghua-cel", ["Assistant Researcher, Institute for AI International Governance, Tsinghua University", "Postdoctoral Researcher, School of Public Policy and Management, Tsinghua University"]],
         ["Mystery guest", "Putting AI compliance into practice", null, ["Compliance Lead at an LLM Company"]],
         ["曾承", "Putting AI governance into practice in industry", "fangcun-v3", ["Fangcun AI", "Past course participant"]],
@@ -184,10 +182,8 @@ export const winterCourse = {
       { title: "Certificate of completion", body: "OCASC issues a certificate of completion to participants who meet the course requirements." },
       { title: "Research and career paths", body: "Learn about MATS Scholars, Anthropic Fellows and other research programmes, and how to build research experience and prepare work samples. OCASC may make referrals when there’s a suitable opportunity and a good fit. Each organisation decides whom to admit or hire." },
     ],
-    background: "From the summer reading group to the winter course",
-    backgroundText: "In summer 2026, OCASC independently ran a Chinese-language study group using BlueDot Impact’s public AI Safety Fundamentals materials. The winter course adds guest sessions and more Chinese evaluation and governance cases to the readings, seminars and assignments.",
+    curriculumCredit: "Parts of the syllabus draw on BlueDot Impact’s public course materials.",
     application: "How to apply",
-    applicationIntro: "Choose one track and tell us about your experience, the questions you care about and how the course fits your plans for study or work. If you’re unsure of your research direction, start with a specific question.",
     applicationSteps: [
       { title: "Submit an application", body: "Use Tencent Survey to tell us why you want to join and how much time you can commit." },
       { title: "Rolling review", body: "We plan to start reviewing on 7 January. We consider your background, interests and availability." },
