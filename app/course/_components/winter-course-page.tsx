@@ -20,7 +20,12 @@ export function WinterCoursePage({ language }: { language: Language }) {
     [path("/resources"), t.nav.resources],
     [path("/about"), t.nav.about],
   ];
-  const sections = [["speakers", c.speakersTitle], ["syllabus", c.study], ["format", c.learning], ["apply", c.application]];
+  const sections = [
+    ["speakers", en ? "Speakers" : c.speakersTitle],
+    ["syllabus", en ? "Syllabus" : "六周课纲"],
+    ["format", en ? "Format" : "学习方式"],
+    ["apply", en ? "Applying" : c.application],
+  ];
 
   return (
     <div className={`${site.page} ${styles.course}`} lang={en ? "en" : "zh-CN"}>
@@ -77,7 +82,10 @@ export function WinterCoursePage({ language }: { language: Language }) {
         </nav>
 
         <nav className={styles.sections} aria-label={c.navLabel}>
-          {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+          <span className={styles.sectionIndex} aria-hidden="true">{c.navLabel}</span>
+          <ul role="list">
+            {sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
+          </ul>
         </nav>
 
         <section className={styles.section} id="speakers" aria-labelledby="speakers-title">

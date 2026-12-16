@@ -23,10 +23,12 @@
 .facts dd { font-size: 14px; font-weight: 730; font-variant-numeric: tabular-nums; }
 .facts time, .closingDeadline time { white-space: nowrap; }
 .facts small { display: block; margin-top: 3px; font-weight: 500; }
-.sections { display: flex; flex-wrap: wrap; gap: 3px 25px; padding: 4px 0 12px; border-bottom: 1px solid var(--course-divider); }
-.sections a { display: inline-flex; min-height: 38px; align-items: center; font-weight: 700; font-size: 13px; }
-.sections a { text-decoration: underline; text-underline-offset: .3em; }
-.sections a:hover, .footer a:hover { color: var(--home-crimson); }
+.sections { display: flex; align-items: center; gap: 26px; border-block: 1px solid var(--course-divider); }
+.sectionIndex { flex: none; font-size: 12px; font-weight: 650; color: var(--course-muted); }
+.sections ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.sections a { display: flex; min-height: 44px; align-items: center; font-weight: 700; font-size: 13px; line-height: 1.35; }
+.sections a:hover, .sections a:focus-visible { color: var(--home-crimson); text-decoration: underline; text-underline-offset: .26em; }
+.footer a:hover { color: var(--home-crimson); }
 .section { padding-top: var(--course-section-space); scroll-margin-top: 85px; }
 .section + .section {
   margin-top: var(--course-before-divider);
@@ -95,6 +97,9 @@
   .trackChooser a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-size: 15px; line-height: 1.3; font-weight: 760; text-decoration: underline; text-underline-offset: .22em; }
   .trackChooser a:hover { color: var(--home-crimson); }
   .trackChooser p { margin: 0; color: var(--course-muted); font-size: 13.5px; line-height: 1.55; }
+  .sectionIndex { display: none; }
+  .sections ul { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 0 3px; }
+  .sections a { justify-content: center; text-align: center; }
   .tracks { grid-template-columns: 1fr; gap: 33px; }
   .track header { min-height: 0; }
   .editorial { grid-template-columns: 1fr; gap: 13px; }
