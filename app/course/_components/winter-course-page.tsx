@@ -64,6 +64,18 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </aside>
         </div>
 
+        <nav className={styles.trackChooser} aria-labelledby="course-track-overview">
+          <h2 id="course-track-overview">{c.trackNavLabel}</h2>
+          <ul role="list">
+            {c.track.map((track) => (
+              <li key={track.id}>
+                <a href={`#${track.id}`}>{track.name}</a>
+                <p>{track.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <nav className={styles.sections} aria-label={c.navLabel}>
           {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
@@ -101,16 +113,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
           </div>
-          <nav className={styles.trackChooser} aria-label={c.trackNavLabel}>
-            <ul role="list">
-              {c.track.map((track) => (
-                <li key={track.id}>
-                  <a href={`#${track.id}`}>{track.name}</a>
-                  <p>{track.summary}</p>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <div className={styles.tracks}>
             {c.track.map((track) => (
               <section className={styles.track} key={track.id} id={track.id} aria-labelledby={`${track.id}-title`}>
