@@ -66,8 +66,9 @@
 .speakerGroup h3 { margin: 0 0 10px; font-size: 20px; font-weight: 780; letter-spacing: -.015em; }
 .speakerList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
 .speaker { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-width: 0; padding: 14px 15px; background: #f9f7f6; overflow-wrap: anywhere; }
-.speaker h4 { margin: 0; font-size: 14px; font-weight: 760; line-height: 1.42; }
-.speaker p { margin: 5px 0 0; font-size: 13px; color: var(--course-muted); line-height: 1.58; }
+.speaker h4 { margin: 0; font-size: 15px; font-weight: 760; line-height: 1.42; }
+.speakerTitles { display: grid; gap: 1px; margin: 4px 0 0; font-size: 13px; line-height: 1.48; }
+.speakerTopic { margin: 7px 0 0; font-size: 13px; color: var(--course-muted); line-height: 1.52; }
 .avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 520px) { .speaker { padding: 11px; gap: 8px; } .avatar { width: 58px; height: 58px; } }
 .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
