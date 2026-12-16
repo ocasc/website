@@ -78,8 +78,10 @@
 .footer a { text-decoration: underline; text-underline-offset: .19em; }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
-    .track { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+    /* Share the track header and all six week rows, even when descriptions wrap. */
+    .track { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
     .track header { min-height: 0; }
+    .weekList { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
   }
 }
 @media (max-width: 768px) {
