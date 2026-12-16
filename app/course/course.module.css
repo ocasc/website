@@ -11,7 +11,7 @@
 .actions { display: flex; gap: 18px 23px; align-items: center; flex-wrap: wrap; margin-top: 26px; }
 .course .primary { min-height: 44px; padding-inline: 24px; scroll-margin-top: 120px; background: var(--home-crimson); color: #fff; border: 1px solid var(--home-crimson); }
 .course .primary:hover { background: var(--home-ink); color: #fff; border-color: var(--home-ink); }
-.course .jumpLink { display: inline-block; width: fit-content; color: var(--home-ink); font-size: 14px; font-weight: 720; text-decoration: underline; text-underline-offset: .28em; scroll-margin-top: 105px; }
+.course .jumpLink { display: none; width: fit-content; color: var(--home-ink); font-size: 14px; font-weight: 720; text-decoration: underline; text-underline-offset: .28em; scroll-margin-top: 105px; }
 .course .jumpLink:hover { color: var(--home-crimson); }
 .platform { margin: 11px 0 0; color: var(--course-muted); font-size: 13px; }
 .facts { padding: 19px 22px; background: #ebe6e3; }
@@ -23,10 +23,9 @@
 .facts dd { font-size: 14px; font-weight: 730; font-variant-numeric: tabular-nums; }
 .facts time, .closingDeadline time { white-space: nowrap; }
 .facts small { display: block; margin-top: 3px; font-weight: 500; }
-.sections { display: flex; align-items: center; gap: 26px; border-block: 1px solid var(--course-divider); }
-.sectionIndex { flex: none; font-size: 12px; font-weight: 650; color: var(--course-muted); }
+.sections { display: flex; align-items: center; border-block: 1px solid var(--course-divider); }
 .sections ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
-.sections a { display: flex; min-height: 44px; align-items: center; font-weight: 700; font-size: 13px; line-height: 1.35; }
+.sections a { display: flex; min-height: 44px; align-items: center; font-weight: 650; font-size: 13px; line-height: 1.35; }
 .sections a:hover, .sections a:focus-visible { color: var(--home-crimson); text-decoration: underline; text-underline-offset: .26em; }
 .footer a:hover { color: var(--home-crimson); }
 .section { padding-top: var(--course-section-space); scroll-margin-top: 85px; }
@@ -36,7 +35,7 @@
   padding-top: calc(var(--course-section-space) - var(--course-before-divider) - 1px);
 }
 .sections + .section { padding-top: 38px; }
-.section h2 { margin: 0; font-size: clamp(25px, 3.3vw, 39px); line-height: 1.22; letter-spacing: -.035em; font-weight: 800; }
+.section h2 { margin: 0; font-size: clamp(23px, 2.8vw, 32px); line-height: 1.24; letter-spacing: -.028em; font-weight: 760; }
 .sectionIntro p, .prose { max-width: 43em; color: var(--course-muted); font-size: 16px; line-height: 1.75; }
 .sectionIntro p { margin: 10px 0 0; }
 .prose { margin: 0; }
@@ -44,7 +43,7 @@
 .tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(30px, 5vw, 65px); margin-top: 29px; }
 .track { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 98px; }
 .track header { padding-bottom: 18px; min-height: 110px; }
-.track h3 { margin: 0; font-size: clamp(22px, 2.85vw, 30px); letter-spacing: -.03em; font-weight: 790; }
+.track h3 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; font-weight: 750; }
 .track header p { margin: 8px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.64; }
 .weekList, .steps { list-style: none; margin: 0; padding: 0; }
 .weekList li { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 10px; padding: 0; min-width: 0; }
@@ -70,7 +69,7 @@
 .speaker { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-width: 0; padding: 14px 15px; background: #f9f7f6; overflow-wrap: anywhere; }
 .speaker h4 { margin: 0; font-size: 15px; font-weight: 760; line-height: 1.42; }
 .speakerTitles { display: grid; gap: 1px; margin: 4px 0 0; font-size: 13px; line-height: 1.48; }
-.speakerTopic { margin: 7px 0 0; font-size: 13px; color: var(--course-muted); line-height: 1.52; }
+.speakerTopic { margin: 7px 0 0; font-size: 14px; font-weight: 580; color: var(--home-ink); line-height: 1.52; }
 .avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
 .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
 .footer strong { font-size: 14px; font-weight: 760; }
@@ -88,6 +87,7 @@
   .facts { padding-inline: 15px; }
   .lede { margin-top: 14px; }
   .actions { margin-top: 19px; }
+  .course .jumpLink { display: inline-block; }
   .section { scroll-margin-top: 91px; }
   .trackChooser { display: block; padding: 13px 0 17px; border-top: 1px solid var(--course-divider); }
   .trackChooser h2 { margin: 0; font-size: 18px; font-weight: 780; line-height: 1.3; letter-spacing: -.02em; }
@@ -97,7 +97,6 @@
   .trackChooser a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-size: 15px; line-height: 1.3; font-weight: 760; text-decoration: underline; text-underline-offset: .22em; }
   .trackChooser a:hover { color: var(--home-crimson); }
   .trackChooser p { margin: 0; color: var(--course-muted); font-size: 13.5px; line-height: 1.55; }
-  .sectionIndex { display: none; }
   .sections ul { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 0 3px; }
   .sections a { justify-content: center; text-align: center; }
   .tracks { grid-template-columns: 1fr; gap: 33px; }
@@ -117,7 +116,7 @@
   .avatar { width: 48px; height: 48px; }
   .speaker h4 { font-size: 16px; line-height: 1.35; }
   .speakerTitles { margin-top: 3px; font-size: 13px; line-height: 1.42; color: var(--course-muted); }
-  .speakerTopic { margin-top: 5px; font-size: 14px; font-weight: 580; line-height: 1.42; color: var(--home-ink); }
+  .speakerTopic { margin-top: 5px; line-height: 1.42; }
 }
 @supports not (grid-template-rows: subgrid) {
   .trackChooser li { display: block; }

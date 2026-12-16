@@ -82,7 +82,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
         </nav>
 
         <nav className={styles.sections} aria-label={c.navLabel}>
-          <span className={styles.sectionIndex} aria-hidden="true">{c.navLabel}</span>
           <ul role="list">
             {sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
           </ul>
