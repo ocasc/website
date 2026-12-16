@@ -10,7 +10,7 @@ import { localePath } from "@/lib/locale";
 import { JoinCta } from "@/components/join-cta";
 import { WeChatQrDialog } from "@/components/wechat-qr-dialog";
 import { useEvents } from "@/lib/use-events";
-import { COURSE_DEADLINE, COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
+import { COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
 
 const PROPOSE_TALK_URL =
   "https://docs.google.com/forms/d/1-LlnyTAXhM8c8YvQZDddWkfrE-Qp0SwxwYJZbPB-yXo/viewform";
@@ -124,7 +124,7 @@ export default function HomePage() {
                   <h2 id="featured-winter-title">{winter.title}</h2>
                   <p className={feature.when}>
                     <time dateTime={COURSE_START}>{winter.startShort}</time>{" · "}
-                    <time dateTime={COURSE_DEADLINE}>{winter.deadlineShort}</time>{" "}({winter.timeZone})
+                    {winter.admissionsShort}
                   </p>
                 </div>
                 <a href={localePath(language, COURSE_PATH)}>{winter.homeLink}</a>

@@ -21,7 +21,7 @@
 .facts dt, .facts dd { margin: 0; padding-block: 7px; line-height: 1.5; }
 .facts dt, .facts small { color: var(--course-muted); font-size: 13px; }
 .facts dd { font-size: 14px; font-weight: 730; font-variant-numeric: tabular-nums; }
-.facts time, .closingDeadline time { white-space: nowrap; }
+.facts time { white-space: nowrap; }
 .facts small { display: block; margin-top: 3px; font-weight: 500; }
 .sections { display: flex; align-items: center; border-block: 1px solid var(--course-divider); }
 .sections ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
@@ -61,8 +61,7 @@
 .steps .row { grid-template-columns: 25px minmax(0, 1fr); }
 .steps .row p { margin-top: 4px; }
 .closingAction { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
-.closingDeadline { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
-.closingDeadline span { white-space: nowrap; }
+.closingNote { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
 .speakerGroup { margin-top: 26px; }
 .speakerGroup h3 { margin: 0 0 10px; font-size: 20px; font-weight: 780; letter-spacing: -.015em; }
 .speakerList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
@@ -76,6 +75,12 @@
 .footer p { color: var(--course-muted); font-size: 12px; margin: 5px 0 0; }
 .footer nav { display: flex; gap: 18px; align-items: flex-start; color: var(--course-muted); font-size: 13px; }
 .footer a { text-decoration: underline; text-underline-offset: .19em; }
+@media (min-width: 769px) {
+  .speakerGroup { margin-top: 20px; }
+  .speaker { grid-template: auto / 56px minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; }
+  .avatar { width: 56px; height: 56px; }
+  .speakerTopic { margin-top: 5px; }
+}
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
     /* Share the track header and all six week rows, even when descriptions wrap. */

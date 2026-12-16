@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { type Language, translations } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
-import { COURSE_DEADLINE, COURSE_FORM, COURSE_START, winterCourse } from "@/lib/winter-course";
+import { COURSE_FORM, COURSE_START, winterCourse } from "@/lib/winter-course";
 import Image from "next/image";
 import site from "../../page.module.css";
 import styles from "../course.module.css";
@@ -23,7 +23,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
   const sections = [
     ["speakers", en ? "Speakers" : c.speakersTitle],
     ["syllabus", en ? "Syllabus" : "六周课纲"],
-    ["format", en ? "Format" : "学习方式"],
+    ["format", en ? "Format" : c.learning],
     ["apply", en ? "Applying" : c.application],
   ];
 
@@ -62,9 +62,8 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <h2 id="course-glance">{c.glance}</h2>
             <dl>
               <div><dt>{c.startLabel}</dt><dd><time dateTime={COURSE_START}>{c.starts}</time></dd></div>
-              <div><dt>{c.deadlineLabel}</dt><dd><time dateTime={COURSE_DEADLINE}>{c.deadline}</time><small>{c.timeZone}</small></dd></div>
               <div><dt>{c.formatLabel}</dt><dd>{c.format}</dd></div>
-              <div><dt>{c.placesLabel}</dt><dd>{c.places}</dd></div>
+              <div><dt>{c.placesLabel}</dt><dd>{c.places}<small>{c.admissions}</small></dd></div>
             </dl>
           </aside>
         </div>
@@ -172,9 +171,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
             </ol>
             <div className={styles.closingAction}>
               <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
-              <p className={styles.closingDeadline}>
-                {c.deadlineLabel}{en ? ": " : "："}<time dateTime={COURSE_DEADLINE}>{c.deadline}</time>{" "}<span>{c.timeZone}</span>
-              </p>
+              <p className={styles.closingNote}>{c.admissions}</p>
             </div>
           </div>
         </section>
