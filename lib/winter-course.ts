@@ -68,14 +68,14 @@ export const winterCourse = {
     speakerTracks: [
       ["技术安全", [
         ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", "seed-v4"],
-        ["Google DeepMind", "AI 滥用与网络安全风险评测", "deepmind"],
+        ["Google DeepMind", "AI 滥用与网络安全风险评测", "deepmind-cel"],
         ["布兰矩阵", "智能体安全防护与实践案例", "branematrix-2019-v3"],
-        ["伯明翰大学", "AI 安全核验与零知识证明", "birmingham"],
-        ["苏黎世联邦理工学院", "大模型安全约束与评测", "eth"],
+        ["伯明翰大学", "AI 安全核验与零知识证明", "birmingham-cel"],
+        ["苏黎世联邦理工学院", "大模型安全约束与评测", "eth-cel"],
       ]],
       ["前沿治理", [
-        ["安澜奇点", "技术安全与前沿治理课程导论", "ocasc"],
-        ["清华大学人工智能国际治理研究院", "AI 验证与治理", "tsinghua"],
+        ["安澜奇点", "技术安全与前沿治理课程导论", "ocasc-cel"],
+        ["清华大学人工智能国际治理研究院", "AI 验证与治理", "tsinghua-cel"],
         ["神秘嘉宾 · 大模型公司", "大模型企业合规落地", null],
         ["方寸跃迁", "AI 治理的业界落地经验", "fangcun-v3"],
       ]],
@@ -161,14 +161,14 @@ export const winterCourse = {
     speakerTracks: [
       ["Technical AI Safety", [
         ["Former ByteDance Seed team member", "Model training and alignment methods", "seed-v4"],
-        ["Google DeepMind", "Evaluating AI misuse and cybersecurity risks", "deepmind"],
+        ["Google DeepMind", "Evaluating AI misuse and cybersecurity risks", "deepmind-cel"],
         ["BraneMatrix", "Agent safety: practical examples and safeguards", "branematrix-2019-v3"],
-        ["University of Birmingham", "AI safety verification and zero-knowledge proofs", "birmingham"],
-        ["ETH Zurich", "Safety constraints and evaluations for large models", "eth"],
+        ["University of Birmingham", "AI safety verification and zero-knowledge proofs", "birmingham-cel"],
+        ["ETH Zurich", "Safety constraints and evaluations for large models", "eth-cel"],
       ]],
       ["Frontier AI Governance", [
-        ["OCASC", "Introduction to technical AI safety and frontier AI governance", "ocasc"],
-        ["Institute for AI International Governance, Tsinghua University", "AI verification and governance", "tsinghua"],
+        ["OCASC", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel"],
+        ["Institute for AI International Governance, Tsinghua University", "AI verification and governance", "tsinghua-cel"],
         ["Mystery guest · AI model company", "Putting AI compliance into practice", null],
         ["Fangcun AI", "Putting AI governance into practice in industry", "fangcun-v3"],
       ]],
