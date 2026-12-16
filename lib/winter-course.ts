@@ -76,8 +76,8 @@ export const winterCourse = {
       ["前沿治理", [
         ["Sarah Sun", "技术安全与前沿治理课程导论", "ocasc-cel", ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点联合创始人"]],
         ["宋雨鑫", "AI验证与治理", "tsinghua-cel", ["清华大学人工智能国际治理研究院助理研究员", "清华大学公共管理学院博士后"]],
-        ["神秘嘉宾", "大模型企业合规落地", null, ["大模型公司"]],
-        ["曾诚", "AI 治理的业界落地经验", "fangcun-v3", ["方寸跃迁", "往期课程学员"]],
+        ["神秘嘉宾", "大模型企业合规落地", null, ["大模型公司合规负责人"]],
+        ["曾承", "AI 治理的业界落地经验", "fangcun-v3", ["方寸跃迁", "往期课程学员"]],
       ]],
     ],
     learningItems: [
@@ -169,8 +169,8 @@ export const winterCourse = {
       ["Frontier AI Governance", [
         ["Sarah Sun", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel", ["Research Affiliate, Oxford Martin AI Governance Initiative", "Co-founder, Beijing Anlan Singularity Technology Co., Ltd."]],
         ["宋雨鑫", "AI verification and governance", "tsinghua-cel", ["Assistant Researcher, Institute for AI International Governance, Tsinghua University", "Postdoctoral Researcher, School of Public Policy and Management, Tsinghua University"]],
-        ["Mystery guest", "Putting AI compliance into practice", null, ["AI model company"]],
-        ["曾诚", "Putting AI governance into practice in industry", "fangcun-v3", ["Fangcun AI", "Past course participant"]],
+        ["Mystery guest", "Putting AI compliance into practice", null, ["Compliance Lead at an LLM Company"]],
+        ["曾承", "Putting AI governance into practice in industry", "fangcun-v3", ["Fangcun AI", "Past course participant"]],
       ]],
     ],
     learningItems: [
