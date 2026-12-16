@@ -67,7 +67,7 @@ export const winterCourse = {
     portraitLabel: "讲者插画头像",
     speakerTracks: [
       ["技术安全", [
-        ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", "seed-v3"],
+        ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", "seed-v4"],
         ["Google DeepMind", "AI 滥用与网络安全风险评测", "deepmind"],
         ["布兰矩阵", "智能体安全防护与实践案例", "branematrix-2019-v3"],
         ["伯明翰大学", "AI 安全核验与零知识证明", "birmingham"],
@@ -160,7 +160,7 @@ export const winterCourse = {
     portraitLabel: "Illustrated speaker portrait",
     speakerTracks: [
       ["Technical AI Safety", [
-        ["Former ByteDance Seed team member", "Model training and alignment methods", "seed-v3"],
+        ["Former ByteDance Seed team member", "Model training and alignment methods", "seed-v4"],
         ["Google DeepMind", "Evaluating AI misuse and cybersecurity risks", "deepmind"],
         ["BraneMatrix", "Agent safety: practical examples and safeguards", "branematrix-2019-v3"],
         ["University of Birmingham", "AI safety verification and zero-knowledge proofs", "birmingham"],
