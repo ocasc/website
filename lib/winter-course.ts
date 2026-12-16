@@ -67,9 +67,9 @@ export const winterCourse = {
     portraitLabel: "讲者插画头像",
     speakerTracks: [
       ["技术安全", [
-        ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", "seed-v2"],
+        ["前 ByteDance Seed 团队成员", "模型训练与对齐方法", "seed-v3"],
         ["Google DeepMind", "AI 滥用与网络安全风险评测", "deepmind"],
-        ["布兰矩阵", "智能体安全防护与实践案例", "branematrix-2019-v2"],
+        ["布兰矩阵", "智能体安全防护与实践案例", "branematrix-2019-v3"],
         ["伯明翰大学", "AI 安全核验与零知识证明", "birmingham"],
         ["苏黎世联邦理工学院", "大模型安全约束与评测", "eth"],
       ]],
@@ -77,7 +77,7 @@ export const winterCourse = {
         ["安澜奇点", "技术安全与前沿治理课程导论", "ocasc"],
         ["清华大学人工智能国际治理研究院", "AI 验证与治理", "tsinghua"],
         ["神秘嘉宾 · 大模型公司", "大模型企业合规落地", null],
-        ["方寸跃迁", "AI 治理的业界落地经验", "fangcun-v2"],
+        ["方寸跃迁", "AI 治理的业界落地经验", "fangcun-v3"],
       ]],
     ],
     learningItems: [
@@ -160,9 +160,9 @@ export const winterCourse = {
     portraitLabel: "Illustrated speaker portrait",
     speakerTracks: [
       ["Technical AI Safety", [
-        ["Former ByteDance Seed team member", "Model training and alignment methods", "seed-v2"],
+        ["Former ByteDance Seed team member", "Model training and alignment methods", "seed-v3"],
         ["Google DeepMind", "Evaluating AI misuse and cybersecurity risks", "deepmind"],
-        ["BraneMatrix", "Agent safety: practical examples and safeguards", "branematrix-2019-v2"],
+        ["BraneMatrix", "Agent safety: practical examples and safeguards", "branematrix-2019-v3"],
         ["University of Birmingham", "AI safety verification and zero-knowledge proofs", "birmingham"],
         ["ETH Zurich", "Safety constraints and evaluations for large models", "eth"],
       ]],
@@ -170,7 +170,7 @@ export const winterCourse = {
         ["OCASC", "Introduction to technical AI safety and frontier AI governance", "ocasc"],
         ["Institute for AI International Governance, Tsinghua University", "AI verification and governance", "tsinghua"],
         ["Mystery guest · AI model company", "Putting AI compliance into practice", null],
-        ["Fangcun AI", "Putting AI governance into practice in industry", "fangcun-v2"],
+        ["Fangcun AI", "Putting AI governance into practice in industry", "fangcun-v3"],
       ]],
     ],
     learningItems: [
