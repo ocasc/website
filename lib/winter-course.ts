@@ -90,6 +90,13 @@ export const winterCourse = {
       { title: "研究与职业路径", body: "课程介绍 MATS Scholars、Anthropic Fellows 等研究项目，也讲如何积累研究经历、准备项目作品。方向匹配且有合适机会时，社区可推荐。录取和招聘由相关机构独立决定。" },
     ],
     curriculumCredit: "部分课纲参考 BlueDot Impact 的公开课程材料。",
+    feedbackTitle: "首期学员反馈",
+    feedbackNote: "首期中文共学结课问卷，匿名节选。",
+    feedbackQuotes: [
+      "AI safety 全景介绍，从evaluate到align+control的干预如何搭配使用",
+      "整个阅读材料都比较新颖有意思，和我所研究的领域也息息相关",
+      "我觉得有关前沿AI发展速度、事件驱动的治理思路、中国治理措施梳理等，都很有价值。",
+    ],
     application: "申请流程",
     applicationSteps: [
       { title: "提交申请", body: "在腾讯问卷填写申请，说明参与动机和可投入的时间。" },
@@ -179,6 +186,13 @@ export const winterCourse = {
       { title: "Research and career paths", body: "Learn about MATS Scholars, Anthropic Fellows and other research programmes, and how to build research experience and prepare work samples. OCASC may make referrals when there’s a suitable opportunity and a good fit. Each organisation decides whom to admit or hire." },
     ],
     curriculumCredit: "Parts of the syllabus draw on BlueDot Impact’s public course materials.",
+    feedbackTitle: "From our first cohort",
+    feedbackNote: "Anonymous excerpts from the end-of-course survey, translated from Chinese.",
+    feedbackQuotes: [
+      "An overview of AI safety, from evaluation to how interventions like alignment and control work together.",
+      "I found the readings fresh and interesting, and closely related to my own research.",
+      "I found several things really valuable: the pace of frontier AI development, how specific events can inform governance, and the overview of governance measures in China.",
+    ],
     application: "How to apply",
     applicationSteps: [
       { title: "Submit an application", body: "Use Tencent Survey to tell us why you want to join and how much time you can commit." },

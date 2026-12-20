@@ -54,6 +54,9 @@
 .editorial { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.66fr); gap: 18px clamp(28px, 6vw, 84px); align-items: start; }
 .editorial h2 { max-width: 12em; }
 .editorial .prose { max-width: 43em; }
+.feedbackNote { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--course-muted); }
+.quotes { display: grid; gap: 18px; }
+.quotes blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--home-crimson); font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
 .row { display: grid; grid-template-columns: minmax(108px, .72fr) minmax(0, 2fr); gap: 7px 17px; align-items: baseline; padding: 0; }
 .row + .row { margin-top: 18px; }
 .prose + .rows, .prose + .steps { margin-top: 19px; }

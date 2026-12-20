@@ -158,6 +158,18 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </div>
         </section>
 
+        <section className={`${styles.section} ${styles.editorial}`} id="feedback" aria-labelledby="feedback-title">
+          <div>
+            <h2 id="feedback-title">{c.feedbackTitle}</h2>
+            <p className={styles.feedbackNote}>{c.feedbackNote}</p>
+          </div>
+          <div className={styles.quotes}>
+            {c.feedbackQuotes.map((quote) => (
+              <blockquote key={quote}>“{quote}”</blockquote>
+            ))}
+          </div>
+        </section>
+
         <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
           <h2 id="apply-title">{c.application}</h2>
           <div>
