@@ -3,7 +3,7 @@ import ResourcesPage from "../../../resources/page";
 
 export const metadata: Metadata = {
   title: "Understanding AI Safety | Open Community for AI Safety China",
-  description: "An introduction to AI safety through videos, real cases, and a short report.",
+  description: "An introduction to AI safety through videos and books.",
   alternates: {
     canonical: "/en/resources/public",
     languages: { "zh-CN": "/resources/public", en: "/en/resources/public" },
