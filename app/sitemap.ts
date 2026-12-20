@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes = ['/', '/about', '/resources', '/course']
 
-  return routes.flatMap((route) => {
+  return [...routes, '/resources/public'].flatMap((route) => {
     const zh = `${baseUrl}${route === '/' ? '' : route}`
     const en = `${baseUrl}/en${route === '/' ? '' : route}`
     return [

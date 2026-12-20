@@ -1,6 +1,9 @@
 "use client";
 
 import styles from "../page.module.css";
+import tabs from "./resource-tabs.module.css";
+import { usePathname } from "next/navigation";
+import { publicResources } from "@/lib/public-resources";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { BrandMark } from "@/components/brand-mark";
@@ -11,6 +14,8 @@ import { JoinCta } from "@/components/join-cta";
 export default function ResourcesPage() {
   const { t, language } = useLanguage();
   const r = t.resourcesPage;
+  const p = publicResources[language];
+  const isPublic = usePathname().endsWith("/public");
 
   const rowsOf = (rows: Array<{ name: string; kind: string; note: string; url: string }>) => (
     <>
@@ -68,11 +73,24 @@ export default function ResourcesPage() {
         <div className={styles.wrap}>
           <section className={styles.heroPage}>
             <div>
-              <h1 className={styles.h1}>{r.title}</h1>
-              <p className={styles.lede}>{r.lede}</p>
+              <h1 className={styles.h1}>{isPublic ? p.title : r.title}</h1>
+              <p className={styles.lede}>{isPublic ? p.lede : r.lede}</p>
             </div>
           </section>
 
+          <nav aria-label={p.navLabel} className={tabs.switcher}>
+            <a href={localePath(language, "/resources")} aria-current={!isPublic ? "page" : undefined}>{p.professional}</a>
+            <a href={localePath(language, "/resources/public")} aria-current={isPublic ? "page" : undefined}>{p.public}</a>
+          </nav>
+
+          {isPublic ? p.groups.map((group) => (
+            <section key={group.title} className={styles.section}>
+              <div className={styles.secHead}>
+                <h2 className={styles.hSec}>{group.title}</h2>
+              </div>
+              {rowsOf(group.rows)}
+            </section>
+          )) : <>
           {r.stages.map((stage) => (
             <section key={stage.no} className={styles.section}>
               <div className={styles.secHead}>
@@ -99,6 +117,7 @@ export default function ResourcesPage() {
               <JoinCta src="resources-end" label={r.endCta.button} />
             </div>
           </section>
+          </>}
         </div>
       </main>
     </div>

@@ -1,0 +1,26 @@
+.switcher {
+  display: flex;
+  gap: clamp(16px, 4vw, 36px);
+  border-bottom: 1px solid var(--home-line-strong);
+}
+
+.switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.switcher a:hover,
+.switcher a[aria-current="page"] {
+  border-bottom-color: var(--home-ink);
+}
+
+.switcher a:focus-visible {
+  outline: 2px solid var(--home-ink);
+  outline-offset: 3px;
+}
