@@ -81,7 +81,7 @@ export const winterCourse = {
     learningItems: [
       { title: "中文小班研讨", body: "课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
       { title: "每周专题讲座", body: "讲座结合当周主题，讨论模型训练、安全评测和标准如何用于实践。欢迎带着阅读或作业中的问题来交流。具体讲题以课程通知为准。" },
-      { title: "北京周末交流", body: "课程后段拟安排线下分享和圆桌，供两个方向的学员交流。时间、地点和参访安排另行通知。" },
+      { title: "北京周末交流", body: "课程后段拟安排线下分享和圆桌，供两个方向的学员交流。时间和地点另行通知。" },
     ],
     finish: "学完你能带走什么",
     finishIntro: "通过研讨和作业，你会练习用证据说明自己对一个 AI 安全问题的判断，并找出下一步值得研究的问题。",
@@ -177,7 +177,7 @@ export const winterCourse = {
     learningItems: [
       { title: "Small-group seminars", body: "Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
       { title: "Weekly guest sessions", body: "Talks link the readings to research and practice in model training, safety evaluation and standards. Bring questions from your readings, assignments or other work. Final talk topics will be announced separately." },
-      { title: "A weekend in Beijing", body: "In-person talks and roundtables are planned for both tracks later in the course. The time, venue and any visits will be announced once confirmed." },
+      { title: "A weekend in Beijing", body: "In-person talks and roundtables are planned for both tracks later in the course. The time and venue will be announced once confirmed." },
     ],
     finish: "What you’ll take away",
     finishIntro: "In seminars and assignments, you’ll practise using evidence to explain your judgement on a specific AI safety question and decide what to investigate next.",
