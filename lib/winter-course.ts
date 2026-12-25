@@ -70,6 +70,7 @@ export const winterCourse = {
         ["Tricia", "模型训练与对齐方法", "seed-rose-v5", ["前 ByteDance Seed 团队成员"]],
         ["Pascal Berrang", "AI 安全核验与零知识证明", "birmingham-cel", ["伯明翰大学计算机安全副教授", "新加坡 AI 安全中心（SASH）AI 核验技术负责人"]],
         ["Xin Cynthia Chen", "大模型安全约束与评测", "eth-cel", ["苏黎世联邦理工学院博士研究生", "Solaris Research 联合创始人"]],
+        ["吴家兴", "研究语言模型的机制可解释性和对齐。", null, ["复旦大学、上海创智学院博士生"]],
       ]],
       ["前沿治理", [
         ["Sarah Sun", "技术安全与前沿治理课程导论", "ocasc-cel", ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点CEO", "国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席"]],
@@ -79,7 +80,7 @@ export const winterCourse = {
       ]],
     ],
     learningItems: [
-      { title: "中文小班研讨", body: "课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
+      { title: "中文小班研讨", body: "助教参与选编阅读材料和制作课件。学员课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
       { title: "每周专题讲座", body: "讲座结合当周主题，讨论模型训练、安全评测和标准如何用于实践。欢迎带着阅读或作业中的问题来交流。具体讲题以课程通知为准。" },
       { title: "北京周末交流", body: "课程后段拟安排线下分享和圆桌，供两个方向的学员交流。时间和地点另行通知。" },
     ],
@@ -167,6 +168,7 @@ export const winterCourse = {
         ["Tricia", "Model training and alignment methods", "seed-rose-v5", ["Former ByteDance Seed team member"]],
         ["Pascal Berrang", "AI safety verification and zero-knowledge proofs", "birmingham-cel", ["Associate Professor of Computer Security, University of Birmingham", "Lead Researcher, Verification (SASH)"]],
         ["Xin Cynthia Chen", "Safety constraints and evaluations for large models", "eth-cel", ["PhD student, ETH Zurich", "Co-founder, Solaris Research"]],
+        ["Jiaxing Wu", "Studies mechanistic interpretability and alignment in language models.", null, ["PhD student, Fudan University and Shanghai Innovation Institute"]],
       ]],
       ["Frontier AI Governance", [
         ["Sarah Sun", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel", ["Research Affiliate, Oxford Martin AI Governance Initiative", "CEO, Beijing Anlan Singularity Technology Co., Ltd.", "Co-chair, Affiliate Programming Working Group, IASEAI"]],
@@ -176,7 +178,7 @@ export const winterCourse = {
       ]],
     ],
     learningItems: [
-      { title: "Small-group seminars", body: "Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
+      { title: "Small-group seminars", body: "Teaching assistants help select readings and prepare slides. Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
       { title: "Weekly guest sessions", body: "Talks link the readings to research and practice in model training, safety evaluation and standards. Bring questions from your readings, assignments or other work. Final talk topics will be announced separately." },
       { title: "A weekend in Beijing", body: "In-person talks and roundtables are planned for both tracks later in the course. The time and venue will be announced once confirmed." },
     ],
