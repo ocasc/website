@@ -59,6 +59,19 @@ export const winterCourse = {
       },
     ],
     learning: "课程形式",
+    taTitle: "课程助教",
+    taPlaceholderLabel: "灰色头像占位，非本人照片",
+    taTracks: [
+      ["技术安全", [
+        ["张杰", "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。", null, ["在上海人工智能实验室研究前沿 AI 风险。"]],
+        ["Qianwei Sun", "曾任职于华为。", null, ["某金融集团 AI 安全工程师"]],
+      ]],
+      ["前沿治理", [
+        ["黄艺琳", "曾参与前沿 AI 治理课程的中文翻译，并带领学员研讨。", null, ["MATS Scholar，研究中美 AI 治理与协调。"]],
+        ["Andy", "曾在公共部门从事大模型监管与互联网治理工作，关注 AI 治理研究与实务。", null, ["复旦大学博士"]],
+        ["关静同（Liem Guan）", "曾任法国人工智能安全中心（CeSIA）Research Fellow，参与欧盟《人工智能法》配套行为准则的合规追踪研究。", null, ["巴黎政治学院 AI Safety Hub 主席"]],
+      ]],
+    ],
     speakersTitle: "讲座嘉宾",
     speakersIntro: "研究者和从业者将在专题讲座中分享他们的研究和实践经验。",
     placeholderLabel: "灰色头像占位，非本人照片",
@@ -157,6 +170,19 @@ export const winterCourse = {
       },
     ],
     learning: "Course format",
+    taTitle: "Teaching assistants",
+    taPlaceholderLabel: "Gray placeholder silhouette, not a photo of the teaching assistant",
+    taTracks: [
+      ["Technical AI Safety", [
+        ["Jie Zhang", "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.", null, ["Jie studies frontier AI risks at Shanghai AI Laboratory."]],
+        ["Qianwei Sun", "Qianwei previously worked at Huawei.", null, ["AI safety engineer at a financial services group"]],
+      ]],
+      ["Frontier AI Governance", [
+        ["Yilin Huang", "Yilin helped translate and facilitate a Chinese-language course on frontier AI governance.", null, ["MATS Scholar studying US–China AI governance and coordination"]],
+        ["Andy", "Andy previously worked in the public sector on the regulation of large AI models and internet governance. He focuses on AI governance research and practice.", null, ["PhD, Fudan University"]],
+        ["Liem Guan (关静同)", "As a research fellow at CeSIA in France, he helped build a database to track compliance with the Code of Practice under the EU AI Act.", null, ["President of the AI Safety Hub at Sciences Po"]],
+      ]],
+    ],
     speakersTitle: "Guest speakers",
     speakersIntro: "In the guest sessions, researchers and practitioners will share what they’ve learned in their work.",
     placeholderLabel: "Gray placeholder silhouette, not a photo of the speaker",

@@ -22,10 +22,39 @@ export function WinterCoursePage({ language }: { language: Language }) {
   ];
   const sections = [
     ["speakers", en ? "Speakers" : c.speakersTitle],
+    ["teaching-assistants", en ? "TAs" : c.taTitle],
     ["syllabus", en ? "Syllabus" : "六周课纲"],
     ["format", en ? "Format" : c.learning],
     ["apply", en ? "Applying" : c.application],
   ];
+
+  function renderPeople(
+    tracks: typeof c.speakerTracks | typeof c.taTracks,
+    prefix: "guest" | "ta",
+    placeholderLabel: string,
+  ) {
+    return tracks.map(([track, people], i) => (
+      <section className={styles.speakerGroup} key={track} aria-labelledby={`${prefix}-track-${i}`}>
+        <h3 id={`${prefix}-track-${i}`}>{track}</h3>
+        <ul className={styles.speakerList} role="list">
+          {people.map(([name, detail, portrait, titles]) => (
+            <li className={styles.speaker} key={name}>
+              {portrait ? (
+                <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={72} height={72} alt={c.portraitLabel} />
+              ) : (
+                <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
+              )}
+              <div>
+                <h4>{name}</h4>
+                <p className={styles.speakerTitles}>{titles.map((title) => <span key={title}>{title}</span>)}</p>
+                <p className={styles.speakerTopic}>{detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ));
+  }
 
   return (
     <div className={`${site.page} ${styles.course}`} lang={en ? "en" : "zh-CN"}>
@@ -81,7 +110,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
         </nav>
 
         <nav className={styles.sections} aria-label={c.navLabel}>
-          <ul role="list">
+          <ul role="list" style={{ gridTemplateColumns: `repeat(${sections.length}, auto)` }}>
             {sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
           </ul>
         </nav>
@@ -91,27 +120,14 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <h2 id="speakers-title">{c.speakersTitle}</h2>
             <p>{c.speakersIntro}</p>
           </div>
-          {c.speakerTracks.map(([track, guests], i) => (
-            <section className={styles.speakerGroup} key={track} aria-labelledby={`guest-track-${i}`}>
-              <h3 id={`guest-track-${i}`}>{track}</h3>
-              <ul className={styles.speakerList} role="list">
-                {guests.map(([name, topic, portrait, titles]) => (
-                  <li className={styles.speaker} key={name}>
-                    {portrait ? (
-                      <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={72} height={72} alt={c.portraitLabel} />
-                    ) : (
-                      <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={c.placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
-                    )}
-                    <div>
-                      <h4>{name}</h4>
-                      <p className={styles.speakerTitles}>{titles.map((title) => <span key={title}>{title}</span>)}</p>
-                      <p className={styles.speakerTopic}>{topic}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
+          {renderPeople(c.speakerTracks, "guest", c.placeholderLabel)}
+        </section>
+
+        <section className={styles.section} id="teaching-assistants" aria-labelledby="teaching-assistants-title">
+          <div className={styles.sectionIntro}>
+            <h2 id="teaching-assistants-title">{c.taTitle}</h2>
+          </div>
+          {renderPeople(c.taTracks, "ta", c.taPlaceholderLabel)}
         </section>
 
         <section className={styles.section} id="syllabus" aria-labelledby="syllabus-title">
