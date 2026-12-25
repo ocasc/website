@@ -87,6 +87,7 @@ export const winterCourse = {
     finishIntro: "通过研讨和作业，你会练习用证据说明自己对一个 AI 安全问题的判断，并找出下一步值得研究的问题。",
     finishItems: [
       { title: "结课证明", body: "达到结课要求的学员可获得 OCASC 出具的结课证明。" },
+      { title: "全额奖学金", body: "课程结束后，教学团队将根据学员的作业质量、研讨贡献和学习进步，在技术安全和前沿治理两个方向各评选一名优秀学员。我们将向两名获奖学员全额返还学费。" },
       { title: "研究与职业路径", body: "课程介绍 MATS Scholars、Anthropic Fellows 等研究项目，也讲如何积累研究经历、准备项目作品。方向匹配且有合适机会时，社区可推荐。录取和招聘由相关机构独立决定。" },
     ],
     curriculumCredit: "部分课纲参考 BlueDot Impact 的公开课程材料。",
@@ -183,6 +184,7 @@ export const winterCourse = {
     finishIntro: "In seminars and assignments, you’ll practise using evidence to explain your judgement on a specific AI safety question and decide what to investigate next.",
     finishItems: [
       { title: "Certificate of completion", body: "OCASC issues a certificate of completion to participants who meet the course requirements." },
+      { title: "Full scholarships", body: "After the course, the teaching team will select one participant from each track based on the quality of their assignments, their contributions to seminar discussions and their progress over the six weeks. Both recipients will receive a full tuition refund." },
       { title: "Research and career paths", body: "Learn about MATS Scholars, Anthropic Fellows and other research programmes, and how to build research experience and prepare work samples. OCASC may make referrals when there’s a suitable opportunity and a good fit. Each organisation decides whom to admit or hire." },
     ],
     curriculumCredit: "Parts of the syllabus draw on BlueDot Impact’s public course materials.",
