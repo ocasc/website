@@ -40,17 +40,15 @@
 .sectionIntro p { margin: 10px 0 0; }
 .prose { margin: 0; }
 .trackChooser, .trackDetail { display: none; }
-.tracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(30px, 5vw, 65px); margin-top: 29px; }
+.tracks, .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(30px, 5vw, 65px); margin-top: 29px; }
 .track { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 98px; }
 .track header { padding-bottom: 18px; min-height: 110px; }
 .track h3 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -.02em; font-weight: 750; }
 .track header p { margin: 8px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.64; }
 .weekList, .steps { list-style: none; margin: 0; padding: 0; }
-.weekList li { display: grid; grid-template-columns: 25px minmax(0, 1fr); gap: 10px; padding: 0; min-width: 0; }
-.weekList li + li { margin-top: 17px; }
 .week { color: var(--home-crimson); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; padding-top: 1px; }
-.weekList h4, .row h3 { margin: 0; font-size: 16px; font-weight: 770; line-height: 1.42; }
-.weekList p, .row p { margin: 4px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.65; }
+.row h3 { margin: 0; font-size: 16px; font-weight: 770; line-height: 1.42; }
+.row p { margin: 4px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.65; }
 .editorial { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.66fr); gap: 18px clamp(28px, 6vw, 84px); align-items: start; }
 .editorial h2 { max-width: 12em; }
 .editorial .prose { max-width: 43em; }
@@ -65,29 +63,41 @@
 .steps .row p { margin-top: 4px; }
 .closingAction { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .closingNote { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
-.speakerGroup { margin-top: 26px; }
-.speakerGroup h3 { margin: 0 0 10px; font-size: 20px; font-weight: 780; letter-spacing: -.015em; }
-.speakerList { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
-.speaker { display: grid; grid-template-rows: auto 1fr; gap: 10px; min-width: 0; padding: 14px 15px; background: #f9f7f6; overflow-wrap: anywhere; }
-.speaker h4 { margin: 0; font-size: 15px; font-weight: 760; line-height: 1.42; }
-.speakerTitles { display: grid; gap: 1px; margin: 4px 0 0; font-size: 13px; line-height: 1.48; }
-.speakerTopic { margin: 7px 0 0; font-size: 14px; font-weight: 580; color: var(--home-ink); line-height: 1.52; }
-.avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.opening, .sectionIntro { scroll-margin-top: 115px; }
+.opening { margin-top: 26px; max-width: 43em; }
+.chapter { border-top: 1px solid var(--course-divider); min-width: 0; padding-block: 22px 26px; }
+.chapter:last-child { padding-bottom: 0; }
+.byline, .sectionIntro .byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
+  margin: 0;
+  color: var(--home-crimson);
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 740;
+  text-wrap: pretty;
+}
+.sectionIntro .byline { margin-top: 22px; }
+.byline b { font-weight: inherit; }
+.byline time { color: var(--course-muted); font-weight: 520; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.question { font-size: clamp(18px, 1.8vw, 21px); font-weight: 740; line-height: 1.5; margin: 7px 0 0; text-wrap: pretty; }
+.speakerList { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 15px; }
+.speaker { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 13px; align-items: start; min-width: 0; overflow-wrap: anywhere; }
+.speaker strong { display: block; font-size: 16px; font-weight: 760; line-height: 1.42; }
+.speakerTitles { display: grid; gap: 2px; color: var(--course-muted); margin: 3px 0 0; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
+.avatar { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.caption { color: var(--course-muted); margin: 22px 0 0; font-size: 14px; line-height: 1.65; }
 .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
 .footer strong { font-size: 14px; font-weight: 760; }
 .footer p { color: var(--course-muted); font-size: 12px; margin: 5px 0 0; }
 .footer nav { display: flex; gap: 18px; align-items: flex-start; color: var(--course-muted); font-size: 13px; }
 .footer a { text-decoration: underline; text-underline-offset: .19em; }
-@media (min-width: 769px) {
-  .speakerGroup { margin-top: 20px; }
-  .speaker { grid-template: auto / 56px minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px 12px; }
-  .avatar { width: 56px; height: 56px; }
-  .speakerTopic { margin-top: 5px; }
-}
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
-    /* Share the track header and all six week rows, even when descriptions wrap. */
-    .track { display: grid; grid-row: span 7; grid-template-rows: subgrid; }
+    /* Share the track header and all seven week rows, even when descriptions wrap. */
+    .track { display: grid; grid-row: span 8; grid-template-rows: subgrid; }
     .track header { min-height: 0; }
     .weekList { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
   }
@@ -110,6 +120,7 @@
   .sections ul { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 0 3px; }
   .sections a { justify-content: center; text-align: center; }
   .tracks { grid-template-columns: 1fr; gap: 33px; }
+  .examples { grid-template-columns: 1fr; margin-top: 20px; }
   .track header { min-height: 0; }
   .editorial { grid-template-columns: 1fr; gap: 13px; }
   .editorial h2 { max-width: none; }
@@ -120,13 +131,9 @@
   .actions { column-gap: 12px; }
   .facts { padding-block: 13px; }
   .facts dt, .facts dd { padding-block: 5px; }
-  .speakerList { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .speaker { grid-template: auto / 48px minmax(0, 1fr); align-items: start; gap: 12px; padding: 11px 0; background: transparent; overflow-wrap: normal; }
-  .speaker + .speaker { border-top: 1px solid var(--course-divider); }
-  .avatar { width: 48px; height: 48px; }
-  .speaker h4 { font-size: 16px; line-height: 1.35; }
-  .speakerTitles { margin-top: 3px; font-size: 13px; line-height: 1.42; color: var(--course-muted); }
-  .speakerTopic { margin-top: 5px; line-height: 1.42; }
+  .speaker { grid-template-columns: 46px minmax(0, 1fr); gap: 11px; }
+  .speakerList { gap: 14px; margin-top: 13px; }
+  .chapter { padding-block: 18px 21px; }
 }
 @supports not (grid-template-rows: subgrid) {
   .trackChooser li { display: block; }

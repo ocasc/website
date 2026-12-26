@@ -308,7 +308,7 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: '前沿 AI 安全课程',
-            body: '2026 冬季课程设技术安全和前沿治理两个方向，六周中文小班研讨。',
+            body: '2026 冬季课程共七个周末，设技术安全和前沿治理两个方向，使用中文研讨。',
             link: '查看冬季课程',
             url: '/course',
           },
@@ -390,7 +390,7 @@ export const translations: Record<Language, Translations> = {
             {
               name: '前沿 AI 安全课程（中文）',
               kind: '本社课程',
-              note: '六周中文小班研讨，设技术安全和前沿治理两个方向。',
+              note: '七个周末的中文研讨，设技术安全和前沿治理两个方向。',
               url: '/course',
             },
             {
@@ -697,7 +697,7 @@ export const translations: Record<Language, Translations> = {
         titleLine2: 'for AI Safety China',
         titleAccent: '',
         titleTail: '',
-        lede: 'A professional network for Chinese-language readers: regular talks and paper readings, a six-week co-learning course, and in-person meetups. Bring your questions to peers in AI safety research, engineering, and governance, and hear how founders and investors see the field.',
+        lede: 'A professional network for Chinese-language readers: regular talks and paper readings, a co-learning course, and in-person meetups. Bring your questions to peers in AI safety research, engineering, and governance, and hear how founders and investors see the field.',
         metaAffiliate: 'Member organization of the International Association for Safe and Ethical AI (IASEAI)',
         metaMid: 'Mostly online',
         metaLang: 'Chinese / English',
@@ -716,7 +716,7 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: 'Frontier AI safety course',
-            body: 'A six-week course taught in Chinese, with tracks in technical AI safety and frontier AI governance.',
+            body: 'Seven weekends of seminars in Chinese. Choose technical AI safety or frontier AI governance.',
             link: 'View winter course',
             url: '/course',
           },
@@ -798,7 +798,7 @@ export const translations: Record<Language, Translations> = {
             {
               name: 'Frontier AI Safety Course (Chinese)',
               kind: 'Our own course',
-              note: 'Six weeks of small-group seminars in Chinese, with technical safety and frontier AI governance tracks.',
+              note: 'Seven weekends of seminars in Chinese, with tracks in technical AI safety and frontier AI governance.',
               url: '/course',
             },
             {
