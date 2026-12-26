@@ -88,7 +88,12 @@
 .speaker strong { display: block; font-size: 16px; font-weight: 760; line-height: 1.42; }
 .speakerTitles { display: grid; gap: 2px; color: var(--course-muted); margin: 3px 0 0; font-size: 14px; line-height: 1.55; text-wrap: pretty; }
 .avatar { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
-.caption { color: var(--course-muted); margin: 22px 0 0; font-size: 14px; line-height: 1.65; }
+.faq { min-width: 0; }
+.faq details + details { border-top: 1px solid var(--course-divider); }
+.faq summary { display: list-item; cursor: pointer; padding-block: 11px; font-size: 16px; line-height: 1.5; font-weight: 650; }
+.faq summary:hover, .faq summary::marker { color: var(--home-crimson); }
+.faq summary:focus-visible { outline: 2px solid var(--home-crimson); outline-offset: 3px; }
+.faq p { margin: 0 0 14px; max-width: 43em; color: var(--course-muted); font-size: 15px; line-height: 1.65; }
 .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
 .footer strong { font-size: 14px; font-weight: 760; }
 .footer p { color: var(--course-muted); font-size: 12px; margin: 5px 0 0; }

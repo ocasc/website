@@ -169,7 +169,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
               </li>
             ))}
           </ol>
-          <p className={styles.caption}>{c.curriculumCredit}</p>
         </section>
 
         <section className={`${styles.section} ${styles.editorial}`} id="format" aria-labelledby="format-title">
@@ -201,6 +200,18 @@ export function WinterCoursePage({ language }: { language: Language }) {
           <div className={styles.quotes}>
             {c.feedbackQuotes.map((quote) => (
               <blockquote key={quote}>“{quote}”</blockquote>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.editorial}`} id="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">{c.faqTitle}</h2>
+          <div className={styles.faq}>
+            {c.faq.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
             ))}
           </div>
         </section>

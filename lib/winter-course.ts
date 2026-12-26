@@ -173,8 +173,8 @@ export const winterCourse = {
       },
     } satisfies Record<Contributor, Profile>,
     learningItems: [
-      { title: "中文研讨", body: "助教团队讲授两个方向的绝大部分内容，课前选编论文和案例、制作课件，课上带大家核对评测结果、比较治理方案。部分助教也是拟邀讲座嘉宾。学员课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
-      { title: "专题讲座", body: "讲座结合当周主题，讨论模型训练、安全评测和标准如何用于实践。欢迎带着阅读或作业中的问题来交流。具体讲题以课程通知为准。" },
+      { title: "中文研讨", body: "学员课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
+      { title: "专题讲座", body: "讲座结合当周主题，讨论模型训练、安全评测和标准如何用于实践。欢迎带着阅读或作业中的问题来交流。" },
       { title: "北京周末交流", body: "课程后段拟安排线下分享和圆桌，供两个方向的学员交流。时间和地点另行通知。" },
     ],
     finish: "学完你能带走什么",
@@ -184,7 +184,21 @@ export const winterCourse = {
       { title: "全额奖学金", body: "课程结束后，教学团队将根据学员的作业质量、研讨贡献和学习进步，在技术安全和前沿治理两个方向各评选一名优秀学员。我们将向两名获奖学员全额返还学费。" },
       { title: "研究与职业路径", body: "课程介绍 MATS Scholars、Anthropic Fellows 等研究项目，也讲如何积累研究经历、准备项目作品。方向匹配且有合适机会时，社区可推荐。录取和招聘由相关机构独立决定。" },
     ],
-    curriculumCredit: "部分课纲参考 BlueDot Impact 的公开课程材料。",
+    faqTitle: "常见问题",
+    faq: [
+      {
+        question: "谁负责授课？",
+        answer: "两个方向的大部分课程由助教团队讲授。助教选编论文和案例、制作课件，带学员核对评测结果、比较治理方案。部分助教也是拟邀讲座嘉宾。",
+      },
+      {
+        question: "谁可以参加专题讲座？",
+        answer: "讲座仅向已录取并付费的学员开放。具体讲题和时间以课程通知为准。",
+      },
+      {
+        question: "谁主办课程？课纲来自哪里？",
+        answer: "本期课程由 OCASC 独立运营，部分课纲参考 BlueDot Impact 的公开课程材料。",
+      },
+    ],
     feedbackTitle: "首期学员反馈",
     feedbackNote: "首期中文共学结课问卷，匿名节选。",
     feedbackQuotes: [
@@ -330,8 +344,8 @@ export const winterCourse = {
       },
     } satisfies Record<Contributor, Profile>,
     learningItems: [
-      { title: "Seminars in Chinese", body: "Teaching assistants teach most sessions in both tracks. They select papers and cases, prepare slides, and help participants check evaluation results and compare governance proposals. Some have also been invited to give talks. Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
-      { title: "Guest sessions", body: "Talks link the readings to research and practice in model training, safety evaluation and standards. Bring questions from your readings, assignments or other work. Final talk topics will be announced separately." },
+      { title: "Seminars in Chinese", body: "Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
+      { title: "Guest sessions", body: "Talks link the readings to research and practice in model training, safety evaluation and standards. Bring questions from your readings, assignments or other work." },
       { title: "A weekend in Beijing", body: "In-person talks and roundtables are planned for both tracks later in the course. The time and venue will be announced once confirmed." },
     ],
     finish: "What you’ll take away",
@@ -341,7 +355,21 @@ export const winterCourse = {
       { title: "Full scholarships", body: "After the course, the teaching team will select one participant from each track based on the quality of their assignments, their contributions to seminar discussions and their progress during the course. Both recipients will receive a full tuition refund." },
       { title: "Research and career paths", body: "Learn about MATS Scholars, Anthropic Fellows and other research programmes, and how to build research experience and prepare work samples. OCASC may make referrals when there’s a suitable opportunity and a good fit. Each organisation decides whom to admit or hire." },
     ],
-    curriculumCredit: "Parts of the syllabus draw on BlueDot Impact’s public course materials.",
+    faqTitle: "FAQ",
+    faq: [
+      {
+        question: "Who teaches the course?",
+        answer: "Teaching assistants lead most sessions in both tracks. They select papers and cases, prepare slides and help students check evaluation results and compare governance proposals. Some are also prospective guest speakers.",
+      },
+      {
+        question: "Who can attend guest talks?",
+        answer: "Only students who have been admitted and paid the course fee can attend. The course team will confirm the topics and times.",
+      },
+      {
+        question: "Who runs the course? What sources does it use?",
+        answer: "OCASC runs the course independently. Parts of the syllabus draw on BlueDot Impact’s public course materials.",
+      },
+    ],
     feedbackTitle: "From our first cohort",
     feedbackNote: "Anonymous excerpts from the end-of-course survey, translated from Chinese.",
     feedbackQuotes: [
