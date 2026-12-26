@@ -49,6 +49,8 @@ GitHub token 的申请与作用域见 [`docs/github-setup.md`](docs/github-setup
 
 ## 部署
 
+[站外监控与邮件告警](docs/monitoring.md)可在独立机器上选配，检查首页和活动接口。合并代码不会自动启用监控。
+
 线上是两台机器、同一份代码：
 
 - **Aliyun `47.98.228.18`** —— `aisafety-cn.com`，公众看到的
