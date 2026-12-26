@@ -32,7 +32,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (next === language) return;
       const bare = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
       const target = next === 'en' ? (bare === '/' ? '/en' : `/en${bare}`) : bare;
-      router.push(target);
+      // 点击时读取最新的查询参数和章节锚点，同页跳转不会更新 usePathname。
+      const { search, hash } = window.location;
+      router.push(target + search + hash);
     },
     [language, pathname, router]
   );
