@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the OCASC website every five minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target
