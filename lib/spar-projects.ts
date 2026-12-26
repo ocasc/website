@@ -1,4 +1,6 @@
 export const sparSpring2027 = {
+  // SPAR's January 13 end-of-day Anywhere on Earth cutoff is noon UTC on January 14.
+  deadline: "2027-01-14T12:00:00Z",
   label: {
     zh: "2027 年春季 · 与中国或中文社群相关的项目",
     en: "Spring 2027 · Projects on China or for Chinese-speaking audiences",
@@ -31,3 +33,7 @@ export const sparSpring2027 = {
     },
   ],
 };
+
+export function isSparSpring2027Open(now: number) {
+  return now < Date.parse(sparSpring2027.deadline);
+}

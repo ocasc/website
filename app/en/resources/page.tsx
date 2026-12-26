@@ -1,3 +1,5 @@
-"use client";
+import { ProfessionalResources } from "../../resources/professional-resources";
 
-export { default } from "../../resources/page";
+export default function Page() {
+  return <ProfessionalResources language="en" />;
+}
