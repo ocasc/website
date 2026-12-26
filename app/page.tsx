@@ -51,6 +51,33 @@ export default function HomePage() {
 
   const visible = expanded ? sorted : sorted.slice(0, 4);
 
+  // 活动异步加载时浏览器找不到片段目标。只处理本次导航，避免手动收起后又展开。
+  const [pendingAnchor, setPendingAnchor] = useState("");
+  useEffect(() => {
+    function readAnchor() {
+      const id = window.location.hash.slice(1);
+      setPendingAnchor(id.startsWith("ev-") ? id : "");
+    }
+    readAnchor();
+    window.addEventListener("hashchange", readAnchor);
+    return () => window.removeEventListener("hashchange", readAnchor);
+  }, [language]);
+
+  useEffect(() => {
+    if (!pendingAnchor || loading) return;
+    const index = sorted.findIndex((event) => `ev-${event.id}` === pendingAnchor);
+    if (index >= visible.length && !expanded) {
+      setExpanded(true);
+      return;
+    }
+    if (index >= 0) {
+      const row = document.getElementById(pendingAnchor);
+      row?.focus({ preventScroll: true });
+      row?.scrollIntoView({ block: "start" });
+    }
+    setPendingAnchor("");
+  }, [pendingAnchor, loading, sorted, visible.length, expanded]);
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
