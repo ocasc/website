@@ -29,6 +29,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
   const profiles: Record<Contributor, Profile> = c.people;
 
   function renderPeople(team: readonly Contributor[], week: number) {
+    if (!team.length) return null;
     return (
       <ul className={styles.speakerList} role="list">
         {team.map((key) => {
@@ -45,7 +46,10 @@ export function WinterCoursePage({ language }: { language: Language }) {
                 <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={c.placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
               )}
               <div>
-                <strong>{name}</strong>
+                <div className={styles.creditLine}>
+                  <strong>{name}</strong>
+                  {key === "sarah" && <span>{c.courseLead}</span>}
+                </div>
                 <p className={styles.speakerTitles}>
                   {titles.map((title) => <span key={title}>{title}</span>)}
                   {note && week === firstWeek && <span>{note}</span>}
@@ -139,12 +143,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
                   <span>{en ? `Week ${i + 1}` : `第 ${i + 1} 周`}</span>
                   <time dateTime={slot.date}>{slot[language]}{i === 5 && (en ? " (proposed)" : "（拟）")}</time>
                 </h3>
-                {i === 0 && (
-                  <div className={styles.opening} data-session="intro">
-                    <h4>{c.opening}</h4>
-                    {renderPeople(["sarah"], i)}
-                  </div>
-                )}
+                {i === 0 && renderPeople(["sarah"], i)}
                 <div className={styles.tracks}>
                   {c.track.map((track) => {
                     const [title, question] = track.weeks[i];
