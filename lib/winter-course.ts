@@ -65,7 +65,7 @@ export const winterCourse = {
     taTracks: [
       ["技术安全", [
         ["张杰", "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。", "ta-technical-01-cel", ["在上海人工智能实验室研究前沿 AI 风险。"]],
-        ["Qianwei Sun", "曾任职于华为。", null, ["某金融集团 AI 安全工程师"]],
+        ["Gavin Sun", "曾任职于华为。", "ta-technical-02-cel", ["某金融集团 AI 安全工程师"]],
       ]],
       ["前沿治理", [
         ["黄艺琳", "曾参与前沿 AI 治理课程的中文翻译，并带领学员研讨。", "ta-governance-01-cel", ["MATS Scholar，研究中美 AI 治理与协调。"]],
@@ -177,7 +177,7 @@ export const winterCourse = {
     taTracks: [
       ["Technical AI Safety", [
         ["Jie Zhang", "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.", "ta-technical-01-cel", ["Jie studies frontier AI risks at Shanghai AI Laboratory."]],
-        ["Qianwei Sun", "Qianwei previously worked at Huawei.", null, ["AI safety engineer at a financial services group"]],
+        ["Gavin Sun", "Gavin previously worked at Huawei.", "ta-technical-02-cel", ["AI safety engineer at a financial services group"]],
       ]],
       ["Frontier AI Governance", [
         ["Yilin Huang", "Yilin helped translate and facilitate a Chinese-language course on frontier AI governance.", "ta-governance-01-cel", ["MATS Scholar studying US–China AI governance and coordination"]],
