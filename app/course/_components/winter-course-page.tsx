@@ -40,7 +40,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
           {people.map(([name, detail, portrait, titles]) => (
             <li className={styles.speaker} key={name}>
               {portrait ? (
-                <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={72} height={72} alt={c.portraitLabel} />
+                <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={72} height={72} alt={prefix === "ta" ? c.taPortraitLabel : c.portraitLabel} />
               ) : (
                 <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
               )}
