@@ -30,13 +30,6 @@ export const portraits = {
 export type Contributor = keyof typeof portraits;
 export type Profile = { name: string; titles: readonly string[]; note?: string };
 
-export const teachingPreview = [
-  { key: "vincent", zh: "模型评测", en: "Model evaluation" },
-  { key: "sarah", zh: "共同导论主讲", en: "Leads the joint introduction" },
-  { key: "pascal", zh: "核验方法", en: "Verification methods" },
-  { key: "yuxin", zh: "核验证据", en: "Evidence for verification" },
-] as const satisfies ReadonlyArray<{ key: Contributor; zh: string; en: string }>;
-
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["gavin"], governance: ["yilin"] },
   { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
@@ -66,8 +59,6 @@ export const winterCourse = {
     format: "七个周末 · 线上研讨（北京时间）",
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
-    teamHeading: "和谁一起学？",
-    teamNote: "以下是部分拟参与的教学团队，嘉宾、讲题和时间待确认。",
     study: "每周学什么？",
     studyIntro: "报名时任选一个方向。第一周，两班先一起上导论课，再分方向研讨。第 6 周，两个方向读同一份核验材料，分别讨论技术方法和证据。",
     trackNavLabel: "比较学习方向",
@@ -107,11 +98,11 @@ export const winterCourse = {
     ],
     learning: "课程形式",
     compare: "技术安全，还是前沿治理？",
-    exampleTitle: "第 6 周 · AI 安全核验",
+    exampleTitle: "研讨示例 · AI 安全核验",
     exampleNote: "研讨示例，拟邀嘉宾及时间待确认。",
     calendar: "以下为 2027 年拟定课表，按北京时间安排在周六。每周列出拟参与的教学团队，嘉宾、讲题和具体时间待确认。",
     breakNote: "2 月 6 日和 13 日拟停课，期间不安排必修研讨或作业截止日期。计划于 2 月 20 日白天复课。",
-    opening: "第 1 周 · 共同导论主讲",
+    opening: "共同导论主讲",
     portraitLabel: "插画头像",
     placeholderLabel: "灰色头像占位，非本人照片",
     scenario: "假设一家公司说：「今天上线的模型，就是上周通过安全评测的那个版本。」你会怎么核实？",
@@ -225,8 +216,6 @@ export const winterCourse = {
     format: "Seven weekends online, Beijing time",
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
-    teamHeading: "Who will you learn with?",
-    teamNote: "Here are some members of the proposed teaching team. Guests, topics and times are subject to confirmation.",
     study: "What will you study each week?",
     studyIntro: "Choose one track when you apply. Both tracks start with a shared introduction. In Week 6, you’ll read the same case and discuss it separately, focusing on technical methods or the evidence behind a claim.",
     trackNavLabel: "Compare tracks",
@@ -266,11 +255,11 @@ export const winterCourse = {
     ],
     learning: "Course format",
     compare: "Technical safety or frontier governance?",
-    exampleTitle: "Week 6 · AI safety verification",
+    exampleTitle: "Example · AI safety verification",
     exampleNote: "Example discussion. Guests and times are subject to confirmation.",
     calendar: "Proposed schedule for Saturdays in 2027, Beijing time. Each chapter lists the proposed teaching team. Guest speakers, talk topics and times are subject to confirmation.",
     breakNote: "No required seminars or assignment deadlines on 6 or 13 February. Sessions are set to resume during the day on 20 February.",
-    opening: "Week 1 · Joint introduction led by",
+    opening: "Joint introduction led by",
     portraitLabel: "Illustrated portrait",
     placeholderLabel: "Grey silhouette, not a photo",
     scenario: "Suppose a company says, “The model we released today is the same version that passed last week’s safety evaluation.” How would you check?",

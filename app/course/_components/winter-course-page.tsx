@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { type Language, translations } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
-import { COURSE_FORM, COURSE_START, portraits, schedule, teachingPreview, winterCourse, type Contributor, type Profile } from "@/lib/winter-course";
+import { COURSE_FORM, COURSE_START, portraits, schedule, winterCourse, type Contributor, type Profile } from "@/lib/winter-course";
 import Image from "next/image";
 import site from "../../page.module.css";
 import styles from "../course.module.css";
@@ -21,22 +21,19 @@ export function WinterCoursePage({ language }: { language: Language }) {
     [path("/about"), t.nav.about],
   ];
   const sections = [
-    ["example", en ? "Team & case" : "团队与示例"],
     ["syllabus", en ? "Syllabus" : "七周课纲"],
     ["format", en ? "Format" : c.learning],
     ["apply", en ? "Applying" : c.application],
   ];
 
-  const verification = schedule[5];
   const profiles: Record<Contributor, Profile> = c.people;
 
-  function renderPeople(team: readonly Contributor[], week?: number) {
+  function renderPeople(team: readonly Contributor[], week: number) {
     return (
       <ul className={styles.speakerList} role="list">
         {team.map((key) => {
           const { name, titles, note } = profiles[key];
           const portrait = portraits[key];
-          const topic = week === undefined && teachingPreview.find((item) => item.key === key)?.[language];
           const firstWeek = schedule.findIndex(({ technical, governance }) =>
             [...technical, ...governance].some((member) => member === key),
           );
@@ -48,10 +45,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
                 <svg className={styles.avatar} data-avatar="placeholder" viewBox="0 0 48 48" role="img" aria-label={c.placeholderLabel}><circle cx="24" cy="24" r="24" fill="#e4e0df" /><circle cx="24" cy="18" r="8" fill="#777273" /><path d="M9 39a15 15 0 0 1 30 0" fill="#777273" /></svg>
               )}
               <div>
-                <div className={styles.personLine}>
-                  <strong>{name}</strong>
-                  {topic && <span data-topic="">{topic}</span>}
-                </div>
+                <strong>{name}</strong>
                 <p className={styles.speakerTitles}>
                   {titles.map((title) => <span key={title}>{title}</span>)}
                   {note && week === firstWeek && <span>{note}</span>}
@@ -123,69 +117,59 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </ul>
         </nav>
 
-        <section className={styles.section} id="example" aria-labelledby="team-title example-title">
-          <div className={styles.teachingPreview} id="speakers">
-            <h2 id="team-title">{c.teamHeading}</h2>
-            <p>{c.teamNote}</p>
-            {renderPeople(teachingPreview.map(({ key }) => key))}
-          </div>
-          <div className={styles.sectionIntro}>
-            <h2 id="example-title">{c.compare}</h2>
-            <p className={styles.byline}>
-              <b>{c.exampleTitle}</b>
-              <time dateTime={verification.date}>{verification[language]}{en ? " (proposed)" : "（拟）"}</time>
-            </p>
-            <p>{c.scenario}</p>
-          </div>
-          <div className={styles.examples}>
-            {c.track.map((track, i) => (
-              <div className={styles.chapter} key={track.id}>
-                <h3 className={styles.byline}>{track.name}</h3>
-                <p className={styles.question}>{c.questions[i]}</p>
-              </div>
-            ))}
-          </div>
-          <p className={styles.caption}>{c.exampleNote}</p>
-        </section>
-
-        <section className={styles.section} id="syllabus" aria-labelledby="syllabus-title">
+        <section className={`${styles.section} ${styles.syllabus}`} id="syllabus" aria-labelledby="syllabus-title">
+          {/* Old team links now lead straight to the shared calendar. */}
+          <span id="speakers" className={styles.alias} />
+          <span id="team-title" className={styles.alias} />
+          <span id="teaching-assistants" className={styles.alias} />
           <div className={styles.sectionIntro}>
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
             <p>{c.calendar}</p>
             <p>{c.breakNote}</p>
           </div>
-          <div className={styles.opening} id="teaching-assistants">
-            <h3 className={styles.byline}>
-              <b>{c.opening}{en ? " " : "："}{profiles.sarah.name}</b>
-              <time dateTime={COURSE_START}>{schedule[0][language]}</time>
-            </h3>
-          </div>
-          <div className={styles.tracks}>
-            {c.track.map((track) => (
-              <section className={styles.track} key={track.id} id={track.id} aria-labelledby={`${track.id}-title`}>
-                <header><h3 id={`${track.id}-title`}>{track.name}<span className={styles.trackDetail}>{en ? " syllabus" : "课纲"}</span></h3><p>{track.fit}</p></header>
-                <ol className={styles.weekList} role="list">
-                  {schedule.map((slot, i) => {
+          <details className={styles.trackFit}>
+            <summary>{c.compare}</summary>
+            {c.track.map((track) => <p key={track.id}><strong>{track.name}</strong> {track.fit}</p>)}
+          </details>
+          <ol className={styles.weekList} role="list">
+            {schedule.map((slot, i) => (
+              <li className={styles.chapter} key={slot.date} id={`week-${i + 1}`} data-week={i + 1}>
+                <h3 className={styles.byline}>
+                  <span>{en ? `Week ${i + 1}` : `第 ${i + 1} 周`}</span>
+                  <time dateTime={slot.date}>{slot[language]}{i === 5 && (en ? " (proposed)" : "（拟）")}</time>
+                </h3>
+                {i === 0 && (
+                  <div className={styles.opening} data-session="intro">
+                    <h4>{c.opening}</h4>
+                    {renderPeople(["sarah"], i)}
+                  </div>
+                )}
+                <div className={styles.tracks}>
+                  {c.track.map((track) => {
                     const [title, question] = track.weeks[i];
                     return (
-                      <li className={styles.chapter} key={slot.date} data-week={i + 1}>
-                        <h4>
-                          <span className={styles.byline}>
-                            <span>{en ? `Week ${i + 1}` : `第 ${i + 1} 周`}</span>
-                            <time dateTime={slot.date}>{slot[language]}</time>
-                          </span>
-                          <b>{title}</b>
+                      <div className={styles.track} key={track.id} data-session={track.stream} id={i === 0 ? track.id : undefined}>
+                        <h4 id={i === 0 ? `${track.id}-title` : undefined}>
+                          <span>{track.name}</span>
+                          {title}
                         </h4>
                         <p className={styles.question}>{question}</p>
                         {renderPeople(slot[track.stream], i)}
-                      </li>
+                      </div>
                     );
                   })}
-                </ol>
-              </section>
+                </div>
+                {i === 5 && (
+                  <div className={styles.example} id="example">
+                    <p><strong id="example-title">{c.exampleTitle}</strong> {c.scenario}</p>
+                    {c.track.map((track, j) => <p key={track.id}><b>{track.name}</b> {c.questions[j]}</p>)}
+                    <small>{c.exampleNote}</small>
+                  </div>
+                )}
+              </li>
             ))}
-          </div>
+          </ol>
           <p className={styles.caption}>{c.curriculumCredit}</p>
         </section>
 
