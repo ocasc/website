@@ -417,124 +417,54 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
   }
 }
 
-// 自动发现仓库中的事件文件
+// 只有目录请求成功且没有匹配文件，才表示确实没有活动。
 async function discoverEventFiles(signal?: AbortSignal): Promise<string[]> {
-  try {
-    const url = `${GITHUB_CONFIG.apiBase}/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents`;
+  const url = `${GITHUB_CONFIG.apiBase}/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents`;
+  const headers: HeadersInit = { Accept: 'application/vnd.github.v3+json' };
+  if (GITHUB_CONFIG.token) headers.Authorization = `token ${GITHUB_CONFIG.token}`;
 
-    const headers: HeadersInit = {
-      'Accept': 'application/vnd.github.v3+json',
-    };
+  const response = await fetch(url, { headers, signal });
+  if (!response.ok) throw new Error(`GitHub events directory: HTTP ${response.status}`);
 
-    if (GITHUB_CONFIG.token) {
-      headers['Authorization'] = `token ${GITHUB_CONFIG.token}`;
-    }
-
-    let response;
-    try {
-    response = await fetch(url, {
-      headers,
-      signal,
-    });
-    } catch (error: any) {
-      if (error.name === 'AbortError') {
-      console.error('Aborted fetching repository contents');
-      } else {
-        console.error('Error fetching repository contents:', error);
-      }
-      return [];
-    }
-
-    if (!response.ok) {
-      console.error(`Failed to fetch repository contents: ${response.status}`);
-      return [];
-    }
-
-    const files = await response.json();
-
-    // 筛选出以 talk-, course-, seminar- 开头的 .md 文件
-    const eventFiles = files
-      .filter((file: any) =>
-        file.type === 'file' &&
-        file.name.endsWith('.md') &&
-        (file.name.startsWith('talk-') ||
-          file.name.startsWith('course-') ||
-          file.name.startsWith('hackathon-') ||
-          file.name.startsWith('meetup-') ||
-          file.name.startsWith('seminar-'))
-      )
-      .map((file: any) => file.name);
-
-    console.log('发现的事件文件:', eventFiles);
-    return eventFiles;
-  } catch (error) {
-    console.error('Error discovering event files:', error);
-    return [];
-  }
+  const files: { type: string; name: string }[] = await response.json();
+  return files
+    .filter(file => file.type === 'file' && /^(talk|course|hackathon|meetup|seminar)-.*\.md$/.test(file.name))
+    .map(file => file.name);
 }
 
-// 获取所有事件数据（支持外部传入 AbortSignal，实现全链路可取消）
 export async function fetchAllEvents(signal?: AbortSignal): Promise<GitHubEventData[]> {
-  try {
-    // 自动发现事件文件
-    const filePaths = await discoverEventFiles(signal);
+  const filePaths = await discoverEventFiles(signal);
+  // 任何一条拉取失败都不能用不完整的结果覆盖上次成功的快照。
+  const events = await Promise.all(filePaths.map(async (filePath) => {
+    const content = await fetchGitHubFile(filePath, signal);
+    const event = content && parseEventFromMarkdown(content, filePath);
+    if (!event) throw new Error(`Failed to load event: ${filePath}`);
+    return event;
+  }));
 
-    if (filePaths.length === 0) {
-      console.log('未发现任何事件文件，使用默认文件列表');
-      // 如果自动发现失败，使用默认文件列表
-      const defaultFiles = [
-        'talk-01-black-box-is-not-black.md',
-        'talk-02-introduction-to-ai-safety.md',
-        'talk-03-overcoming-core-knowledge-deficits-in-multi-modal-language-models.md',
-        'seminar-01.md',
-        'course-01-llm-agents.md',
-      ];
-      filePaths.push(...defaultFiles);
+  // 按日期从近到远排序
+  events.sort((a, b) => {
+    const parseEventDate = (dateStr: string) => {
+      const match = dateStr.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
+      if (!match) return null;
+
+      return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+    };
+
+    const dateA = parseEventDate(a.date);
+    const dateB = parseEventDate(b.date);
+
+    if (dateA !== null && dateB !== null) {
+      return dateB - dateA;
     }
 
-    const events: GitHubEventData[] = [];
+    if (dateA !== null) return -1;
+    if (dateB !== null) return 1;
 
-    // 并行获取所有文件
-    const promises = filePaths.map(async (filePath) => {
-      const content = await fetchGitHubFile(filePath, signal);
-      if (content) {
-        const event = parseEventFromMarkdown(content, filePath);
-        if (event) {
-          events.push(event);
-        }
-      }
-    });
+    return a.title.localeCompare(b.title);
+  });
 
-    await Promise.all(promises);
-
-    // 按日期从近到远排序
-    events.sort((a, b) => {
-      const parseEventDate = (dateStr: string) => {
-        const match = dateStr.match(/^(\d{4})\/(\d{2})\/(\d{2})$/);
-        if (!match) return null;
-
-        return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-      };
-
-      const dateA = parseEventDate(a.date);
-      const dateB = parseEventDate(b.date);
-
-      if (dateA !== null && dateB !== null) {
-        return dateB - dateA;
-      }
-
-      if (dateA !== null) return -1;
-      if (dateB !== null) return 1;
-
-      return a.title.localeCompare(b.title);
-    });
-
-    console.log(`成功解析 ${events.length} 个事件`);
-    return events;
-  } catch (error) {
-    console.error('Error fetching events:', error);
-    return [];
-  }
+  return events;
 }
 
 // 获取单个事件数据（支持外部传入 AbortSignal）
