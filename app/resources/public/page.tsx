@@ -1,4 +1,5 @@
 import { sectionMetadata } from "@/lib/section-metadata";
+import ResourcesPage from "../resources-page";
 
 export const metadata = sectionMetadata(
   "/resources/public",
@@ -7,4 +8,6 @@ export const metadata = sectionMetadata(
   "通过视频和书籍了解 AI 安全。",
 );
 
-export { default } from "@/app/resources/page";
+export default function Page() {
+  return <ResourcesPage />;
+}

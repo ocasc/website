@@ -1,5 +1,5 @@
 // 测试GitHub连接和文件解析
-const { fetchAllEvents } = require('../lib/github-events.ts');
+const { fetchAllEvents } = require('../build/events/github-events.js');
 
 async function testGitHubConnection() {
   console.log('🔗 测试GitHub连接...\n');
@@ -21,6 +21,7 @@ async function testGitHubConnection() {
       console.log('   1. GitHub Token无效或权限不足');
       console.log('   2. 仓库中没有符合条件的文件');
       console.log('   3. 网络连接问题');
+      process.exitCode = 1;
       return;
     }
     
@@ -64,6 +65,7 @@ async function testGitHubConnection() {
     console.log('\n🎉 测试完成！GitHub连接正常，数据解析成功！');
     
   } catch (error) {
+    process.exitCode = 1;
     console.error('❌ 测试失败:', error.message);
     console.error('\n可能的解决方案:');
     console.error('1. 检查网络连接');

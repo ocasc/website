@@ -24,7 +24,7 @@ const PARTNERS = [
 
 export default function HomePage() {
   const { t, language } = useLanguage();
-  const { events, loading, error } = useEvents();
+  const { events, loading, error, stale } = useEvents();
   // 判定「未来/过去」只在客户端算，避免服务端 UTC 与本地时区不一致导致 hydration 不匹配
   const [todayKey, setTodayKey] = useState<string | null>(null);
   useEffect(() => {
@@ -187,6 +187,9 @@ export default function HomePage() {
                   <p className={styles.eyebrow}>{home.events.eyebrow}</p>
                 ) : null}
                 <h2 className={styles.hSec}>{home.events.title}</h2>
+                {stale && !loading && !error && (
+                  <p role="status">{home.events.stale}</p>
+                )}
               </div>
             </div>
 

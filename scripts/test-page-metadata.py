@@ -1,7 +1,7 @@
-"""Run python3 scripts/test-page-metadata.py after npm run build."""
+"""Run after npm run build and npm run start. Set PORT for a custom local port."""
 import os
 from html.parser import HTMLParser
-from pathlib import Path
+from urllib.request import urlopen
 
 
 class Head(HTMLParser):
@@ -32,21 +32,24 @@ class Head(HTMLParser):
             self.in_title = False
 
 
-root = Path(os.getenv("NEXT_DIST_DIR", ".next")) / "server" / "app"
+# The professional resource pages render on demand to check application deadlines.
+origin = "http://127.0.0.1:%d" % int(os.getenv("PORT", "3000"))
 base = "https://aisafety-cn.com"
 titles = set()
 for path in ("", "/about", "/resources", "/resources/public", "/course"):
     for prefix in ("", "/en"):
         route = prefix + path
-        file = root / ((route.lstrip("/") or "index") + ".html")
+        url = origin + (route or "/")
         page = Head()
-        page.feed(file.read_text(encoding="utf-8"))
+        with urlopen(url, timeout=15) as response:
+            assert response.geturl() == url, url
+            page.feed(response.read().decode("utf-8"))
         tags = page.values
-        assert tags["canonical"] == [base + route], file
-        assert tags["zh-CN"] == base + path and tags["en"] == base + "/en" + path, file
-        assert tags["og:url"] == base + route, file
-        assert page.title and page.title not in titles, file
+        assert tags["canonical"] == [base + route], url
+        assert tags["zh-CN"] == base + path and tags["en"] == base + "/en" + path, url
+        assert tags["og:url"] == base + route, url
+        assert page.title and page.title not in titles, url
         titles.add(page.title)
-        assert tags["og:title"] == tags["twitter:title"] == page.title, file
-        assert tags["og:description"] == tags["twitter:description"] == tags["description"], file
+        assert tags["og:title"] == tags["twitter:title"] == page.title, url
+        assert tags["og:description"] == tags["twitter:description"] == tags["description"], url
         print("OK", route or "/")

@@ -1,7 +1,7 @@
 // 测试Markdown解析功能
 // 这个脚本可以帮助你测试从GitHub获取和解析Markdown文件的功能
 
-const { fetchAllEvents } = require('../lib/github-events.ts');
+const { fetchAllEvents } = require('../build/events/github-events.js');
 
 async function testMarkdownParsing() {
   console.log('🧪 开始测试Markdown解析功能...\n');
@@ -9,6 +9,9 @@ async function testMarkdownParsing() {
   try {
     // 获取所有事件数据
     const events = await fetchAllEvents();
+    if (!events.length) {
+      throw new Error('未解析到任何活动，请检查 GitHub 连接和 Markdown 格式');
+    }
     
     console.log(`✅ 成功获取 ${events.length} 个事件\n`);
     
@@ -34,6 +37,7 @@ async function testMarkdownParsing() {
     
   } catch (error) {
     console.error('❌ 测试失败:', error);
+    process.exitCode = 1;
   }
 }
 
