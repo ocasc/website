@@ -129,13 +129,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
           <div className={styles.sectionIntro}>
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
-            <p>{c.calendar}</p>
-            <p>{c.breakNote}</p>
           </div>
-          <details className={styles.trackFit}>
-            <summary>{c.compare}</summary>
-            {c.track.map((track) => <p key={track.id}><strong>{track.name}</strong> {track.fit}</p>)}
-          </details>
           <ol className={styles.weekList} role="list">
             {schedule.map((slot, i) => (
               <li className={styles.chapter} key={slot.date} id={`week-${i + 1}`} data-week={i + 1}>
@@ -159,6 +153,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
                     );
                   })}
                 </div>
+                {i === 1 && <p className={styles.breakNote} data-break="spring">{c.breakNote}</p>}
                 {i === 5 && (
                   <div className={styles.example} id="example">
                     <p><strong id="example-title">{c.exampleTitle}</strong> {c.scenario}</p>
@@ -183,7 +178,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
         <section className={`${styles.section} ${styles.editorial}`} aria-labelledby="finish-title">
           <h2 id="finish-title">{c.finish}</h2>
           <div>
-            <p className={styles.prose}>{c.finishIntro}</p>
             <div className={styles.rows}>
               {c.finishItems.map(({ title, body }) => (
                 <div className={styles.row} key={title}><h3>{title}</h3><p>{body}</p></div>
@@ -219,17 +213,17 @@ export function WinterCoursePage({ language }: { language: Language }) {
         <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
           <h2 id="apply-title">{c.application}</h2>
           <div>
-            <ol className={styles.steps}>
-              {c.applicationSteps.map(({ title, body }, i) => (
-                <li className={styles.row} key={title}>
-                  <span className={styles.week} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <div><h3>{title}</h3><p>{body}</p></div>
+            <ol className={styles.steps} role="list">
+              {c.applicationSteps.map((step, i) => (
+                <li key={step}>
+                  {i > 0 && <span aria-hidden="true">→</span>}
+                  {step}
                 </li>
               ))}
             </ol>
             <div className={styles.closingAction}>
               <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
-              <p className={styles.closingNote}>{c.admissions}</p>
+              <p className={styles.closingNote}>{c.reviewNote}</p>
             </div>
           </div>
         </section>

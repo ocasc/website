@@ -36,36 +36,34 @@
 }
 .sections + .section { padding-top: 38px; }
 .section h2 { margin: 0; font-size: clamp(23px, 2.8vw, 32px); line-height: 1.24; letter-spacing: -.028em; font-weight: 760; }
-.sectionIntro p, .prose { max-width: 43em; color: var(--course-muted); font-size: 16px; line-height: 1.75; }
-.sectionIntro p { margin: 10px 0 0; }
-.prose { margin: 0; }
-.trackChooser { display: none; }
+.sectionIntro p { margin: 10px 0 20px; color: var(--course-muted); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
+.trackChooser { padding: 14px 0 24px; border-top: 1px solid var(--course-divider); }
+.trackChooser h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+.trackChooser ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px clamp(30px, 5vw, 65px); margin: 0; padding: 0; list-style: none; }
+.trackChooser a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-size: 17px; line-height: 1.3; font-weight: 760; text-decoration: underline; text-underline-offset: .22em; }
+.trackChooser a:hover { color: var(--home-crimson); }
+.trackChooser p { margin: 0; color: var(--course-muted); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
 .weekList, .steps { list-style: none; margin: 0; padding: 0; }
-.week { color: var(--home-crimson); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 800; padding-top: 1px; }
 .row h3 { margin: 0; font-size: 16px; font-weight: 770; line-height: 1.42; }
 .row p { margin: 4px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.65; }
 .editorial { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.66fr); gap: 18px clamp(28px, 6vw, 84px); align-items: start; }
 .editorial h2 { max-width: 12em; }
-.editorial .prose { max-width: 43em; }
 .feedbackNote { margin: 10px 0 0; font-size: 13px; line-height: 1.65; color: var(--course-muted); }
 .quotes { display: grid; gap: 18px; }
 .quotes blockquote { margin: 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--home-crimson); font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
 .row { display: grid; grid-template-columns: minmax(108px, .72fr) minmax(0, 2fr); gap: 7px 17px; align-items: baseline; padding: 0; }
 .row + .row { margin-top: 18px; }
-.prose + .rows, .prose + .steps { margin-top: 19px; }
 .row p { margin: 0; }
-.steps .row { grid-template-columns: 25px minmax(0, 1fr); }
-.steps .row p { margin-top: 4px; }
+.steps { display: flex; align-items: center; gap: clamp(6px, 1.5vw, 16px); font-size: 16px; font-weight: 700; line-height: 1.45; }
+.steps li { display: flex; align-items: center; gap: inherit; text-wrap: balance; }
+.steps span { color: var(--home-crimson); font-weight: 500; }
 .closingAction { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .closingNote { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
 .syllabus { position: relative; }
 .alias { position: absolute; inset: 0 auto auto 0; scroll-margin-top: inherit; }
 .syllabus h2, .chapter, .track, .track h4, .example, .example strong { scroll-margin-top: 114px; }
-.trackFit { margin: 10px 0 18px; max-width: 48em; font-size: 14px; line-height: 1.65; }
-.trackFit summary { width: fit-content; cursor: pointer; padding-block: 9px; font-weight: 650; }
-.trackFit summary:focus-visible { outline: 2px solid var(--home-crimson); outline-offset: 3px; }
-.trackFit p { color: var(--course-muted); margin: 4px 0 10px; }
-.trackFit strong, .example strong, .example b { color: var(--home-ink); margin-right: .45em; }
+.breakNote { margin: 24px 0 0; padding-top: 18px; border-top: 1px dashed var(--course-divider); color: var(--course-muted); font-size: 14px; line-height: 1.65; text-wrap: pretty; }
+.example strong, .example b { color: var(--home-ink); margin-right: .45em; }
 .chapter { padding-block: 25px 32px; border-top: 1px solid var(--course-divider); }
 .chapter:last-child { padding-bottom: 0; }
 .byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 16px; margin: 0 0 17px; font-size: 21px; line-height: 1.35; font-weight: 760; font-variant-numeric: tabular-nums; }
@@ -112,13 +110,11 @@
   .actions { margin-top: 19px; }
   .course .jumpLink { display: inline-block; }
   .section { scroll-margin-top: 91px; }
-  .trackChooser { display: block; padding: 13px 0 17px; border-top: 1px solid var(--course-divider); }
-  .trackChooser h2 { margin: 0; font-size: 18px; font-weight: 780; line-height: 1.3; letter-spacing: -.02em; }
-  .trackChooser ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; margin: 2px 0 0; padding: 0; list-style: none; }
-  .trackChooser li { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-content: start; min-width: 0; }
-  .trackChooser a { display: flex; align-items: center; width: fit-content; min-height: 44px; font-size: 15px; line-height: 1.3; font-weight: 760; text-decoration: underline; text-underline-offset: .22em; }
-  .trackChooser a:hover { color: var(--home-crimson); }
-  .trackChooser p { margin: 0; color: var(--course-muted); font-size: 13.5px; line-height: 1.55; }
+  .trackChooser { padding: 6px 0 18px; }
+  .trackChooser ul { grid-template-columns: 1fr; }
+  .trackChooser a { font-size: 16px; }
+  .trackChooser p { font-size: 14px; }
+  .sectionIntro p { margin-bottom: 15px; }
   .sections ul { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 0 3px; }
   .sections a { justify-content: center; text-align: center; }
   .tracks { grid-template-columns: 1fr; row-gap: 24px; }
@@ -136,8 +132,10 @@
   .speaker { grid-template-columns: 46px minmax(0, 1fr); gap: 11px; }
   .speakerList { gap: 14px; margin-top: 13px; }
 }
-@supports not (grid-template-rows: subgrid) {
-  .trackChooser li { display: block; }
+@media (max-width: 480px) {
+  .steps { font-size: clamp(14px, 3.9vw, 16px); }
+  .steps li { flex-shrink: 0; }
+  .course:lang(en) .steps li { flex-shrink: 1; }
 }
 @media (min-width: 769px) and (max-width: 900px) {
   .course .headerNav { gap: 11px; }
