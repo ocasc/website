@@ -190,7 +190,8 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
   try {
     // 提取标题（第一个#标题）
     const titleMatch = content.match(/^#\s+(.+)$/m);
-    const title = titleMatch ? titleMatch[1] : '未知事件';
+    const title = titleMatch?.[1].trim();
+    if (!title) return null;
 
     // 改进的日期提取 - 支持多种格式
     let date = '';
@@ -209,6 +210,11 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
         break;
       }
     }
+
+    if (!/^\d{4}\/\d{2}\/\d{2}$/.test(date)) return null;
+    const isoDate = date.replace(/\//g, '-');
+    const parsedDate = new Date(`${isoDate}T00:00:00Z`);
+    if (!Number.isFinite(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== isoDate) return null;
 
     // 改进的时间提取
     let time = '';

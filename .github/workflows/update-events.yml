@@ -9,6 +9,8 @@ on:
       - '.github/workflows/update-events.yml'
       - 'lib/github-events.ts'
       - 'lib/event-*.ts'
+      - 'app/api/events/route.ts'
+      - 'scripts/test-event-cache.cjs'
       - 'scripts/test-markdown-parser.js'
       - 'package*.json'
 
@@ -30,6 +32,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: Test event cache and validation
+        run: node --test scripts/test-event-cache.cjs
       - name: Validate Markdown from ocasc/doc
         run: npm run test:markdown
         env:

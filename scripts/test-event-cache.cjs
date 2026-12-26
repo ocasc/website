@@ -15,7 +15,7 @@ function setup(t) {
   let now = Date.UTC(2026, 11, 26);
   t.mock.method(Date, 'now', () => now);
   t.mock.method(console, 'error', () => {});
-  const source = { files: ['talk-1.md'], broken: '', calls: 0 };
+  const source = { files: ['talk-1.md'], broken: '', calls: 0, markdown: {} };
   t.mock.method(global, 'fetch', async (url) => {
     const name = url.split('/').pop();
     if (name === 'contents') source.calls++;
@@ -23,7 +23,7 @@ function setup(t) {
     if (name === 'contents') return Response.json(source.files.map(name => ({ type: 'file', name })));
     return Response.json({
       encoding: 'base64',
-      content: Buffer.from('# ' + name + '\nDate: 2026-12-01').toString('base64'),
+      content: Buffer.from(source.markdown[name] ?? '# ' + name + '\nDate: 2026-12-01').toString('base64'),
     });
   });
   return { GET, POST, source, advance: minutes => { now += minutes * 60_000; } };
@@ -62,6 +62,28 @@ test('a partial manual refresh cannot overwrite a complete snapshot', async t =>
   assert.deepEqual(cached.data, initial.data);
   assert.equal(cached.data.length, 2);
   assert.equal(cached.timestamp, initial.timestamp);
+});
+
+test('a malformed activity document cannot overwrite a complete snapshot', async t => {
+  const { GET, source, advance } = setup(t);
+  const initial = await (await GET()).json();
+  source.files.push('talk-2.md');
+  for (const markdown of ['Date: 2026-12-01', '# No date', '# Invalid date\nDate: 2026-02-30']) {
+    source.markdown['talk-2.md'] = markdown;
+    advance(31);
+    const response = await GET();
+    assert.equal(response.status, 200);
+    const stale = await response.json();
+    assert.equal(stale.success, false);
+    assert.equal(stale.cached, true);
+    assert.deepEqual(stale.data, initial.data);
+    assert.equal(stale.timestamp, initial.timestamp);
+  }
+  source.markdown['talk-2.md'] = '# Fixed date\nDate: 2028-02-29';
+  advance(1);
+  const recovered = await (await GET()).json();
+  assert.equal(recovered.success, true);
+  assert.equal(recovered.data.length, 2);
 });
 
 test('cold failure returns 503, a successful empty directory returns 200', async t => {
