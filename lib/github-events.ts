@@ -2,6 +2,7 @@
 
 import { EVENT_ARTICLES } from "./event-articles";
 import { EVENT_SIGNUPS } from "./event-signups";
+import { eventTiming } from "./event-schedule";
 // 这个文件提供了从GitHub自动获取事件数据的功能
 
 export interface GitHubEventData {
@@ -10,6 +11,7 @@ export interface GitHubEventData {
   title: string;
   description: string;
   date: string;
+  endDate?: string;
   time: string;
   location: string;
   titleEn?: string;
@@ -145,7 +147,7 @@ function formatTime(timeStr: string): string {
   if (!timeStr) return '';
   
   // 处理 HH:mm~HH:mm 或 HH:mm-HH:mm 格式（去除空格）
-  const rangeMatch = timeStr.match(/(\d{1,2})\s*:\s*(\d{2})\s*[~-]\s*(\d{1,2})\s*:\s*(\d{2})/);
+  const rangeMatch = timeStr.match(/(\d{1,2})\s*:\s*(\d{2})\s*[~～–—至-]\s*(\d{1,2})\s*:\s*(\d{2})/);
   if (rangeMatch) {
     const startHour = rangeMatch[1].padStart(2, '0');
     const startMin = rangeMatch[2];
@@ -194,6 +196,7 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
 
     // 改进的日期提取 - 支持多种格式
     let date = '';
+    let endDate: string | undefined;
     const datePatterns = [
       /(?:\*\*)?日期(?:\*\*)?[：:]\s*(.+)/i,
       /Date[：:]\s*(.+)/i,
@@ -206,6 +209,9 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
       const match = content.match(pattern);
       if (match) {
         date = formatDate(match[1].trim());
+        // 例如 2026/9/12 - 2026/9/14，保持首页显示开始日，同时保留结束日。
+        const dates = match[1].match(/\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日/g);
+        if (dates?.[1]) endDate = formatDate(dates[1]);
         break;
       }
     }
@@ -330,8 +336,7 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
     // 生成ID
     const id = filePath.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase();
 
-    // 判断是否为即将举行的活动 - 根据实际情况，这些都不是即将举行的活动
-    const isUpcoming = false;
+    const { isUpcoming } = eventTiming({ date, endDate, time }, Date.now());
 
     // 简化描述 - 不显示详细的格式化信息
     let description = '';
@@ -398,6 +403,7 @@ function parseEventFromMarkdown(rawContent: string, filePath: string): GitHubEve
       title,
       description,
       date,
+      endDate,
       time,
       location,
       titleEn,

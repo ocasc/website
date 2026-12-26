@@ -9,6 +9,7 @@ import { BrandMark } from "@/components/brand-mark";
 import { localePath } from "@/lib/locale";
 import { JoinCta } from "@/components/join-cta";
 import { WeChatQrDialog } from "@/components/wechat-qr-dialog";
+import { eventLink, orderEvents } from "@/lib/event-schedule";
 import { useEvents } from "@/lib/use-events";
 import { COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
 
@@ -26,29 +27,19 @@ export default function HomePage() {
   const { t, language } = useLanguage();
   const { events, loading, error } = useEvents();
   // 判定「未来/过去」只在客户端算，避免服务端 UTC 与本地时区不一致导致 hydration 不匹配
-  const [todayKey, setTodayKey] = useState<string | null>(null);
+  const [now, setNow] = useState(0);
   useEffect(() => {
-    const n = new Date();
-    setTodayKey(
-      `${n.getFullYear()}/${String(n.getMonth() + 1).padStart(2, "0")}/${String(
-        n.getDate(),
-      ).padStart(2, "0")}`,
-    );
+    const update = () => setNow(Date.now());
+    update();
+    const timer = window.setInterval(update, 60_000);
+    return () => window.clearInterval(timer);
   }, []);
   const [expanded, setExpanded] = useState(false);
   const [showWechatQR, setShowWechatQR] = useState(false);
   const home = t.home;
   const winter = winterCourseBrief[language];
 
-  const sorted = useMemo(() => {
-    const list = [...(events ?? [])];
-    list.sort((a, b) => {
-      if (a.isUpcoming !== b.isUpcoming) return a.isUpcoming ? -1 : 1;
-      return b.date.localeCompare(a.date);
-    });
-    return list;
-  }, [events]);
-
+  const sorted = useMemo(() => orderEvents(events, now), [events, now]);
   const visible = expanded ? sorted : sorted.slice(0, 4);
 
   return (
@@ -205,14 +196,7 @@ export default function HomePage() {
               <p className={styles.state}>{home.events.empty}</p>
             ) : (
               visible.map((ev) => {
-                // 报名表优先（即将开始的活动），其次公众号原文，最后文档
-                const href =
-                  ev.signupLink || ev.articleLink || ev.documentLink || ev.videoLink;
-                const dayKey = ev.date.replace(/-/g, "/").replace(
-                  /^(\d{4})\/(\d)\//,
-                  "$1/0$2/",
-                );
-                const isFuture = todayKey !== null && dayKey > todayKey;
+                const href = eventLink(ev);
                 const evTitle =
                   language === "en" && ev.titleEn ? ev.titleEn : ev.title;
                 const evPlace =
@@ -221,7 +205,7 @@ export default function HomePage() {
                   <a
                     key={ev.id}
                     id={`ev-${ev.id}`}
-                    className={`${styles.ev} ${isFuture ? styles.evFuture : ""}`}
+                    className={`${styles.ev} ${ev.isUpcoming ? styles.evFuture : ""}`}
                     href={href || "#events"}
                     {...(href ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   >
