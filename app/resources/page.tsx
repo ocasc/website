@@ -3,7 +3,9 @@
 import styles from "../page.module.css";
 import tabs from "./resource-tabs.module.css";
 import { usePathname } from "next/navigation";
+import { Fragment } from "react";
 import { publicResources } from "@/lib/public-resources";
+import { sparSpring2027 } from "@/lib/spar-projects";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { BrandMark } from "@/components/brand-mark";
@@ -25,18 +27,35 @@ export default function ResourcesPage() {
         <span>{r.colNote}</span>
       </div>
       {rows.map((row) => (
-        <div key={row.url} className={styles.rRow}>
-          <a
-            className={styles.rName}
-            href={row.url.startsWith("/") ? localePath(language, row.url) : row.url}
-            {...(row.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-          >
-            {row.name}
-            <span aria-hidden="true"> {row.url.startsWith("/") ? "→" : "↗"}</span>
-          </a>
-          <span className={styles.rKind}>{row.kind}</span>
-          <span className={styles.rNote}>{row.note}</span>
-        </div>
+        <Fragment key={row.url}>
+          <div className={styles.rRow}>
+            <a
+              className={styles.rName}
+              href={row.url.startsWith("/") ? localePath(language, row.url) : row.url}
+              {...(row.url.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              {row.name}
+              <span aria-hidden="true"> {row.url.startsWith("/") ? "→" : "↗"}</span>
+            </a>
+            <span className={styles.rKind}>{row.kind}</span>
+            <span className={styles.rNote}>{row.note}</span>
+          </div>
+          {!isPublic && row.url === "https://sparai.org/" && (
+            <div className={tabs.sparProjects} data-spar-projects>
+              <p id="spar-projects-label" className={tabs.sparLabel}>{sparSpring2027.label[language]}</p>
+              <ul role="list" aria-labelledby="spar-projects-label">
+                {sparSpring2027.projects.map(({ url, ...text }) => (
+                  <li key={url}>
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {text[language].name} <span aria-hidden="true">↗</span>
+                    </a>
+                    <p>{text[language].note}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Fragment>
       ))}
     </>
   );
