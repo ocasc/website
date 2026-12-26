@@ -63,8 +63,21 @@
 .steps .row p { margin-top: 4px; }
 .closingAction { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .closingNote { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
-.opening, .sectionIntro { scroll-margin-top: 115px; }
-.opening { margin-top: 26px; max-width: 43em; }
+.opening, .teachingPreview { scroll-margin-top: 115px; }
+.teachingPreview { margin-bottom: clamp(32px, 4vw, 48px); }
+.teachingPreview > p { font-size: 14px; line-height: 1.65; margin: 8px 0 0; color: var(--course-muted); }
+.teachingPreview .speakerList { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(30px, 5vw, 65px); margin-top: 21px; }
+.personLine { display: flex; align-items: baseline; flex-wrap: wrap-reverse; gap: 2px 12px; }
+.personLine span { font-size: 13px; font-weight: 650; color: var(--home-crimson); line-height: 1.45; }
+.opening { margin-top: 20px; }
+.opening .byline { color: var(--home-ink); font-size: 16px; }
+.examples { margin-top: 20px; }
+.examples .chapter { border: 0; padding: 0; }
+.weekList h4 { margin: 0; }
+.weekList .byline { font-size: 13px; font-weight: 650; gap: 12px; }
+.weekList h4 b { display: block; margin-top: 5px; font-size: clamp(18px, 1.8vw, 21px); font-weight: 740; line-height: 1.4; text-wrap: pretty; }
+.weekList .question { margin-top: 5px; font-size: 16px; font-weight: 500; line-height: 1.55; }
+.weekList .speakerList { align-content: start; }
 .chapter { border-top: 1px solid var(--course-divider); min-width: 0; padding-block: 22px 26px; }
 .chapter:last-child { padding-bottom: 0; }
 .byline, .sectionIntro .byline {
@@ -79,7 +92,7 @@
   font-weight: 740;
   text-wrap: pretty;
 }
-.sectionIntro .byline { margin-top: 22px; }
+.sectionIntro .byline { margin-top: 15px; }
 .byline b { font-weight: inherit; }
 .byline time { color: var(--course-muted); font-weight: 520; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .question { font-size: clamp(18px, 1.8vw, 21px); font-weight: 740; line-height: 1.5; margin: 7px 0 0; text-wrap: pretty; }
@@ -96,10 +109,11 @@
 .footer a { text-decoration: underline; text-underline-offset: .19em; }
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
-    /* Share the track header and all seven week rows, even when descriptions wrap. */
-    .track { display: grid; grid-row: span 8; grid-template-rows: subgrid; }
+    /* One track heading, then three shared rows per week: title, question, people. */
+    .track { display: grid; grid-row: span 22; grid-template-rows: subgrid; }
     .track header { min-height: 0; }
     .weekList { display: grid; grid-row: 2 / -1; grid-template-rows: subgrid; }
+    .weekList .chapter { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
   }
 }
 @media (max-width: 768px) {
@@ -120,7 +134,8 @@
   .sections ul { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 0 3px; }
   .sections a { justify-content: center; text-align: center; }
   .tracks { grid-template-columns: 1fr; gap: 33px; }
-  .examples { grid-template-columns: 1fr; margin-top: 20px; }
+  .examples, .teachingPreview .speakerList { grid-template-columns: 1fr; row-gap: 18px; }
+  .teachingPreview .speakerList { margin-top: 17px; }
   .track header { min-height: 0; }
   .editorial { grid-template-columns: 1fr; gap: 13px; }
   .editorial h2 { max-width: none; }
@@ -134,6 +149,7 @@
   .speaker { grid-template-columns: 46px minmax(0, 1fr); gap: 11px; }
   .speakerList { gap: 14px; margin-top: 13px; }
   .chapter { padding-block: 18px 21px; }
+  .personLine { column-gap: 9px; }
 }
 @supports not (grid-template-rows: subgrid) {
   .trackChooser li { display: block; }

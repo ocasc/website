@@ -30,12 +30,19 @@ export const portraits = {
 export type Contributor = keyof typeof portraits;
 export type Profile = { name: string; titles: readonly string[]; note?: string };
 
+export const teachingPreview = [
+  { key: "vincent", zh: "模型评测", en: "Model evaluation" },
+  { key: "sarah", zh: "共同导论主讲", en: "Leads the joint introduction" },
+  { key: "pascal", zh: "核验方法", en: "Verification methods" },
+  { key: "yuxin", zh: "核验证据", en: "Evidence for verification" },
+] as const satisfies ReadonlyArray<{ key: Contributor; zh: string; en: string }>;
+
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["gavin"], governance: ["yilin"] },
-  { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["andy", "liem"] },
-  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["jie", "vincent"], governance: ["scott"] },
+  { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
+  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["vincent", "jie"], governance: ["scott"] },
   { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin"] },
-  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["jie", "guanghui"], governance: ["liem"] },
+  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["guanghui", "jie"], governance: ["liem"] },
   { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
   { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: ["cynthia"], governance: ["liem", "zeng"] },
 ] as const satisfies ReadonlyArray<{
@@ -59,7 +66,9 @@ export const winterCourse = {
     format: "七个周末 · 线上研讨（北京时间）",
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
-    study: "每周学什么，和谁一起学？",
+    teamHeading: "和谁一起学？",
+    teamNote: "以下是部分拟参与的教学团队，嘉宾、讲题和时间待确认。",
+    study: "每周学什么？",
     studyIntro: "报名时任选一个方向。第一周，两班先一起上导论课，再分方向研讨。第 6 周，两个方向读同一份核验材料，分别讨论技术方法和证据。",
     trackNavLabel: "比较学习方向",
     track: [
@@ -216,7 +225,9 @@ export const winterCourse = {
     format: "Seven weekends online, Beijing time",
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
-    study: "What will you study, and with whom?",
+    teamHeading: "Who will you learn with?",
+    teamNote: "Here are some members of the proposed teaching team. Guests, topics and times are subject to confirmation.",
+    study: "What will you study each week?",
     studyIntro: "Choose one track when you apply. Both tracks start with a shared introduction. In Week 6, you’ll read the same case and discuss it separately, focusing on technical methods or the evidence behind a claim.",
     trackNavLabel: "Compare tracks",
     track: [
