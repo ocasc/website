@@ -7,8 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:github": "node scripts/test-github-connection.js",
-    "test:markdown": "node scripts/test-markdown-parser.js"
+    "build:events": "tsc lib/github-events.ts --target es2022 --module commonjs --skipLibCheck --outDir build/events",
+    "test:github": "npm run build:events && node scripts/test-github-connection.js",
+    "test:markdown": "npm run build:events && node scripts/test-markdown-parser.js"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.9",

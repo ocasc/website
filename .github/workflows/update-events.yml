@@ -1,57 +1,40 @@
-name: Update Events Data from Markdown
+name: Validate events from Markdown
 
 on:
   schedule:
-    # 每天北京时间上午9点运行
     - cron: '0 1 * * *'
-  workflow_dispatch: # 允许手动触发
-  push:
-    # 当 ocasc/doc 仓库有新的 Markdown 文件时触发（需配置 repository_dispatch 或改用 schedule）
+  workflow_dispatch:
+  pull_request:
     paths:
-      - 'talk-*.md'
-      - 'seminars/*.md'
-      - 'lectures/*.md'
-      - 'courses/*.md'
+      - '.github/workflows/update-events.yml'
+      - 'lib/github-events.ts'
+      - 'lib/event-*.ts'
+      - 'app/api/events/route.ts'
+      - 'scripts/test-event-cache.cjs'
+      - 'scripts/test-markdown-parser.js'
+      - 'package*.json'
+
+permissions:
+  contents: read
 
 jobs:
   update-events:
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 10
     steps:
-    - name: Checkout main repository
-      uses: actions/checkout@v4
-      with:
-        token: ${{ secrets.GITHUB_TOKEN }}
-    
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '22'
-        cache: 'npm'
-    
-    - name: Install dependencies
-      run: npm ci
-    
-    - name: Test Markdown parsing
-      run: |
-        echo "🧪 测试Markdown解析功能..."
-        node scripts/test-markdown-parser.js
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-    
-    - name: Update events cache
-      run: |
-        echo "🔄 更新事件缓存..."
-        curl -X POST http://localhost:3000/api/events || echo "API endpoint not available"
-      continue-on-error: true
-    
-    - name: Notify on success
-      if: success()
-      run: |
-        echo "✅ Events data updated successfully from Markdown files"
-    
-    - name: Notify on failure
-      if: failure()
-      run: |
-        echo "❌ Failed to update events data"
-        exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - name: Test event cache and validation
+        run: node --test scripts/test-event-cache.cjs
+      - name: Validate Markdown from ocasc/doc
+        run: npm run test:markdown
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
