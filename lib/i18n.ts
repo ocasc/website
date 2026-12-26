@@ -74,6 +74,7 @@ export interface Translations {
       collapse: string;
       loading: string;
       error: string;
+      stale: string;
       empty: string;
     };
     propose: {
@@ -339,6 +340,7 @@ export const translations: Record<Language, Translations> = {
         collapse: '收起',
         loading: '加载活动…',
         error: '活动加载失败，请稍后再试',
+        stale: '暂时无法更新活动，以下为上次加载的内容。',
         empty: '暂无活动',
       },
       propose: {
@@ -747,6 +749,7 @@ export const translations: Record<Language, Translations> = {
         collapse: 'Collapse',
         loading: 'Loading events…',
         error: 'Could not load events. Please try again later.',
+        stale: 'Showing the last saved events because the latest update failed.',
         empty: 'No events yet',
       },
       propose: {
