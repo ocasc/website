@@ -13,7 +13,7 @@ export const portraits = {
   jie: "ta-technical-01-cel",
   gavin: "ta-technical-02-cel",
   yilin: "ta-governance-01-cel",
-  andy: "ta-governance-02-cel",
+  andy: "ta-governance-02-cel-v2",
   liem: "ta-governance-03-cel",
   vincent: "deepmind-cel",
   guanghui: "branematrix-2019-v3",
