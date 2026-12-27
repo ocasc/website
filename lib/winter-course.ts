@@ -34,9 +34,9 @@ export type Profile = { name: string; titles: readonly string[]; note?: string }
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
   { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
-  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["vincent", "cynthia", "jie"], governance: ["scott", "zeng", "adrian"] },
+  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["guanghui", "cynthia", "jie"], governance: ["scott", "adrian"] },
   { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
-  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["guanghui", "jie"], governance: ["liem"] },
+  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["liem", "zeng"] },
   { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
   { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: [], governance: [] },
 ] as const satisfies ReadonlyArray<{
@@ -103,8 +103,10 @@ export const winterCourse = {
     people: {
       jie: {
         name: "张杰",
-        titles: ["在上海人工智能实验室研究前沿 AI 风险"],
-        note: "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。",
+        titles: [
+          "在上海人工智能实验室研究前沿 AI 风险",
+          "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。",
+        ],
       },
       gavin: {
         name: "Gavin Sun",
@@ -119,12 +121,15 @@ export const winterCourse = {
       },
       andy: {
         name: "Andy",
-        titles: ["复旦大学博士", "曾在公共部门从事大模型监管与互联网治理工作"],
+        titles: ["复旦大学博士", "曾在公共部门从事大模型监管与互联网治理工作，关注 AI 治理研究与实务。"],
       },
       liem: {
         name: "关静同（Liem Guan）",
-        titles: ["巴黎政治学院 AI Safety Hub 主席", "曾任法国人工智能安全中心（CeSIA）Research Fellow"],
-        note: "参与欧盟《人工智能法》配套行为准则的合规追踪研究。",
+        titles: [
+          "巴黎政治学院 AI Safety Hub 主席",
+          "曾任法国人工智能安全中心（CeSIA）Research Fellow",
+          "参与欧盟《人工智能法》配套行为准则的合规追踪研究。",
+        ],
       },
       vincent: {
         name: "Vincent",
@@ -148,7 +153,7 @@ export const winterCourse = {
       },
       jiaxing: {
         name: "吴家兴",
-        titles: ["复旦大学、上海创智学院博士生", "研究语言模型的机制可解释性和对齐。"],
+        titles: ["复旦大学、上海创智学院博士生", "研究语言模型的机制可解释性，关注模型在预训练过程中如何形成概念。"],
       },
       sarah: {
         name: "Sarah Sun",
@@ -271,8 +276,10 @@ export const winterCourse = {
     people: {
       jie: {
         name: "Jie Zhang",
-        titles: ["Jie studies frontier AI risks at Shanghai AI Laboratory."],
-        note: "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.",
+        titles: [
+          "Jie studies frontier AI risks at Shanghai AI Laboratory.",
+          "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.",
+        ],
       },
       gavin: {
         name: "Gavin Sun",
@@ -287,12 +294,15 @@ export const winterCourse = {
       },
       andy: {
         name: "Andy",
-        titles: ["PhD, Fudan University", "Previously worked on large model regulation and internet governance in the public sector."],
+        titles: ["PhD, Fudan University", "Previously worked on large language model regulation and internet governance in the public sector. Focuses on AI governance research and practice."],
       },
       liem: {
         name: "Liem Guan (关静同)",
-        titles: ["President of the AI Safety Hub at Sciences Po", "Former Research Fellow, CeSIA, France"],
-        note: "Helped build a database to track compliance with the Code of Practice under the EU AI Act.",
+        titles: [
+          "President of the AI Safety Hub at Sciences Po",
+          "Former Research Fellow, CeSIA, France",
+          "Helped build a database to track compliance with the Code of Practice under the EU AI Act.",
+        ],
       },
       vincent: {
         name: "Vincent",
@@ -316,7 +326,7 @@ export const winterCourse = {
       },
       jiaxing: {
         name: "Jiaxing Wu",
-        titles: ["PhD student, Fudan University and Shanghai Innovation Institute", "Studies mechanistic interpretability and alignment in language models."],
+        titles: ["PhD student, Fudan University and Shanghai Innovation Institute", "Studies mechanistic interpretability in language models, focusing on how they form concepts during pretraining."],
       },
       sarah: {
         name: "Sarah Sun",
