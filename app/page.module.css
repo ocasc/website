@@ -741,17 +741,27 @@
 .fLinkButton:hover { color: var(--home-crimson); }
 
 /* ---------- wechat modal ---------- */
-.modalBackdrop {
+.modalBackdrop::backdrop { background: rgba(23, 23, 25, 0.62); }
+.modalBackdrop[open] {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  background: rgba(23, 23, 25, 0.62);
+  margin: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
 .modal {
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: #fff;
   border: 1px solid var(--home-line-strong);
   padding: 24px;
@@ -764,7 +774,7 @@
   text-align: center;
 }
 .modal h3 { font-size: 14px; font-weight: 750; letter-spacing: 0.01em; }
-.modal img { width: 224px; height: 224px; object-fit: contain; }
+.modal img { width: 224px; height: auto; max-width: 100%; flex-shrink: 0; object-fit: contain; }
 .modal p { font-size: 12px; color: var(--home-muted); }
 .modal .qrHint { font-size: 12.5px; font-weight: 650; color: var(--home-ink); }
 .modal .qrAlt { margin-top: 0; }
