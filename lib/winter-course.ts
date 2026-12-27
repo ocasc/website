@@ -40,6 +40,7 @@ export const contributorRoles = {
   andy: "mentor",
   liem: "mentor",
   long: "mentor",
+  adrian: "mentor",
   vincent: "speaker",
   guanghui: "speaker",
   tricia: "speaker",
@@ -49,8 +50,7 @@ export const contributorRoles = {
   yuxin: "speaker",
   scott: "speaker",
   zeng: "speaker",
-  adrian: "prep",
-} as const satisfies Record<Contributor, "lead" | "mentor" | "speaker" | "prep">;
+} as const satisfies Record<Contributor, "lead" | "mentor" | "speaker">;
 
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
@@ -122,7 +122,6 @@ export const winterCourse = {
       lead: "课程负责人（Course Lead）",
       mentor: "课程导师",
       speaker: "嘉宾",
-      prep: "负责备课",
     },
     portraitLabel: "插画头像",
     placeholderLabel: "灰色头像占位，非本人照片",
@@ -306,7 +305,6 @@ export const winterCourse = {
       lead: "Course Lead",
       mentor: "Course Mentor",
       speaker: "Guest Speaker",
-      prep: "Leads lesson preparation",
     },
     portraitLabel: "Illustrated portrait",
     placeholderLabel: "Grey silhouette, not a photo",
