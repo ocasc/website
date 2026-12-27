@@ -130,6 +130,12 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <h2 id="syllabus-title">{c.study}</h2>
             <p>{c.studyIntro}</p>
           </div>
+          {c.track.map((track) => <span className={styles.trackAnchor} id={track.id} key={track.id} />)}
+          <div className={styles.columnHead} data-track-head="">
+            {c.track.map((track) => (
+              <a key={track.id} id={`${track.id}-title`} href={`#${track.id}`}>{track.name}</a>
+            ))}
+          </div>
           <ol className={styles.weekList} role="list">
             {schedule.map((slot, i) => (
               <li className={styles.chapter} key={slot.date} id={`week-${i + 1}`} data-week={i + 1}>
@@ -141,11 +147,8 @@ export function WinterCoursePage({ language }: { language: Language }) {
                   {c.track.map((track) => {
                     const [title, question] = track.weeks[i];
                     return (
-                      <div className={styles.track} key={track.id} data-session={track.stream} id={i === 0 ? track.id : undefined}>
-                        <h4 id={i === 0 ? `${track.id}-title` : undefined}>
-                          <span>{track.name}</span>
-                          {title}
-                        </h4>
+                      <div className={styles.track} key={track.id} data-session={track.stream} role="group" aria-labelledby={`${track.id}-title`}>
+                        <h4>{title}</h4>
                         <p className={styles.question}>{question}</p>
                         {renderPeople(slot[track.stream], i)}
                       </div>
@@ -153,13 +156,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
                   })}
                 </div>
                 {i === 1 && <p className={styles.breakNote} data-break="spring">{c.breakNote}</p>}
-                {i === 5 && (
-                  <div className={styles.example} id="example">
-                    <p><strong id="example-title">{c.exampleTitle}</strong> {c.scenario}</p>
-                    {c.track.map((track, j) => <p key={track.id}><b>{track.name}</b> {c.questions[j]}</p>)}
-                    <small>{c.exampleNote}</small>
-                  </div>
-                )}
               </li>
             ))}
           </ol>
