@@ -29,8 +29,8 @@
 .sections a:hover, .sections a:focus-visible { color: var(--home-crimson); text-decoration-color: currentColor; }
 .footer a:hover { color: var(--home-crimson); }
 .section { padding-top: var(--course-section-space); scroll-margin-top: 85px; }
-.section + .section {
-  margin-top: var(--course-before-divider);
+.section + .section { margin-top: var(--course-before-divider); }
+.section + .section, .enrolment > .section:first-child {
   border-top: 1px solid var(--course-divider);
   padding-top: calc(var(--course-section-space) - var(--course-before-divider) - 1px);
 }
@@ -39,7 +39,7 @@
 .sectionIntro p { margin: 10px 0 16px; color: var(--course-muted); font-size: 15px; line-height: 1.65; text-wrap: pretty; }
 .trackSummaries { padding: 13px 0 19px calc(var(--week-width) + var(--week-gap)); border-bottom: 1px solid var(--course-divider); }
 .trackSummaries p { margin: 0; color: var(--course-muted); font-size: 15px; line-height: 1.7; text-wrap: pretty; }
-.weekList, .steps { list-style: none; margin: 0; padding: 0; }
+.weekList, .routine { list-style: none; margin: 0; padding: 0; }
 .row h3 { margin: 0; font-size: 16px; font-weight: 770; line-height: 1.42; }
 .row p { margin: 4px 0 0; color: var(--course-muted); font-size: 14px; line-height: 1.65; }
 .editorial { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.66fr); gap: 18px clamp(28px, 6vw, 84px); align-items: start; }
@@ -50,9 +50,28 @@
 .row { display: grid; grid-template-columns: minmax(108px, .72fr) minmax(0, 2fr); gap: 7px 17px; align-items: baseline; padding: 0; }
 .row + .row { margin-top: 18px; }
 .row p { margin: 0; }
-.steps { display: flex; align-items: center; gap: clamp(6px, 1.5vw, 16px); font-size: 16px; font-weight: 700; line-height: 1.45; }
-.steps li { display: flex; align-items: center; gap: inherit; text-wrap: balance; }
-.steps span { color: var(--home-crimson); font-weight: 500; }
+/* The weekly routine is one sequence. Guest talks and the proposed meetup are separate. */
+.weeklyNote { margin: 10px 0 0; font-size: 14px; line-height: 1.65; color: var(--course-muted); text-wrap: balance; }
+.routine, .activities, .steps { --item-gap: 18px; display: grid; gap: var(--item-gap); }
+.routine li { position: relative; padding-inline-start: 23px; }
+.routine li::before, .routine li:not(:last-child)::after { content: ""; position: absolute; }
+.routine li::before { inset: 8px auto auto 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--home-crimson); }
+.routine li:not(:last-child)::after { inset: 19px auto calc(-1 * var(--item-gap) - 4px) 4px; width: 1px; background: var(--course-divider); }
+.activities, .tuition { margin-top: 22px; border-top: 1px solid var(--course-divider); padding-top: 18px; }
+.editorial :is(.routine, .activities, .steps, .tuition) h3 { margin: 0; font-size: 16px; line-height: 1.45; font-weight: 750; }
+.editorial :is(.routine, .activities, .steps, .tuition) p { margin: 4px 0 0; font-size: 15px; line-height: 1.65; color: var(--course-muted); text-wrap: pretty; }
+
+/* Leave room for the application heading below the sticky header even on tall screens. */
+.enrolment { margin-top: var(--course-before-divider); }
+.enrolment:has(> :first-child:target) { min-height: calc(100svh - 85px - var(--course-section-space) - 80px); }
+.steps { list-style: decimal outside; margin: 0; padding-inline-start: 1.35rem; }
+.steps li { padding-inline-start: 4px; font-size: 16px; line-height: 1.45; }
+.steps li::marker { color: var(--home-crimson); font-size: 16px; font-weight: 750; }
+.steps a, .tuition a, .feeLink { text-decoration: underline; text-underline-offset: .22em; }
+.steps a, .reviewPolicy { display: inline-block; }
+.editorial :is(.routine, .activities) p, .editorial:lang(en) :is(.tuition, .steps) p { text-wrap: balance; }
+.tuition a { display: inline-block; margin-top: 6px; font-size: 14px; }
+.steps a:hover, .tuition a:hover, .feeLink:hover { color: var(--home-crimson); }
 .closingAction { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
 .closingNote { margin: 0; color: var(--course-muted); font-size: 13px; line-height: 1.5; }
 .syllabus {
@@ -120,7 +139,7 @@
 .faq summary:hover, .faq summary::marker { color: var(--home-crimson); }
 .faq summary:focus-visible { outline: 2px solid var(--home-crimson); outline-offset: 3px; }
 .faq p { margin: 0 0 14px; max-width: 43em; color: var(--course-muted); font-size: 15px; line-height: 1.65; }
-.footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
+.course .footer { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; margin-top: var(--course-section-space); padding-block: 18px 25px; border-top: 1px solid var(--course-divider); }
 .footer strong { font-size: 14px; font-weight: 760; }
 .footer p { color: var(--course-muted); font-size: 12px; margin: 5px 0 0; }
 .footer nav { display: flex; gap: 18px; align-items: flex-start; color: var(--course-muted); font-size: 13px; }
@@ -164,6 +183,9 @@
   :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .weekList [data-session="governance"] { display: block; }
   .editorial { grid-template-columns: 1fr; gap: 13px; }
   .editorial h2 { max-width: none; }
+  .weeklyNote { margin-top: 6px; }
+  .routine, .activities, .steps { --item-gap: 14px; }
+  .closingAction { margin-top: 16px; }
   .rows .row { grid-template-columns: 1fr; gap: 5px; }
 }
 @media (max-width: 600px) {
@@ -173,11 +195,6 @@
   .facts dt, .facts dd { padding-block: 5px; }
   .speaker { gap: 11px; }
   .speakerList { gap: 14px; margin-top: 13px; }
-}
-@media (max-width: 480px) {
-  .steps { font-size: clamp(14px, 3.9vw, 16px); }
-  .steps li { flex-shrink: 0; }
-  .course:lang(en) .steps li { flex-shrink: 1; }
 }
 @media (min-width: 769px) and (max-width: 900px) {
   .course .headerNav { gap: 11px; }
@@ -189,11 +206,8 @@
   .facts dl { column-gap: 10px; }
 }
 .review { margin: 16px 0 0; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
-.feeLink, .commitment a { text-decoration: underline; text-underline-offset: .2em; }
 .feeLink { display: inline-block; margin-top: 12px; font-size: 14px; }
-.commitment { display: grid; gap: 10px; margin-bottom: 22px; max-width: 43em; }
-.commitment p, .example { margin: 0; font-size: 15px; line-height: 1.7; text-wrap: pretty; }
-.example { margin-top: 14px; color: var(--course-muted); }
+.example { margin: 14px 0 0; font-size: 15px; line-height: 1.7; text-wrap: pretty; color: var(--course-muted); }
 .speaker[data-repeat] { align-items: center; }
 .speaker[data-repeat] strong { font-size: 15px; }
 

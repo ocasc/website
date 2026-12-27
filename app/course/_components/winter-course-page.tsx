@@ -21,8 +21,8 @@ export function WinterCoursePage({ language }: { language: Language }) {
     [path("/about"), t.nav.about],
   ];
   const sections = [
-    ["format", en ? "Format" : c.learning],
-    ["apply", en ? "Applying" : c.application],
+    ["format", c.weeklyLink],
+    ["apply", c.applicationLink],
   ];
 
   const profiles: Record<Contributor, Profile> = c.people;
@@ -162,11 +162,21 @@ export function WinterCoursePage({ language }: { language: Language }) {
         </section>
 
         <section className={`${styles.section} ${styles.editorial}`} id="format" aria-labelledby="format-title">
-          <h2 id="format-title">{c.learning}</h2>
-          <div className={styles.rows}>
-            {c.learningItems.map(({ title, body }) => (
-              <div className={styles.row} key={title}><h3>{title}</h3><p>{body}</p></div>
-            ))}
+          <div>
+            <h2 id="format-title">{c.learning}</h2>
+            <p className={styles.weeklyNote}>{c.format}</p>
+          </div>
+          <div>
+            <ol className={styles.routine} role="list">
+              {c.weeklySteps.map(({ title, body }) => (
+                <li key={title}><h3>{title}</h3><p>{body}</p></li>
+              ))}
+            </ol>
+            <div className={styles.activities}>
+              {c.otherActivities.map(({ title, body }) => (
+                <div key={title}><h3>{title}</h3><p>{body}</p></div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -193,39 +203,46 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.editorial}`} id="faq" aria-labelledby="faq-title">
-          <h2 id="faq-title">{c.faqTitle}</h2>
-          <div className={styles.faq}>
-            {c.faq.map(({ question, answer }) => (
-              <details key={question}>
-                <summary>{question}</summary>
-                <p>{answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <div className={styles.enrolment}>
+          <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
+            <h2 id="apply-title">{c.application}</h2>
+            <div>
+              <ol className={styles.steps}>
+                {c.applicationSteps.map((step) => (
+                  <li key={step.title}>
+                    <h3>{step.title}</h3>
+                    <p>
+                      {step.body}
+                      {"reviewPolicy" in step && <span className={styles.reviewPolicy}>{step.reviewPolicy}</span>}
+                      {"syllabus" in step && <> <a href="#syllabus">{step.syllabus}</a></>}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <div className={styles.tuition}>
+                <h3>{c.tuitionTitle}</h3>
+                <p>{c.tuition}</p>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{c.feeContact}</a>
+              </div>
+              <div className={styles.closingAction}>
+                <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
+                <p className={styles.closingNote}>{c.applyPlatform}</p>
+              </div>
+            </div>
+          </section>
 
-        <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
-          <h2 id="apply-title">{c.application}</h2>
-          <div>
-            <div className={styles.commitment}>
-              <p>{c.commitment}</p>
-              <p><strong>{c.tuition}</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{c.feeContact}</a></p>
-            </div>
-            <ol className={styles.steps} role="list">
-              {c.applicationSteps.map((step, i) => (
-                <li key={step}>
-                  {i > 0 && <span aria-hidden="true">→</span>}
-                  {step}
-                </li>
+          <section className={`${styles.section} ${styles.editorial}`} id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">{c.faqTitle}</h2>
+            <div className={styles.faq}>
+              {c.faq.map(({ question, answer }) => (
+                <details key={question}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
               ))}
-            </ol>
-            <div className={styles.closingAction}>
-              <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
-              <p className={styles.closingNote}>{c.applyPlatform}</p>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </main>
 
       <footer className={`${site.wrap} ${styles.footer}`}>

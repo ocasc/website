@@ -68,16 +68,16 @@ export const schedule = [
 export const winterCourse = {
   zh: {
     startsLabel: "开课",
-    tuition: "本课程收取学费。结课后，每个方向各评选一名全额奖学金获得者。",
+    tuitionTitle: "学费与全额奖学金",
+    tuition: "本课程收取学费。结课后，教学团队将从每个方向各选出一名优秀学员，向他们全额返还学费。",
     feeContact: "邮件咨询学费与退费安排",
-    commitment: "请为七个周六的线上研讨留出时间。每周还需要提前阅读论文和案例，轮流讲解材料，并完成作业。",
     examples: {
       technical: "研究计划示例：用同一组任务测试同一个模型。一组评审者能看操作记录，另一组只能看结果。两组各漏掉了哪些错误？",
       governance: "案例分析示例：一家企业承诺高风险操作须经人工批准。你会查哪些审批记录？怎样发现绕过审批的操作？",
     },
     title: winterCourseBrief.zh.title,
     intro: "读论文、讨论案例、做作业。学员轮流讲解材料，和导师一起核对证据，判断模型风险，找出值得研究的问题。",
-    apply: "填写报名表",
+    apply: "填写申请表",
     applyPlatform: "腾讯问卷 · 约 10 分钟",
     syllabusLink: "查看七周课纲",
     glance: "课程安排",
@@ -122,7 +122,8 @@ export const winterCourse = {
         ],
       },
     ],
-    learning: "课程形式",
+    learning: "每周怎么上课？",
+    weeklyLink: "每周怎么上课",
     breakNote: "春节期间拟于 2 月 6 日和 13 日停课，不安排必修研讨或作业截止日期，计划于 2 月 20 日白天复课。",
     roles: {
       lead: "课程负责人（Course Lead）",
@@ -217,10 +218,14 @@ export const winterCourse = {
         titles: ["在方寸跃迁做 AI 安全解决方案。", "往期课程学员"],
       },
     } satisfies Record<Contributor, Profile>,
-    learningItems: [
-      { title: "线上研讨", body: "学员课前阅读论文和案例，课上轮流讲解，和导师一起核对证据。" },
-      { title: "专题讲座", body: "嘉宾结合当周主题，讲解模型训练、安全评测或技术标准在实践中的应用。" },
-      { title: "北京线下交流", body: "课程后期拟安排两个方向的学员在北京参加周末分享和圆桌讨论，时间、地点待定。" },
+    weeklySteps: [
+      { title: "课前 · 阅读材料", body: "阅读当周的论文和案例，准备讨论。" },
+      { title: "课上 · 讲解与讨论", body: "学员轮流讲解材料，和课程导师一起核对证据、讨论不同观点。" },
+      { title: "课后 · 完成作业", body: "通过作业练习当周所学的方法。" },
+    ],
+    otherActivities: [
+      { title: "专题讲座", body: "嘉宾结合当周主题，介绍模型训练、安全评测或技术标准在实际工作中的应用。" },
+      { title: "北京线下交流（拟安排）", body: "课程后期，两个方向的学员有机会在北京参加周末分享和圆桌讨论。具体时间和地点待定。" },
     ],
     finish: "学完你能带走什么",
     finishItems: [
@@ -250,17 +255,22 @@ export const winterCourse = {
       "整个阅读材料都比较新颖有意思，和我所研究的领域也息息相关",
       "我觉得有关前沿AI发展速度、事件驱动的治理思路、中国治理措施梳理等，都很有价值。",
     ],
-    application: "申请流程",
-    applicationSteps: ["填写申请", "滚动审核", "录取通知"],
+    application: "如何申请？",
+    applicationLink: "如何申请",
+    applicationSteps: [
+      { title: "选择一个方向", body: "技术安全或前沿治理，任选其一。", syllabus: "查看两个方向的课纲" },
+      { title: "填写申请表", body: "通过腾讯问卷申请，约需 10 分钟。" },
+      { title: "等待录取通知", body: "计划从 2027 年 1 月 7 日起", reviewPolicy: "滚动审核，录满即止。" },
+    ],
     reviewNote: "计划从 1 月 7 日起审核申请，滚动录取，录满即止。",
     navLabel: "课程章节",
     home: "首页",
   },
   en: {
     startsLabel: "Starts",
-    tuition: "Tuition applies. After the course, one participant in each track receives a full scholarship.",
+    tuitionTitle: "Tuition and full scholarships",
+    tuition: "This course charges tuition. At the end of the course, the teaching team selects one outstanding participant from each track for a full tuition refund.",
     feeContact: "Ask about tuition and refunds by email",
-    commitment: "Set aside seven Saturdays for online seminars. Each week, read papers and cases in advance, take turns presenting and complete the assignments.",
     examples: {
       technical: "Sample research plan: Test one model on the same tasks. Which errors do reviewers miss with and without access to the model’s action logs?",
       governance: "Sample case: A company requires human approval for high-risk actions. Which records would you check? How would you spot actions that bypassed approval?",
@@ -312,7 +322,8 @@ export const winterCourse = {
         ],
       },
     ],
-    learning: "Course format",
+    learning: "A week in the course",
+    weeklyLink: "Weekly format",
     breakNote: "We plan to break for Lunar New Year on 6 and 13 February, with no required seminars or assignment deadlines, and resume during the day on 20 February.",
     roles: {
       lead: "Course Lead",
@@ -407,10 +418,14 @@ export const winterCourse = {
         titles: ["Works on AI safety solutions at Fangcun AI.", "Past course participant"],
       },
     } satisfies Record<Contributor, Profile>,
-    learningItems: [
-      { title: "Online seminars", body: "Read papers and cases in advance, then take turns presenting and examining the evidence with a course mentor." },
-      { title: "Guest talks", body: "Guest speakers draw on the week’s topic to explain how they train models, evaluate safety or apply technical standards." },
-      { title: "In person in Beijing", body: "We plan to bring both tracks together for weekend talks and roundtables later in the course, with dates and venues to be confirmed." },
+    weeklySteps: [
+      { title: "Before the seminar", body: "Read the week’s papers and case studies to prepare for the discussion." },
+      { title: "During the seminar", body: "Take turns presenting the readings, then examine the evidence and discuss different views with your course mentor." },
+      { title: "After the seminar", body: "Complete an assignment to practise the methods you covered that week." },
+    ],
+    otherActivities: [
+      { title: "Guest talks", body: "Guest speakers explain how they train models, evaluate safety or apply technical standards in their work." },
+      { title: "Beijing meetup (tentative)", body: "We plan to bring both tracks together for weekend talks and roundtables in Beijing later in the course. The date and venue are still to be confirmed." },
     ],
     finish: "What you’ll take away",
     finishItems: [
@@ -441,7 +456,12 @@ export const winterCourse = {
       "I found several things really valuable: the pace of frontier AI development, how specific events can inform governance, and the overview of governance measures in China.",
     ],
     application: "How to apply",
-    applicationSteps: ["Apply", "Rolling review", "Admission decision"],
+    applicationLink: "How to apply",
+    applicationSteps: [
+      { title: "Choose one track", body: "Choose Technical AI Safety or Frontier AI Governance.", syllabus: "Compare the tracks" },
+      { title: "Complete the application form", body: "Apply in Chinese through Tencent Survey. The form takes about 10 minutes." },
+      { title: "Wait for an admission decision", body: "We plan to review applications from 7 January 2027 and offer places on a rolling basis until the course is full." },
+    ],
     reviewNote: "We plan to start reviewing applications on 7 January. Rolling admissions until places are filled.",
     navLabel: "On this page",
     home: "Home",
