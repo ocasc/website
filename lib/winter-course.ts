@@ -13,7 +13,7 @@ export const portraits = {
   jie: "ta-technical-01-cel",
   gavin: "ta-technical-02-cel",
   yilin: "ta-governance-01-cel",
-  andy: null,
+  andy: "ta-governance-02-cel",
   liem: "ta-governance-03-cel",
   vincent: "deepmind-cel",
   guanghui: "branematrix-2019-v3",
@@ -208,7 +208,8 @@ export const winterCourse = {
       adrian: {
         name: "Adrian",
         titles: [
-          "香港大学未来媒体学院兼职讲师",
+          "AI Safety Asia 全球事务幕僚长，香港大学未来媒体学院兼职讲师。",
+          "获斯坦福大学法学院法学硕士学位，曾任该院 AI Initiative 首位 Fellow。",
         ],
       },
       zeng: {
@@ -397,7 +398,8 @@ export const winterCourse = {
       adrian: {
         name: "Adrian",
         titles: [
-          "Adjunct Lecturer, School of Future Media, The University of Hong Kong",
+          "Chief of Staff (Global Affairs) at AI Safety Asia and Adjunct Lecturer at the University of Hong Kong’s School of Future Media.",
+          "He earned his LL.M. at Stanford Law School and was the inaugural Fellow of its AI Initiative.",
         ],
       },
       zeng: {

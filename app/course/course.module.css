@@ -194,7 +194,7 @@
 .commitment { display: grid; gap: 10px; margin-bottom: 22px; max-width: 43em; }
 .commitment p, .example { margin: 0; font-size: 15px; line-height: 1.7; text-wrap: pretty; }
 .example { margin-top: 14px; color: var(--course-muted); }
-.speaker[data-repeat] { grid-template-columns: 38px minmax(0, 1fr); gap: 11px; }
+.speaker[data-repeat] { grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 11px; }
 .speaker[data-repeat] strong { font-size: 15px; }
 
 /* Shared Week 1 lead across the two desktop columns. Each phone track

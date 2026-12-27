@@ -50,10 +50,12 @@ export function WinterCoursePage({ language }: { language: Language }) {
                   <strong>{name}</strong>
                   <span data-role={role}>{c.roles[role]}</span>
                 </div>
-                <p className={styles.speakerTitles}>
-                  {titles.map((title) => <span key={title}>{title}</span>)}
-                  {note && week === firstWeek && <span>{note}</span>}
-                </p>
+                {week === firstWeek && (
+                  <p className={styles.speakerTitles}>
+                    {titles.map((title) => <span key={title}>{title}</span>)}
+                    {note && <span>{note}</span>}
+                  </p>
+                )}
               </div>
             </li>
           );
