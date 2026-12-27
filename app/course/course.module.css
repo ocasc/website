@@ -68,7 +68,6 @@
 .chapter:last-child { padding-bottom: 0; }
 .byline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 16px; margin: 0 0 17px; font-size: 21px; line-height: 1.35; font-weight: 760; font-variant-numeric: tabular-nums; }
 .byline time { color: var(--course-muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
-.chapter > .speakerList { margin: 0 0 23px; }
 .creditLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px clamp(6px, 2vw, 10px); }
 .creditLine span, .track h4 span { display: block; margin: 0; font-size: 14px; font-weight: 690; line-height: 1.45; color: var(--home-crimson); }
 .creditLine span { font-size: clamp(12px, 3.5vw, 13px); white-space: nowrap; }
@@ -140,12 +139,6 @@
 @media (min-width: 769px) and (max-width: 900px) {
   .course .headerNav { gap: 11px; }
   .course .headerLinks { gap: 18px; }
-}
-@media (max-width: 359px) {
-  .chapter > .speakerList .speaker { grid-template-columns: 42px minmax(0, 1fr); gap: 8px; }
-  .chapter > .speakerList .creditLine { font-family: Arial, sans-serif; letter-spacing: -.025em; column-gap: 4px; }
-  .chapter > .speakerList .creditLine strong { font-size: 14px; }
-  .chapter > .speakerList .creditLine span { font-weight: 600; }
 }
 @media (max-width: 360px) {
   .course .headerNav { gap: 8px; }

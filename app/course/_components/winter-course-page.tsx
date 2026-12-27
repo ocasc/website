@@ -137,7 +137,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
                   <span>{en ? `Week ${i + 1}` : `第 ${i + 1} 周`}</span>
                   <time dateTime={slot.date}>{slot[language]}{i === 5 && (en ? " (proposed)" : "（拟）")}</time>
                 </h3>
-                {i === 0 && renderPeople(["sarah"], i)}
                 <div className={styles.tracks}>
                   {c.track.map((track) => {
                     const [title, question] = track.weeks[i];

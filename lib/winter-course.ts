@@ -24,6 +24,7 @@ export const portraits = {
   sarah: "ocasc-cel",
   yuxin: "tsinghua-cel",
   scott: null,
+  adrian: null,
   zeng: "fangcun-v3",
 } as const;
 
@@ -31,10 +32,10 @@ export type Contributor = keyof typeof portraits;
 export type Profile = { name: string; titles: readonly string[]; note?: string };
 
 export const schedule = [
-  { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["gavin"], governance: ["yilin"] },
+  { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
   { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
-  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["vincent", "cynthia", "jie"], governance: ["scott", "zeng"] },
-  { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin"] },
+  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["vincent", "cynthia", "jie"], governance: ["scott", "zeng", "adrian"] },
+  { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
   { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["guanghui", "jie"], governance: ["liem"] },
   { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
   { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: [], governance: [] },
@@ -162,6 +163,10 @@ export const winterCourse = {
       scott: {
         name: "Scott",
         titles: ["大模型公司合规负责人"],
+      },
+      adrian: {
+        name: "Adrian",
+        titles: ["负责备课"],
       },
       zeng: {
         name: "曾承",
@@ -325,6 +330,10 @@ export const winterCourse = {
       scott: {
         name: "Scott",
         titles: ["Compliance Lead at an LLM Company"],
+      },
+      adrian: {
+        name: "Adrian",
+        titles: ["Leads lesson preparation"],
       },
       zeng: {
         name: "曾承",
