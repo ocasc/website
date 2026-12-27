@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { IcpNotice } from "@/components/icp-notice";
 
-const SIGNUP = "https://luma.com/hamj9ow5";
-
 export const metadata: Metadata = {
-  title: "Verifying AI Safety Commitments · 3 December, Shenzhen",
+  title: "Verifying AI Safety Commitments · 3 December 2026, Shenzhen",
   description:
-    "A small technical workshop in Shenzhen on 3 December: once a datacenter has been accepted and paid for, can anyone still check what is running in it?",
+    "A small technical workshop in Shenzhen on 3 December 2026: once a datacenter has been accepted and paid for, can anyone still check what is running in it?",
   robots: { index: false, follow: true },
   openGraph: {
-    title: "Verifying AI Safety Commitments · 3 December, Shenzhen",
+    title: "Verifying AI Safety Commitments · 3 December 2026, Shenzhen",
     description:
       "A small technical workshop: after acceptance, how do you check the machines are still the ones you paid for?",
     images: [{ url: "/workshop/og-en.png", width: 1200, height: 630 }],
@@ -21,19 +19,16 @@ export default function WorkshopPageEn() {
     <main className="ws">
       <header className="ws-hero">
         <div className="ws-eyebrow-row">
-          <p className="ws-eyebrow">OCASC technical workshop · Shenzhen</p>
+          <p className="ws-eyebrow">Past event · OCASC workshop archive</p>
           <a className="ws-lang" href="/workshop" hrefLang="zh-CN">
             中文
           </a>
         </div>
         <h1>Verifying AI Safety Commitments</h1>
         <p className="ws-en">AI 安全承诺核验</p>
-        <p className="ws-lead">
-          We want to put people who work on AI safety and verification in one room for three hours to
-          discuss a single question: what would a verification process look like that actually works?
-        </p>
+        <p className="ws-lead">The original programme for a three-hour discussion in Shenzhen: what would a workable verification process look like?</p>
         <div className="ws-meta">
-          <span>18:00–21:00, 3 December · Shenzhen</span>
+          <span>18:00–21:00, 3 December 2026 · Shenzhen</span>
           <span>OCASC × AI Safety Node × muShenzhen</span>
         </div>
       </header>
@@ -41,7 +36,7 @@ export default function WorkshopPageEn() {
       <div className="ws-grid">
         <div className="ws-main">
           <section className="ws-section">
-            <h2>Why attend?</h2>
+            <h2>Discussion goals</h2>
             <p>Through the guest talks and roundtable, you can:</p>
             <ul>
               <li>Explore verification methods in China and internationally, including what evidence they can provide and their limits</li>
@@ -49,7 +44,6 @@ export default function WorkshopPageEn() {
               <li>Discuss which verification challenges might become products or startup ideas, and who might need them</li>
               <li>Consider how compute records, remote attestation or reproducible evaluations could be used in your work</li>
             </ul>
-            <p>After the workshop, we will publish two unattributed checklists drawn from the discussion.</p>
           </section>
 
           <section className="ws-section">
@@ -190,12 +184,11 @@ export default function WorkshopPageEn() {
 
           <section className="ws-section">
             <p className="ws-num">03</p>
-            <h2>How the evening runs</h2>
+            <h2>Original programme</h2>
             <p>
               The evening will include guest talks followed by a roundtable. Speakers will draw on public
               materials, research and technical practice to discuss verification methods and their limits.
-              The discussion will return to the four points above. The detailed programme will be updated
-              as speakers are confirmed.
+              The discussion will return to the four points above.
             </p>
             <p>Confirmed speakers:</p>
             <ul>
@@ -203,12 +196,7 @@ export default function WorkshopPageEn() {
               <li>Pascal Berrang | Tech Lead for AI Verification, Singapore AI Safety Hub (SASH); Associate Professor, University of Birmingham. Joining remotely.</li>
               <li>Wen Feng Wang | Phala, trusted execution environments (TEEs)</li>
             </ul>
-            <p>Further speakers to be confirmed.</p>
-            <p>
-              We leave with two lists: which material that exists today can support a later check, and which
-              checks cannot be filled in yet. An unattributed version of both lists is published afterwards,
-              methods and gaps only.
-            </p>
+            <p>The planned output was two lists: evidence for later checks and gaps that remained.</p>
           </section>
 
           <section className="ws-section">
@@ -221,10 +209,6 @@ export default function WorkshopPageEn() {
               welcome too: letting an outsider confirm a conclusion without raw data is the step this room
               has the least practice with.
             </p>
-            <p>
-              Seats are limited, so please make sure you can give the full three hours. Bring a problem you
-              have actually run into and the discussion goes further.
-            </p>
           </section>
 
           <section className="ws-section">
@@ -236,67 +220,20 @@ export default function WorkshopPageEn() {
               group behind AI Security Day at muShanghai AI Week in May, co-organises. Convened by Sarah,
               who researches technical AI safety governance at the Oxford Martin School.
             </p>
-            <p>
-              If you need a written description for internal approval, say so in the sign-up form and we
-              will send you one.
-            </p>
           </section>
         </div>
 
         <aside className="ws-rail">
           <div className="ws-card">
-            <a className="ws-btn" href={SIGNUP} target="_blank" rel="noopener noreferrer" style={{ marginBottom: 20 }}>
-              Sign up
-            </a>
-            <dl>
-              <div>
-                <dt>Time</dt>
-                <dd>
-                  18:00–21:00, 3 December
-                  <span>three hours, in the evening</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Place</dt>
-                <dd>
-                  Shenzhen
-                  <span>venue holds up to 40 people; location sent after registration</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Size</dt>
-                <dd>
-                  about 20 attendees
-                  <span>guest talks and a roundtable; some speakers join remotely</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Format</dt>
-                <dd>
-                  primarily in person, with some speakers joining remotely; registration required
-                  <span>no recording, no external reporting, no playback</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Ticket</dt>
-                <dd>
-                  Complimentary passes available
-                  <span>Describe your relevant technical background clearly in the registration form. We will confirm arrangements via WeChat after review. Other attendees normally buy a day pass; speakers are covered by the organisers.</span>
-                </dd>
-              </div>
-            </dl>
-            <p className="ws-note">
-              We will contact you on WeChat after registration and share the precise location.
-            </p>
+            <strong>Past event · 3 December 2026</strong>
+            <p className="ws-note">Shenzhen · 18:00–21:00</p>
+            <a className="ws-btn" href="/en#events">All events</a>
           </div>
         </aside>
       </div>
 
       <footer className="ws-foot">
         <span>OCASC · AI Safety Node · muShenzhen</span>
-        <a href={SIGNUP} target="_blank" rel="noopener noreferrer">
-          Sign-up form ↗
-        </a>
         <IcpNotice />
       </footer>
     </main>

@@ -7,6 +7,7 @@ import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { publicResources } from "@/lib/public-resources";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { CommunityFooter } from "@/components/community-footer";
 import { BrandMark } from "@/components/brand-mark";
 import { localePath } from "@/lib/locale";
 import { JoinCta } from "@/components/join-cta";
@@ -141,6 +142,7 @@ export default function ResourcesPage({ sparProjects, deadline }: { sparProjects
           </section>
           </>}
         </div>
+        <CommunityFooter />
       </main>
     </div>
   );

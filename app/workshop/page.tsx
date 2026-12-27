@@ -1,24 +1,20 @@
 import { IcpNotice } from "@/components/icp-notice";
 
-const SIGNUP = "https://luma.com/hamj9ow5";
-
 export default function WorkshopPage() {
   return (
     <main className="ws">
       <header className="ws-hero">
         <div className="ws-eyebrow-row">
-          <p className="ws-eyebrow">OCASC 小范围技术讨论 · 深圳</p>
+          <p className="ws-eyebrow">活动已结束 · OCASC 工作坊存档</p>
           <a className="ws-lang" href="/workshop/en" hrefLang="en">
             EN
           </a>
         </div>
         <h1>AI 安全承诺核验</h1>
         <p className="ws-en">Verifying AI Safety Commitments</p>
-        <p className="ws-lead">
-          我们想请一批对 AI 安全和验证技术感兴趣的人，用三个小时讨论一件事：怎么设计一套真能用起来的验证流程。
-        </p>
+        <p className="ws-lead">本页保留活动原议程。三个小时的讨论围绕一个问题展开：怎样设计一套真正能用的核验流程？</p>
         <div className="ws-meta">
-          <span>12 月 3 日 18:00–21:00 · 深圳</span>
+          <span>2026 年 12 月 3 日 18:00–21:00 · 深圳</span>
           <span>OCASC × AI Safety Node × muShenzhen</span>
         </div>
       </header>
@@ -26,7 +22,7 @@ export default function WorkshopPage() {
       <div className="ws-grid">
         <div className="ws-main">
           <section className="ws-section">
-            <h2>为什么参加？</h2>
+            <h2>讨论目标</h2>
             <p>在嘉宾分享和圆桌讨论中，你可以：</p>
             <ul>
               <li>了解国内外正在探索的验证方法，讨论它们能提供哪些证据、还有哪些局限</li>
@@ -34,7 +30,6 @@ export default function WorkshopPage() {
               <li>探讨哪些验证难题可能发展成产品或创业方向，以及谁会需要这样的工具</li>
               <li>讨论算力记录、远程证明或评测复现如何用于自己的工作</li>
             </ul>
-            <p>会后我们会整理并公开两张不指名的讨论清单。</p>
           </section>
 
           <section className="ws-section">
@@ -108,9 +103,9 @@ export default function WorkshopPage() {
 
           <section className="ws-section">
             <p className="ws-num">03</p>
-            <h2>那天晚上怎么过</h2>
+            <h2>原定议程</h2>
             <p>
-              晚上将安排嘉宾分享和圆桌讨论。嘉宾将结合公开资料、研究成果和技术实践，讨论验证方法与难点；随后围绕上面四条展开讨论，交流这套流程在技术上如何设计，以及现有检查有哪些限制。具体议程将根据讲者安排更新。
+              晚上将安排嘉宾分享和圆桌讨论。嘉宾将结合公开资料、研究成果和技术实践，讨论验证方法与难点；随后围绕上面四条展开讨论，交流这套流程在技术上如何设计，以及现有检查有哪些限制。
             </p>
             <p>已确认分享嘉宾：</p>
             <ul>
@@ -118,10 +113,7 @@ export default function WorkshopPage() {
               <li>Pascal Berrang｜新加坡 AI 安全中心（SASH）AI 验证技术负责人；伯明翰大学副教授，远程分享</li>
               <li>Wen Feng Wang｜Phala，TEE</li>
             </ul>
-            <p>其他分享嘉宾待确认。</p>
-            <p>
-              结束时带走两张清单，一张记下现有材料里哪些能支撑事后核对，一张记下哪些检查现在补不上。会后公开这两张清单的不指名版本，只写方法和缺口。
-            </p>
+            <p>讨论计划整理两张清单，一张列出可用于事后核对的材料，另一张记录目前缺少的证据。</p>
           </section>
 
           <section className="ws-section">
@@ -130,7 +122,6 @@ export default function WorkshopPage() {
             <p>
               更适合做过验收测试、集群调度、远程证明（remote attestation）、日志完整性的工程师，也欢迎买方负责算力项目审核的同行，这些材料最后要由你们拿去核对。也欢迎做零知识证明、可验证计算的人：让外部在不拿原始数据的前提下确认结论，这一格现在最缺现成做法。
             </p>
-            <p>名额有限，请确认那天晚上真的能腾出三个小时。带着一个你实际遇到的卡点来，讨论会更有收获。</p>
           </section>
 
           <section className="ws-section">
@@ -139,63 +130,20 @@ export default function WorkshopPage() {
             <p>
               由 AI 安全中文社区 OCASC 发起，是 muShenzhen 当天的共创活动之一，场地由 muShenzhen 提供。AI Safety Node（Ecomonitor，今年 5 月 muShanghai AI Week 中 AI Security Day 的组织方）共同组织。发起人 Sarah，在牛津大学马丁学院做 AI 安全技术治理方向的研究。
             </p>
-            <p>需要一份活动说明用于单位内部报备的，在报名表里注明，我们单独发给你。</p>
           </section>
         </div>
 
         <aside className="ws-rail">
           <div className="ws-card">
-            <a className="ws-btn" href={SIGNUP} target="_blank" rel="noopener noreferrer" style={{ marginBottom: 20 }}>
-              填写报名表
-            </a>
-            <dl>
-              <div>
-                <dt>时间</dt>
-                <dd>
-                  12 月 3 日 18:00–21:00
-                  <span>晚上，三小时</span>
-                </dd>
-              </div>
-              <div>
-                <dt>地点</dt>
-                <dd>
-                  深圳
-                  <span>场地最多容纳 40 人，具体位置报名后告知</span>
-                </dd>
-              </div>
-              <div>
-                <dt>规模</dt>
-                <dd>
-                  听众二十人左右
-                  <span>嘉宾分享与圆桌讨论，部分讲者远程</span>
-                </dd>
-              </div>
-              <div>
-                <dt>形式</dt>
-                <dd>
-                  以现场为主，部分嘉宾远程接入，凭报名入场
-                  <span>不录像、不对外转述、不设回放</span>
-                </dd>
-              </div>
-              <div>
-                <dt>门票</dt>
-                <dd>
-                  相关技术背景可申请免费通行证
-                  <span>请在报名表中清楚说明相关技术背景，审核后通过微信确认。其他听众通常需自购当天通行证；分享嘉宾由主办方承担。</span>
-                </dd>
-              </div>
-            </dl>
-            <p className="ws-note">报名后我们会通过微信联系，具体地点随后告知。</p>
+            <strong>活动已结束 · 2026 年 12 月 3 日</strong>
+            <p className="ws-note">深圳 · 18:00–21:00</p>
+            <a className="ws-btn" href="/#events">查看社区活动</a>
           </div>
-
         </aside>
       </div>
 
       <footer className="ws-foot">
         <span>AI 安全中文社区 OCASC · AI Safety Node · muShenzhen</span>
-        <a href={SIGNUP} target="_blank" rel="noopener noreferrer">
-          报名表 ↗
-        </a>
         <IcpNotice />
       </footer>
     </main>

@@ -615,7 +615,7 @@ export const translations: Record<Language, Translations> = {
       lead: {
         label: '负责人',
         name: 'Sarah Sun',
-        body: '牛津大学物理学硕士。北京安澜奇点科技有限公司创始人兼 CEO，AI安全中文社区（OCASC）联合创始人兼执行主任。现任牛津大学马丁学院 AI 治理倡议（AIGI）技术治理方向研究成员，并任国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席。',
+        body: '牛津大学物理学硕士。北京安澜奇点科技有限公司创始人兼 CEO，AI安全开放社区（OCASC）联合创始人兼执行主任。现任牛津大学马丁学院 AI 治理倡议（AIGI）技术治理方向研究成员，并任国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席。',
         contactLabel: '联系：',
       },
       privacy: {
