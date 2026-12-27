@@ -1,14 +1,7 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/section-metadata";
 import ResourcesPage from "../resources-page";
 
-export const metadata: Metadata = {
-  title: "认识 AI 安全 · 公众入门 | AI安全开放社区",
-  description: "通过视频和书籍了解 AI 安全。",
-  alternates: {
-    canonical: "/resources/public",
-    languages: { "zh-CN": "/resources/public", en: "/en/resources/public" },
-  },
-};
+export const metadata = sectionMetadata("resources/public", "zh");
 
 export default function Page() {
   return <ResourcesPage />;

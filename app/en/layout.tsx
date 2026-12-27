@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL, OG_IMAGE_EN } from "@/lib/site";
 
+const title = "Open Community for AI Safety China";
+const description =
+  "A professional network for Chinese-language readers working on AI safety: talks, paper reading, courses and in-person meetups.";
+
 export const metadata: Metadata = {
-  title: "Open Community for AI Safety China",
-  description:
-    "A professional network for Chinese-language readers working on AI safety: talks, paper reading, courses and in-person meetups.",
+  title,
+  description,
   alternates: {
     canonical: "/en",
     languages: {
@@ -13,12 +16,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Open Community for AI Safety China",
-    description:
-      "A professional network for Chinese-language readers working on AI safety: talks, paper reading, courses and in-person meetups.",
+    title,
+    description,
     url: `${SITE_URL}/en`,
     locale: "en_US",
     images: [OG_IMAGE_EN],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: [OG_IMAGE_EN.url],
   },
 };
 

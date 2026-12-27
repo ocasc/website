@@ -11,6 +11,10 @@ const sections = {
     zh: ["AI 安全学习与研究资源 | OCASC", "从基础课程到研究项目，按学习阶段查找 AI 安全资源。"],
     en: ["AI safety courses and research opportunities | OCASC", "Explore AI safety courses, research projects and fellowships by stage of study."],
   },
+  "resources/public": {
+    zh: ["认识 AI 安全 · 公众入门 | AI安全开放社区", "通过视频和书籍了解 AI 安全。"],
+    en: ["Understanding AI Safety | Open Community for AI Safety China", "An introduction to AI safety through videos and books."],
+  },
 } as const;
 
 export function sectionMetadata(section: keyof typeof sections, language: Language): Metadata {
