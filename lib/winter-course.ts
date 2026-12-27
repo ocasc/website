@@ -8,7 +8,7 @@ export { COURSE_PATH, COURSE_START } from "@/lib/winter-course-brief";
 export const COURSE_FORM = "https://wj.qq.com/s2/29060585/7ri2/";
 
 // The two languages use one calendar, one set of approved portraits and one teaching plan.
-// Names, guest participation and times are provisional. Do not attach personal photos.
+// Talk topics and times are provisional. List guests before mentors within each session. Do not attach personal photos.
 export const portraits = {
   jie: "ta-technical-01-cel",
   gavin: "ta-technical-02-cel",
@@ -34,12 +34,12 @@ export type Profile = { name: string; titles: readonly string[]; note?: string }
 
 export const contributorRoles = {
   sarah: "lead",
-  jie: "ta",
-  gavin: "ta",
-  yilin: "ta",
-  andy: "ta",
-  liem: "ta",
-  long: "ta",
+  jie: "mentor",
+  gavin: "mentor",
+  yilin: "mentor",
+  andy: "mentor",
+  liem: "mentor",
+  long: "mentor",
   vincent: "speaker",
   guanghui: "speaker",
   tricia: "speaker",
@@ -50,14 +50,14 @@ export const contributorRoles = {
   scott: "speaker",
   zeng: "speaker",
   adrian: "prep",
-} as const satisfies Record<Contributor, "lead" | "ta" | "speaker" | "prep">;
+} as const satisfies Record<Contributor, "lead" | "mentor" | "speaker" | "prep">;
 
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
   { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
   { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["guanghui", "cynthia", "jie"], governance: ["scott", "adrian"] },
   { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
-  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["liem", "zeng"] },
+  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["zeng", "liem"] },
   { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
   { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: ["long"], governance: [] },
 ] as const satisfies ReadonlyArray<{
@@ -82,7 +82,7 @@ export const winterCourse = {
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
     study: "每周学什么？",
-    studyIntro: "报名时请选择一个方向。以下为暂定课表，嘉宾、讲题及具体时间待确认。",
+    studyIntro: "报名时请选择一个方向。以下为暂定课表，讲题和具体时间待确认。",
     trackNavLabel: "比较学习方向",
     track: [
       {
@@ -120,8 +120,8 @@ export const winterCourse = {
     breakNote: "春节期间拟于 2 月 6 日和 13 日停课，不安排必修研讨或作业截止日期，计划于 2 月 20 日白天复课。",
     roles: {
       lead: "课程负责人（Course Lead）",
-      ta: "助教",
-      speaker: "拟邀讲者",
+      mentor: "课程导师",
+      speaker: "嘉宾",
       prep: "负责备课",
     },
     portraitLabel: "插画头像",
@@ -226,7 +226,7 @@ export const winterCourse = {
     faq: [
       {
         question: "谁负责授课？",
-        answer: "两个方向的大部分课程由助教团队讲授。助教选编论文和案例、制作课件，带学员核对评测结果、比较治理方案。部分助教也是拟邀讲座嘉宾。",
+        answer: "两个方向的大部分课都由课程导师讲授。导师选编论文和案例、制作课件，带学员核对评测结果、比较治理方案。部分导师也受邀担任讲座嘉宾。",
       },
       {
         question: "谁可以参加专题讲座？",
@@ -253,7 +253,7 @@ export const winterCourse = {
   en: {
     season: "Winter 2026 · Taught in Chinese",
     title: winterCourseBrief.en.title,
-    intro: "Read papers, discuss cases and do assignments. Take turns presenting readings, check evidence of model risks with a facilitator, and find a question to pursue.",
+    intro: "Read papers, discuss cases and do assignments. Take turns presenting readings, check evidence of model risks with a course mentor, and find a question to pursue.",
     apply: "Open application form",
     applyPlatform: "Tencent Survey · In Chinese · About 10 minutes",
     syllabusLink: "View the syllabus",
@@ -266,7 +266,7 @@ export const winterCourse = {
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
     study: "What will you study each week?",
-    studyIntro: "Choose one track when you apply. The schedule is provisional, and guest speakers, talk topics and times are still to be confirmed.",
+    studyIntro: "Choose one track when you apply. The schedule is provisional, with talk topics and times still to be confirmed.",
     trackNavLabel: "Compare tracks",
     track: [
       {
@@ -304,8 +304,8 @@ export const winterCourse = {
     breakNote: "We plan to break for Lunar New Year on 6 and 13 February, with no required seminars or assignment deadlines, and resume during the day on 20 February.",
     roles: {
       lead: "Course Lead",
-      ta: "Teaching Assistant",
-      speaker: "Proposed Speaker",
+      mentor: "Course Mentor",
+      speaker: "Guest Speaker",
       prep: "Leads lesson preparation",
     },
     portraitLabel: "Illustrated portrait",
@@ -396,7 +396,7 @@ export const winterCourse = {
       },
     } satisfies Record<Contributor, Profile>,
     learningItems: [
-      { title: "Online seminars", body: "Read papers and cases in advance, then take turns presenting and examining the evidence with a facilitator." },
+      { title: "Online seminars", body: "Read papers and cases in advance, then take turns presenting and examining the evidence with a course mentor." },
       { title: "Guest talks", body: "Guest speakers draw on the week’s topic to explain how they train models, evaluate safety or apply technical standards." },
       { title: "In person in Beijing", body: "We plan to bring both tracks together for weekend talks and roundtables later in the course, with dates and venues to be confirmed." },
     ],
@@ -410,7 +410,7 @@ export const winterCourse = {
     faq: [
       {
         question: "Who teaches the course?",
-        answer: "Teaching assistants lead most sessions in both tracks. They select papers and cases, prepare slides and help students check evaluation results and compare governance proposals. Some are also prospective guest speakers.",
+        answer: "Course mentors lead most sessions in both tracks. They select papers and cases, prepare slides and help students check evaluation results and compare governance proposals. Some mentors have also been invited to give guest talks.",
       },
       {
         question: "Who can attend guest talks?",
