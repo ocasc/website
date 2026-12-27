@@ -58,8 +58,8 @@ export const schedule = [
   { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["guanghui", "cynthia", "jie"], governance: ["scott", "adrian"] },
   { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
   { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["zeng", "liem"] },
-  { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
-  { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: ["long"], governance: [] },
+  { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal", "long"], governance: ["yuxin"] },
+  { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: [], governance: [] },
 ] as const satisfies ReadonlyArray<{
   date: string; zh: string; en: string;
   technical: readonly Contributor[]; governance: readonly Contributor[];
@@ -81,7 +81,7 @@ export const winterCourse = {
     format: "七个周六 · 线上研讨（北京时间）",
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
-    study: "每周学什么？",
+    study: "七周课纲",
     studyIntro: "报名时请选择一个方向。以下为暂定课表，讲题和具体时间待确认。",
     trackNavLabel: "比较学习方向",
     track: [
@@ -265,7 +265,7 @@ export const winterCourse = {
     format: "Online seminars on seven Saturdays (Beijing time)",
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
-    study: "What will you study each week?",
+    study: "Seven-week syllabus",
     studyIntro: "Choose one track when you apply. The schedule is provisional, with talk topics and times still to be confirmed.",
     trackNavLabel: "Compare tracks",
     track: [

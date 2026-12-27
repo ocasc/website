@@ -21,7 +21,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
     [path("/about"), t.nav.about],
   ];
   const sections = [
-    ["syllabus", en ? "Syllabus" : "七周课纲"],
     ["format", en ? "Format" : c.learning],
     ["apply", en ? "Applying" : c.application],
   ];
@@ -104,37 +103,29 @@ export function WinterCoursePage({ language }: { language: Language }) {
           </aside>
         </div>
 
-        <nav className={styles.trackChooser} aria-labelledby="course-track-overview">
-          <h2 id="course-track-overview">{c.trackNavLabel}</h2>
-          <ul role="list">
-            {c.track.map((track) => (
-              <li key={track.id}>
-                <a href={`#${track.id}`}>{track.name}</a>
-                <p>{track.summary}</p>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav className={styles.sections} aria-label={c.navLabel}>
-          <ul role="list" style={{ gridTemplateColumns: `repeat(${sections.length}, auto)` }}>
-            {sections.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}
-          </ul>
-        </nav>
-
         <section className={`${styles.section} ${styles.syllabus}`} id="syllabus" aria-labelledby="syllabus-title">
           {/* Old team links now lead straight to the shared calendar. */}
           <span id="speakers" className={styles.alias} />
           <span id="team-title" className={styles.alias} />
           <span id="teaching-assistants" className={styles.alias} />
           <div className={styles.sectionIntro}>
-            <h2 id="syllabus-title">{c.study}</h2>
+            <div className={styles.syllabusHeading}>
+              <h2 id="syllabus-title">{c.study}</h2>
+              <nav className={styles.sections} aria-label={c.navLabel}>
+                {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+              </nav>
+            </div>
             <p>{c.studyIntro}</p>
           </div>
           {c.track.map((track) => <span className={styles.trackAnchor} id={track.id} key={track.id} />)}
-          <div className={styles.columnHead} data-track-head="">
+          <nav className={styles.columnHead} id="course-track-overview" aria-label={c.trackNavLabel} data-track-head="">
             {c.track.map((track) => (
-              <a key={track.id} id={`${track.id}-title`} href={`#${track.id}`}>{track.name}</a>
+              <a key={track.id} id={`${track.id}-title`} aria-describedby={`${track.id}-fit`} href={`#${track.id}`}>{track.name}</a>
+            ))}
+          </nav>
+          <div className={styles.trackSummaries}>
+            {c.track.map((track) => (
+              <p key={track.id} id={`${track.id}-fit`} data-fit={track.stream}>{track.summary}</p>
             ))}
           </div>
           <ol className={styles.weekList} role="list">
