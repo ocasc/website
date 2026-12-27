@@ -25,7 +25,7 @@ export const portraits = {
   yuxin: "tsinghua-cel",
   scott: null,
   adrian: "ta-governance-04-cel",
-  long: "ta-technical-03-cel",
+  long: "ta-technical-03-cel-v2",
   zeng: "fangcun-v3",
 } as const;
 
