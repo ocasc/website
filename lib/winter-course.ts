@@ -116,8 +116,10 @@ export const winterCourse = {
       },
       yilin: {
         name: "黄艺琳",
-        titles: ["MATS Scholar，研究中美 AI 治理与协调"],
-        note: "曾参与前沿 AI 治理课程的中文翻译，并带领学员研讨。",
+        titles: [
+          "MATS Scholar，研究中美 AI 治理与协调。",
+          "合著的 AI 评测报告规范论文入选 NeurIPS Spotlight，曾负责前沿 AI 治理课程的中文本土化并带领学员研讨。",
+        ],
       },
       andy: {
         name: "Andy",
@@ -166,7 +168,10 @@ export const winterCourse = {
       },
       adrian: {
         name: "Adrian",
-        titles: ["负责备课"],
+        titles: [
+          "香港大学未来媒体学院兼职讲师",
+          "负责备课",
+        ],
       },
       zeng: {
         name: "曾承",
@@ -283,8 +288,10 @@ export const winterCourse = {
       },
       yilin: {
         name: "Yilin Huang",
-        titles: ["MATS Scholar studying US–China AI governance and coordination"],
-        note: "Yilin helped translate and facilitate a Chinese-language course on frontier AI governance.",
+        titles: [
+          "MATS Scholar studying US–China AI governance and coordination.",
+          "She co-authored a NeurIPS Spotlight paper on AI evaluation reporting standards. She led the Chinese adaptation of the Frontier AI Governance course and facilitated student discussions.",
+        ],
       },
       andy: {
         name: "Andy",
@@ -333,7 +340,10 @@ export const winterCourse = {
       },
       adrian: {
         name: "Adrian",
-        titles: ["Leads lesson preparation"],
+        titles: [
+          "Adjunct Lecturer, School of Future Media, The University of Hong Kong",
+          "Leads lesson preparation",
+        ],
       },
       zeng: {
         name: "曾承",
