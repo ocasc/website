@@ -126,7 +126,6 @@
 .creditLine span { color: var(--home-crimson); font-size: clamp(12px, 3.5vw, 13px); font-weight: 690; line-height: 1.45; white-space: nowrap; }
 .track { min-width: 0; }
 .track h4 { margin: 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 740; line-height: 1.4; text-wrap: pretty; }
-.question { margin: 6px 0 0; font-size: 17px; font-weight: 610; line-height: 1.55; text-wrap: pretty; }
 .track .speakerList { align-content: start; }
 .speakerList { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 15px; }
 .speaker { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 13px; align-items: start; min-width: 0; overflow-wrap: anywhere; }
@@ -150,7 +149,7 @@
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
     /* Align both sessions within this week, even when one topic wraps. */
-    .track { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .track { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
   }
 }
 @media (max-width: 768px) {
@@ -215,8 +214,8 @@
    retains its own accessible lead and full biography. */
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
-    .chapter[data-week="1"] .track { grid-row: span 4; }
-    .chapter[data-week="1"] .speakerList { display: grid; grid-row: 3 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 0; }
+    .chapter[data-week="1"] .track { grid-row: span 3; }
+    .chapter[data-week="1"] .speakerList { display: grid; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 0; }
     .chapter[data-week="1"] .speaker:last-child { grid-row: 2; margin-top: 16px; }
     .chapter[data-week="1"] [data-session="technical"] [data-contributor="sarah"] {
       width: calc(200% + var(--track-gap)); grid-row: 1; padding-bottom: 16px; border-bottom: 1px solid var(--course-divider);

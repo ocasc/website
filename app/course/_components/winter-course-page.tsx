@@ -144,11 +144,10 @@ export function WinterCoursePage({ language }: { language: Language }) {
                 </h3>
                 <div className={styles.tracks}>
                   {c.track.map((track) => {
-                    const [title, question] = track.weeks[i];
+                    const title = track.weeks[i];
                     return (
                       <div className={styles.track} key={track.id} data-session={track.stream} role="group" aria-labelledby={`${track.id}-title`}>
                         <h4>{title}</h4>
-                        <p className={styles.question}>{question}</p>
                         {i === 6 && <p className={styles.example} data-example={track.stream}>{c.examples[track.stream]}</p>}
                         {renderPeople(slot[track.stream], i)}
                       </div>
@@ -222,7 +221,6 @@ export function WinterCoursePage({ language }: { language: Language }) {
               <div className={styles.tuition}>
                 <h3>{c.tuitionTitle}</h3>
                 <p>{c.tuition}</p>
-                <a href={`mailto:${CONTACT_EMAIL}`}>{c.feeContact}</a>
               </div>
               <div className={styles.closingAction}>
                 <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
