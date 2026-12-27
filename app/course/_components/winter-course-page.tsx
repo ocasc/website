@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { type Language, translations } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
-import { COURSE_FORM, COURSE_START, portraits, schedule, winterCourse, type Contributor, type Profile } from "@/lib/winter-course";
+import { COURSE_FORM, COURSE_START, contributorRoles, portraits, schedule, winterCourse, type Contributor, type Profile } from "@/lib/winter-course";
 import Image from "next/image";
 import site from "../../page.module.css";
 import styles from "../course.module.css";
@@ -35,6 +35,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
         {team.map((key) => {
           const { name, titles, note } = profiles[key];
           const portrait = portraits[key];
+          const role = contributorRoles[key];
           const firstWeek = schedule.findIndex(({ technical, governance }) =>
             [...technical, ...governance].some((member) => member === key),
           );
@@ -48,7 +49,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
               <div>
                 <div className={styles.creditLine}>
                   <strong>{name}</strong>
-                  {key === "sarah" && <span>{c.courseLead}</span>}
+                  <span data-role={role}>{c.roles[role]}</span>
                 </div>
                 <p className={styles.speakerTitles}>
                   {titles.map((title) => <span key={title}>{title}</span>)}

@@ -24,12 +24,33 @@ export const portraits = {
   sarah: "ocasc-cel",
   yuxin: "tsinghua-cel",
   scott: null,
-  adrian: null,
+  adrian: "ta-governance-04-cel",
+  long: null,
   zeng: "fangcun-v3",
 } as const;
 
 export type Contributor = keyof typeof portraits;
 export type Profile = { name: string; titles: readonly string[]; note?: string };
+
+export const contributorRoles = {
+  sarah: "lead",
+  jie: "ta",
+  gavin: "ta",
+  yilin: "ta",
+  andy: "ta",
+  liem: "ta",
+  long: "ta",
+  vincent: "speaker",
+  guanghui: "speaker",
+  tricia: "speaker",
+  pascal: "speaker",
+  cynthia: "speaker",
+  jiaxing: "speaker",
+  yuxin: "speaker",
+  scott: "speaker",
+  zeng: "speaker",
+  adrian: "prep",
+} as const satisfies Record<Contributor, "lead" | "ta" | "speaker" | "prep">;
 
 export const schedule = [
   { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
@@ -38,7 +59,7 @@ export const schedule = [
   { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
   { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["liem", "zeng"] },
   { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal"], governance: ["yuxin"] },
-  { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: [], governance: [] },
+  { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: ["long"], governance: [] },
 ] as const satisfies ReadonlyArray<{
   date: string; zh: string; en: string;
   technical: readonly Contributor[]; governance: readonly Contributor[];
@@ -97,10 +118,22 @@ export const winterCourse = {
     ],
     learning: "课程形式",
     breakNote: "春节期间拟于 2 月 6 日和 13 日停课，不安排必修研讨或作业截止日期，计划于 2 月 20 日白天复课。",
-    courseLead: "课程负责人（Course Lead）",
+    roles: {
+      lead: "课程负责人（Course Lead）",
+      ta: "助教",
+      speaker: "拟邀讲者",
+      prep: "负责备课",
+    },
     portraitLabel: "插画头像",
     placeholderLabel: "灰色头像占位，非本人照片",
     people: {
+      long: {
+        name: "衣龙",
+        titles: [
+          "在 SPAR 项目中研究硬件核验。",
+          "曾在 Roblox 从事数据库开发，后联合创办一家获 Y Combinator 支持的公司并担任首席技术官。",
+        ],
+      },
       jie: {
         name: "张杰",
         titles: [
@@ -171,7 +204,6 @@ export const winterCourse = {
         name: "Adrian",
         titles: [
           "香港大学未来媒体学院兼职讲师",
-          "负责备课",
         ],
       },
       zeng: {
@@ -270,10 +302,22 @@ export const winterCourse = {
     ],
     learning: "Course format",
     breakNote: "We plan to break for Lunar New Year on 6 and 13 February, with no required seminars or assignment deadlines, and resume during the day on 20 February.",
-    courseLead: "Course Lead",
+    roles: {
+      lead: "Course Lead",
+      ta: "Teaching Assistant",
+      speaker: "Proposed Speaker",
+      prep: "Leads lesson preparation",
+    },
     portraitLabel: "Illustrated portrait",
     placeholderLabel: "Grey silhouette, not a photo",
     people: {
+      long: {
+        name: "Long Yi",
+        titles: [
+          "Long works on hardware verification through SPAR.",
+          "He previously worked on databases at Roblox, then co-founded a Y Combinator-backed startup and served as its CTO.",
+        ],
+      },
       jie: {
         name: "Jie Zhang",
         titles: [
@@ -344,7 +388,6 @@ export const winterCourse = {
         name: "Adrian",
         titles: [
           "Adjunct Lecturer, School of Future Media, The University of Hong Kong",
-          "Leads lesson preparation",
         ],
       },
       zeng: {
