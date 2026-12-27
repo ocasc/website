@@ -58,7 +58,9 @@
 .syllabus {
   position: relative;
   --header-offset: 81px;
-  --week-width: clamp(98px, 11vw, 136px);
+  /* Shift spare room from the date rail to the gutter, keeping both text columns the same width. */
+  --track-spread: clamp(0px, 5vw - 42px, 24px);
+  --week-width: calc(clamp(98px, 11vw, 136px) - var(--track-spread));
   --week-gap: clamp(16px, 2.6vw, 36px);
 }
 .alias { position: absolute; inset: 0 auto auto 0; scroll-margin-top: inherit; }
@@ -67,7 +69,7 @@
 .columnHead, .trackSummaries, .tracks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(26px, 4vw, 56px);
+  column-gap: calc(clamp(26px, 4vw, 56px) + var(--track-spread));
 }
 .columnHead {
   position: sticky;
@@ -122,6 +124,9 @@
 .footer p { color: var(--course-muted); font-size: 12px; margin: 5px 0 0; }
 .footer nav { display: flex; gap: 18px; align-items: flex-start; color: var(--course-muted); font-size: 13px; }
 .footer a { text-decoration: underline; text-underline-offset: .19em; }
+@media (min-width: 769px) {
+  .creditLine span { color: var(--course-muted); font-weight: 570; }
+}
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 769px) {
     /* Align both sessions within this week, even when one topic wraps. */

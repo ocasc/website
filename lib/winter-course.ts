@@ -136,8 +136,8 @@ export const winterCourse = {
       jie: {
         name: "张杰",
         titles: [
-          "在上海人工智能实验室研究前沿 AI 风险",
-          "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。",
+          "上海人工智能实验室课题负责人（PI）",
+          "研究前沿 AI 风险，是 PACEbench 论文的共同第一作者。该基准用于评测大语言模型的网络攻击能力。",
         ],
       },
       gavin: {
@@ -319,8 +319,8 @@ export const winterCourse = {
       jie: {
         name: "Jie Zhang",
         titles: [
-          "Jie studies frontier AI risks at Shanghai AI Laboratory.",
-          "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.",
+          "Principal Investigator, Shanghai AI Laboratory",
+          "Jie studies frontier AI risks. He is a co-first author of the PACEbench paper on evaluating language models’ cyberattack capabilities.",
         ],
       },
       gavin: {
