@@ -24,3 +24,22 @@
   outline: 2px solid var(--home-ink);
   outline-offset: 3px;
 }
+
+.sparProjects {
+  margin: 14px 0 0 clamp(14px, 3vw, 32px);
+  padding: 0 0 4px clamp(12px, 2vw, 20px);
+  border-inline-start: 1px solid var(--home-line-strong);
+}
+
+.sparLabel {
+  color: var(--home-muted2);
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+
+.sparProjects li + li { margin-top: 9px; }
+.sparProjects li a { font-size: 14px; font-weight: 700; }
+.sparProjects li a:hover { text-decoration: underline; }
+.sparProjects li a:focus-visible { outline: 2px solid var(--home-ink); outline-offset: 3px; }
+.sparProjects li p { color: var(--home-muted2); font-size: 13px; line-height: 1.65; }

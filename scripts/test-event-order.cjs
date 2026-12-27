@@ -62,6 +62,16 @@ test('expired signup links give way to articles, video or documentation', () => 
   assert.equal(eventLink({ ...past, articleLink: '', videoLink: '' }), 'doc');
 });
 
+test('archived workshops keep their localized recap instead of a signup or generic document', () => {
+  const workshop = { ...entry('workshop', '2026/12/03'), signupLink: 'form', documentLink: 'doc' };
+  for (const archive of ['/workshop', '/workshop/en']) {
+    assert.equal(eventLink(workshop, archive), archive);
+    assert.equal(eventLink({ ...workshop, isUpcoming: true }, archive), archive);
+    assert.equal(eventLink({ ...workshop, videoLink: 'video' }, archive), 'video');
+    assert.equal(eventLink({ ...workshop, articleLink: 'article' }, archive), 'article');
+  }
+});
+
 test('Markdown preserves the last date of a multi-day event', async t => {
   t.mock.method(Date, 'now', () => now);
   const text = '# Hackathon\n+ **日期**：2026/12/25 - 2026/12/27\n+ **时间**：9:00–17:00';

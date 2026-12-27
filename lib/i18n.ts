@@ -74,6 +74,7 @@ export interface Translations {
       collapse: string;
       loading: string;
       error: string;
+      stale: string;
       empty: string;
     };
     propose: {
@@ -308,7 +309,7 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: '前沿 AI 安全课程',
-            body: '2026 冬季课程设技术安全和前沿治理两个方向，六周中文小班研讨。',
+            body: '2026 冬季课程共七个周末，设技术安全和前沿治理两个方向，使用中文研讨。',
             link: '查看冬季课程',
             url: '/course',
           },
@@ -339,6 +340,7 @@ export const translations: Record<Language, Translations> = {
         collapse: '收起',
         loading: '加载活动…',
         error: '活动加载失败，请稍后再试',
+        stale: '暂时无法更新活动，以下为上次加载的内容。',
         empty: '暂无活动',
       },
       propose: {
@@ -390,7 +392,7 @@ export const translations: Record<Language, Translations> = {
             {
               name: '前沿 AI 安全课程（中文）',
               kind: '本社课程',
-              note: '六周中文小班研讨，设技术安全和前沿治理两个方向。',
+              note: '七个周末的中文研讨，设技术安全和前沿治理两个方向。',
               url: '/course',
             },
             {
@@ -613,7 +615,7 @@ export const translations: Record<Language, Translations> = {
       lead: {
         label: '负责人',
         name: 'Sarah Sun',
-        body: '牛津大学物理学硕士。北京安澜奇点科技有限公司创始人兼 CEO，AI安全中文社区（OCASC）联合创始人兼执行主任。现任牛津大学马丁学院 AI 治理倡议（AIGI）技术治理方向研究成员，并任国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席。',
+        body: '牛津大学物理学硕士。北京安澜奇点科技有限公司创始人兼 CEO，AI安全开放社区（OCASC）联合创始人兼执行主任。现任牛津大学马丁学院 AI 治理倡议（AIGI）技术治理方向研究成员，并任国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席。',
         contactLabel: '联系：',
       },
       privacy: {
@@ -697,7 +699,7 @@ export const translations: Record<Language, Translations> = {
         titleLine2: 'for AI Safety China',
         titleAccent: '',
         titleTail: '',
-        lede: 'A professional network for Chinese-language readers: regular talks and paper readings, a six-week co-learning course, and in-person meetups. Bring your questions to peers in AI safety research, engineering, and governance, and hear how founders and investors see the field.',
+        lede: 'A professional network for Chinese-language readers: regular talks and paper readings, a co-learning course, and in-person meetups. Bring your questions to peers in AI safety research, engineering, and governance, and hear how founders and investors see the field.',
         metaAffiliate: 'Member organization of the International Association for Safe and Ethical AI (IASEAI)',
         metaMid: 'Mostly online',
         metaLang: 'Chinese / English',
@@ -716,7 +718,7 @@ export const translations: Record<Language, Translations> = {
           {
             no: '01',
             title: 'Frontier AI safety course',
-            body: 'A six-week course taught in Chinese, with tracks in technical AI safety and frontier AI governance.',
+            body: 'Seven weekends of seminars in Chinese. Choose technical AI safety or frontier AI governance.',
             link: 'View winter course',
             url: '/course',
           },
@@ -747,6 +749,7 @@ export const translations: Record<Language, Translations> = {
         collapse: 'Collapse',
         loading: 'Loading events…',
         error: 'Could not load events. Please try again later.',
+        stale: 'Showing the last saved events because the latest update failed.',
         empty: 'No events yet',
       },
       propose: {
@@ -798,7 +801,7 @@ export const translations: Record<Language, Translations> = {
             {
               name: 'Frontier AI Safety Course (Chinese)',
               kind: 'Our own course',
-              note: 'Six weeks of small-group seminars in Chinese, with technical safety and frontier AI governance tracks.',
+              note: 'Seven weekends of seminars in Chinese, with tracks in technical AI safety and frontier AI governance.',
               url: '/course',
             },
             {

@@ -25,7 +25,7 @@ const PARTNERS = [
 
 export default function HomePage() {
   const { t, language } = useLanguage();
-  const { events, loading, error } = useEvents();
+  const { events, loading, error, stale } = useEvents();
   // 判定「未来/过去」只在客户端算，避免服务端 UTC 与本地时区不一致导致 hydration 不匹配
   const [now, setNow] = useState(0);
   useEffect(() => {
@@ -178,6 +178,9 @@ export default function HomePage() {
                   <p className={styles.eyebrow}>{home.events.eyebrow}</p>
                 ) : null}
                 <h2 className={styles.hSec}>{home.events.title}</h2>
+                {stale && !loading && !error && (
+                  <p role="status">{home.events.stale}</p>
+                )}
               </div>
             </div>
 
@@ -196,11 +199,14 @@ export default function HomePage() {
               <p className={styles.state}>{home.events.empty}</p>
             ) : (
               visible.map((ev) => {
-                const href = eventLink(ev);
+                const workshop = ev.id === "seminar-05-verification-field-building-md";
+                const archive = workshop ? (language === "en" ? "/workshop/en" : "/workshop") : undefined;
+                const href = eventLink(ev, archive);
                 const evTitle =
                   language === "en" && ev.titleEn ? ev.titleEn : ev.title;
-                const evPlace =
-                  language === "en" && ev.locationEn ? ev.locationEn : ev.location;
+                const evPlace = workshop
+                  ? (language === "en" ? "Shenzhen · Past event" : "深圳 · 已结束")
+                  : (language === "en" && ev.locationEn ? ev.locationEn : ev.location);
                 return (
                   <a
                     key={ev.id}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ResourcesPage from "../../../resources/page";
+import ResourcesPage from "../../../resources/resources-page";
 
 export const metadata: Metadata = {
   title: "Understanding AI Safety | Open Community for AI Safety China",
@@ -10,4 +10,6 @@ export const metadata: Metadata = {
   },
 };
 
-export default ResourcesPage;
+export default function Page() {
+  return <ResourcesPage />;
+}

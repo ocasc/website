@@ -38,7 +38,7 @@ export function orderEvents(events: GitHubEventData[], now: number) {
     .map(({ event, isUpcoming }) => ({ ...event, isUpcoming }));
 }
 
-export function eventLink(event: GitHubEventData) {
-  if (event.isUpcoming && event.signupLink) return event.signupLink;
-  return event.articleLink || event.videoLink || event.documentLink;
+export function eventLink(event: GitHubEventData, archive?: string) {
+  if (!archive && event.isUpcoming && event.signupLink) return event.signupLink;
+  return event.articleLink || event.videoLink || archive || event.documentLink;
 }

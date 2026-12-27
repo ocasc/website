@@ -3,6 +3,7 @@
 import styles from "../page.module.css";
 import { useLanguage } from "@/lib/language-context";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { CommunityFooter } from "@/components/community-footer";
 import { BrandMark } from "@/components/brand-mark";
 import { localePath } from "@/lib/locale";
 import { OPERATOR_NAME } from "@/lib/site";
@@ -83,26 +84,7 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <footer className={styles.footerSlim}>
-          <div className={styles.footerSlimIn}>
-            <div className={styles.fSite}>{t.home.footer.site}</div>
-            <div className={styles.fLinks}>
-              <a href="https://space.bilibili.com/1770030225" target="_blank" rel="noopener noreferrer">
-                {t.about.contact.bilibili}
-              </a>
-              <a href="https://www.zhihu.com/ring/host/1911472389268676936" target="_blank" rel="noopener noreferrer">
-                {t.about.contact.circle}
-              </a>
-              <a href="https://www.linkedin.com/company/open-community-for-ai-safety-china" target="_blank" rel="noopener noreferrer">
-                {t.about.contact.linkedin}
-              </a>
-              <a href="https://github.com/ocasc/doc" target="_blank" rel="noopener noreferrer">
-                {t.about.contact.github}
-              </a>
-              <a href="mailto:sarah.sun@aisafety-cn.com">{t.home.footer.email}</a>
-            </div>
-          </div>
-        </footer>
+        <CommunityFooter />
       </main>
     </div>
   );

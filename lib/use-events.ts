@@ -1,70 +1,35 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { GitHubEventData } from './github-events';
+import type { GitHubEventData } from './github-events';
 
-interface UseEventsResult {
-  events: GitHubEventData[];
-  loading: boolean;
-  error: string | null;
-  refresh: () => Promise<void>;
-}
-
-export function useEvents(): UseEventsResult {
+export function useEvents() {
   const [events, setEvents] = useState<GitHubEventData[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
 
-  const fetchEvents = async () => {
+  async function load(method: 'GET' | 'POST') {
+    setLoading(true);
+    setError(null);
     try {
-      setLoading(true);
-      setError(null);
-      
-      const response = await fetch('/api/events');
+      const response = await fetch('/api/events', { method });
       const result = await response.json();
-      
-      if (result.success) {
-        setEvents(result.data);
-      } else {
-        setError(result.error || 'Failed to fetch events');
+      if ((!result.success && !result.cached) || !Array.isArray(result.data)) {
+        throw new Error(result.error || 'Failed to fetch events');
       }
+      setEvents(result.data);
+      setStale(!result.success);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
+      setError(err instanceof Error ? err.message : 'Failed to fetch events');
     } finally {
       setLoading(false);
     }
-  };
-
-  const refresh = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      
-      const response = await fetch('/api/events', {
-        method: 'POST',
-      });
-      const result = await response.json();
-      
-      if (result.success) {
-        setEvents(result.data);
-      } else {
-        setError(result.error || 'Failed to refresh events');
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'An error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
+  }
 
   useEffect(() => {
-    fetchEvents();
+    void load('GET');
   }, []);
 
-  return {
-    events,
-    loading,
-    error,
-    refresh,
-  };
+  return { events, loading, error, stale, refresh: () => load('POST') };
 }

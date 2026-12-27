@@ -1,111 +1,247 @@
 import type { Metadata } from "next";
 import type { Language } from "@/lib/i18n";
-import { OG_IMAGE, OG_IMAGE_EN, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
-import { COURSE_PATH, winterCourseBrief } from "@/lib/winter-course-brief";
+import { COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
 
 export { COURSE_PATH, COURSE_START } from "@/lib/winter-course-brief";
 export const COURSE_FORM = "https://wj.qq.com/s2/29060585/7ri2/";
 
-// Source: OCASC winter course brief, Feishu Hbj0dcotYo2nttx8ONkcXZgsnIc, revision 331.
-// This is the public course overview. Keep tentative names, portraits and payment details off the site.
+// The two languages use one calendar, one set of approved portraits and one teaching plan.
+// Talk topics and times are provisional. List guests before mentors within each session. Do not attach personal photos.
+export const portraits = {
+  jie: "ta-technical-01-cel",
+  gavin: "ta-technical-02-cel",
+  yilin: "ta-governance-01-cel",
+  andy: null,
+  liem: "ta-governance-03-cel",
+  vincent: "deepmind-cel",
+  guanghui: "branematrix-2019-v3",
+  tricia: "seed-rose-v5",
+  pascal: "birmingham-cel",
+  cynthia: "eth-cel",
+  jiaxing: "guest-technical-06-cel",
+  sarah: "ocasc-cel",
+  yuxin: "tsinghua-cel",
+  scott: null,
+  adrian: "ta-governance-04-cel",
+  long: "ta-technical-03-cel",
+  zeng: "fangcun-v3",
+} as const;
+
+export type Contributor = keyof typeof portraits;
+export type Profile = { name: string; titles: readonly string[]; note?: string };
+
+export const contributorRoles = {
+  sarah: "lead",
+  jie: "mentor",
+  gavin: "mentor",
+  yilin: "mentor",
+  andy: "mentor",
+  liem: "mentor",
+  long: "mentor",
+  adrian: "mentor",
+  vincent: "speaker",
+  guanghui: "speaker",
+  tricia: "speaker",
+  pascal: "speaker",
+  cynthia: "speaker",
+  jiaxing: "speaker",
+  yuxin: "speaker",
+  scott: "speaker",
+  zeng: "speaker",
+} as const satisfies Record<Contributor, "lead" | "mentor" | "speaker">;
+
+export const schedule = [
+  { date: COURSE_START, zh: "1 月 23 日", en: "23 January", technical: ["sarah", "gavin"], governance: ["sarah", "yilin"] },
+  { date: "2027-01-30", zh: "1 月 30 日", en: "30 January", technical: ["tricia", "gavin"], governance: ["liem", "andy"] },
+  { date: "2027-02-20", zh: "2 月 20 日白天", en: "20 February (daytime)", technical: ["guanghui", "cynthia", "jie"], governance: ["scott", "adrian"] },
+  { date: "2027-02-27", zh: "2 月 27 日", en: "27 February", technical: ["jiaxing"], governance: ["yilin", "adrian"] },
+  { date: "2027-03-06", zh: "3 月 6 日", en: "6 March", technical: ["vincent", "jie"], governance: ["zeng", "liem"] },
+  { date: "2027-03-13", zh: "3 月 13 日", en: "13 March", technical: ["pascal", "long"], governance: ["yuxin"] },
+  { date: "2027-03-20", zh: "3 月 20 日（暂定）", en: "20 March (tentative)", technical: [], governance: [] },
+] as const satisfies ReadonlyArray<{
+  date: string; zh: string; en: string;
+  technical: readonly Contributor[]; governance: readonly Contributor[];
+}>;
+
 export const winterCourse = {
   zh: {
-    season: "2026 冬季 · 中文小班研讨",
+    startsLabel: "开课",
+    tuition: "本课程收取学费。结课后，每个方向各评选一名全额奖学金获得者。",
+    feeContact: "邮件咨询学费与退费安排",
+    commitment: "请为七个周六的线上研讨留出时间。每周还需要提前阅读论文和案例，轮流讲解材料，并完成作业。",
+    examples: {
+      technical: "研究计划示例：用同一组任务测试同一个模型。一组评审者能看操作记录，另一组只能看结果。两组各漏掉了哪些错误？",
+      governance: "案例分析示例：一家企业承诺高风险操作须经人工批准。你会查哪些审批记录？怎样发现绕过审批的操作？",
+    },
     title: winterCourseBrief.zh.title,
     intro: "读论文、讨论案例、做作业。学员轮流讲解材料，和导师一起核对证据，判断模型风险，找出值得研究的问题。",
     apply: "填写报名表",
     applyPlatform: "腾讯问卷 · 约 10 分钟",
-    syllabusLink: "查看六周课纲",
+    syllabusLink: "查看七周课纲",
     glance: "课程安排",
-    startLabel: "开课日期",
     starts: winterCourseBrief.zh.starts,
-    admissions: winterCourseBrief.zh.admissions,
+    choice: "技术安全与前沿治理，任选一个方向",
     formatLabel: "课程形式",
-    format: "六周 · 北京时间周末线上",
+    format: "七个周六 · 中文线上研讨（北京时间）",
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
-    study: "两条学习方向",
-    studyIntro: "选择一个方向参加六周研讨。",
+    study: "七周课纲",
+    studyIntro: "以下为暂定课表，讲题和具体时间待确认。",
     trackNavLabel: "比较学习方向",
     track: [
       {
         id: "track-technical",
         name: "技术安全",
-        summary: "适合有机器学习、计算机或数学基础的读者。判断模型评测能发现什么、可能漏掉什么。",
-        fit: "适合有机器学习、计算机或数学基础，希望参与 AI 安全研究和工程实践的读者。结合国内案例，判断模型评测能发现什么、可能漏掉什么。",
+        summary: "适合有机器学习、计算机或数学基础，希望从事 AI 安全研究或工程实践的学员。",
+        stream: "technical",
         weeks: [
-          ["AI 安全的技术挑战", "了解对齐、评测、可解释性和控制分别在解决什么问题。"],
-          ["如何训练一个安全的模型", "比较数据过滤、基于人类反馈的强化学习和可扩展监督，了解各自的局限。"],
-          ["如何检测与核验危险", "结合 DeepSeek 等案例，判断安全评测能发现什么、可能漏掉什么。"],
-          ["理解模型内部机制", "阅读可解释性研究，判断证据能在多大程度上解释模型行为。"],
-          ["约束智能体行为", "学习 AI Control，讨论监督和权限限制在什么条件下能减少危害。"],
-          ["开始参与研究", "结合自己的背景选定研究问题，了解如何参与研究项目与开源工作。"],
+          ["AI 安全挑战", "智能体怎么学错了目标？"],
+          ["安全训练", "人类反馈改变了模型的哪些行为？"],
+          ["危险能力评测", "有能力就一定会用吗？"],
+          ["模型内部机制", "模型为什么会给出这个答案？"],
+          ["智能体约束", "智能体做哪些事需要人批准？"],
+          ["核验技术", "零知识证明能核实什么？"],
+          ["研究起步", "怎样把评测中的疑问写成一页研究计划？"],
         ],
       },
       {
         id: "track-governance",
         name: "前沿治理",
-        summary: "适合关注前沿 AI 风险的读者。结合案例比较国内标准和监管做法。",
-        fit: "适合关注前沿 AI 风险的读者，也欢迎有政策、法律、公共事务或投资背景的从业者。结合国内案例，比较技术标准和监管措施各能解决什么问题。",
+        summary: "适合关注前沿 AI 风险，尤其是有政策、法律、公共事务或投资背景的学员。",
+        stream: "governance",
         weeks: [
-          ["前沿 AI 发展到了哪里", "阅读能力声明与评测报告，区分已有证据、预测和未解问题。"],
-          ["谁能影响 AI 的发展", "分析政府、企业与研究机构可以做什么，讨论政策在什么时候可能产生影响。"],
-          ["有哪些治理方案", "比较技术标准、国内监管和国际机制的目标、前提与实施难点。"],
-          ["研发提速带来的治理挑战", "讨论研发节奏变化后，监测高风险研发及采取干预措施有哪些难点。"],
-          ["治理中的主要争议", "结合中美欧的制度差异，分析开放权重、发展速度和国际核验的争议。"],
-          ["在中国参与 AI 安全治理", "结合公共部门、科研院所、高校与企业的实际工作，找到可参与的方向。"],
+          ["前沿 AI 进展", "模型卡里的结论，评测能支持吗？"],
+          ["谁影响 AI 发展", "同一项安全要求，在中美欧分别由谁执行？"],
+          ["治理工具", "合规要求怎么落实到产品里？"],
+          ["研发提速与治理", "研发提速后，中美还能怎样合作？"],
+          ["治理争议", "模型权重该不该开放？"],
+          ["核验证据", "除了企业自测，还需要什么证据？"],
+          ["中国的 AI 治理", "参与企业 AI 治理，可以从哪儿做起？"],
         ],
       },
     ],
     learning: "课程形式",
-    taTitle: "课程助教",
-    taPlaceholderLabel: "灰色头像占位，非本人照片",
-    taPortraitLabel: "助教插画头像",
-    taTracks: [
-      ["技术安全", [
-        ["张杰", "他参与开发的 PACEbench 用于评测大语言模型的网络攻击能力。", "ta-technical-01-cel", ["在上海人工智能实验室研究前沿 AI 风险。"]],
-        ["Qianwei Sun", "曾任职于华为。", null, ["某金融集团 AI 安全工程师"]],
-      ]],
-      ["前沿治理", [
-        ["黄艺琳", "曾参与前沿 AI 治理课程的中文翻译，并带领学员研讨。", "ta-governance-01-cel", ["MATS Scholar，研究中美 AI 治理与协调。"]],
-        ["Andy", "曾在公共部门从事大模型监管与互联网治理工作，关注 AI 治理研究与实务。", null, ["复旦大学博士"]],
-        ["关静同（Liem Guan）", "曾任法国人工智能安全中心（CeSIA）Research Fellow，参与欧盟《人工智能法》配套行为准则的合规追踪研究。", "ta-governance-03-cel", ["巴黎政治学院 AI Safety Hub 主席"]],
-      ]],
-    ],
-    speakersTitle: "讲座嘉宾",
-    speakersIntro: "研究者和从业者将在专题讲座中分享他们的研究和实践经验。",
+    breakNote: "春节期间拟于 2 月 6 日和 13 日停课，不安排必修研讨或作业截止日期，计划于 2 月 20 日白天复课。",
+    roles: {
+      lead: "课程负责人（Course Lead）",
+      mentor: "课程导师",
+      speaker: "嘉宾",
+    },
+    portraitLabel: "插画头像",
     placeholderLabel: "灰色头像占位，非本人照片",
-    portraitLabel: "讲者插画头像",
-    speakerTracks: [
-      ["技术安全", [
-        ["Vincent", "AI 滥用与网络安全风险评测", "deepmind-cel", ["Google DeepMind Staff Research Engineer"]],
-        ["李光辉", "智能体安全防护与实践案例", "branematrix-2019-v3", ["布兰矩阵创始人兼 CEO", "曾任腾讯科恩实验室安全产品经理"]],
-        ["Tricia", "模型训练与对齐方法", "seed-rose-v5", ["前 ByteDance Seed 团队成员"]],
-        ["Pascal Berrang", "AI 安全核验与零知识证明", "birmingham-cel", ["伯明翰大学计算机安全副教授", "新加坡 AI 安全中心（SASH）AI 核验技术负责人"]],
-        ["Xin Cynthia Chen", "大模型安全约束与评测", "eth-cel", ["苏黎世联邦理工学院博士研究生", "Solaris Research 联合创始人"]],
-        ["吴家兴", "研究语言模型的机制可解释性和对齐。", null, ["复旦大学、上海创智学院博士生"]],
-      ]],
-      ["前沿治理", [
-        ["Sarah Sun", "技术安全与前沿治理课程导论", "ocasc-cel", ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点CEO", "国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席"]],
-        ["宋雨鑫", "AI验证与治理", "tsinghua-cel", ["清华大学人工智能国际治理研究院助理研究员", "清华大学公共管理学院博士后"]],
-        ["神秘嘉宾", "大模型企业合规落地", null, ["大模型公司合规负责人"]],
-        ["曾承", "AI 治理的业界落地经验", "fangcun-v3", ["方寸跃迁 · AI safety solution", "往期课程学员"]],
-      ]],
-    ],
+    people: {
+      long: {
+        name: "衣龙",
+        titles: [
+          "在 SPAR 项目中研究硬件核验。",
+          "曾在 Roblox 从事数据库开发，后联合创办一家获 Y Combinator 支持的公司并担任首席技术官。",
+        ],
+      },
+      jie: {
+        name: "张杰",
+        titles: [
+          "上海人工智能实验室课题负责人（PI）",
+          "研究前沿 AI 风险，是 PACEbench 论文的共同第一作者。该基准用于评测大语言模型的网络攻击能力。",
+        ],
+      },
+      gavin: {
+        name: "Gavin Sun",
+        titles: ["某金融集团 AI 安全工程师", "曾任职于华为"],
+      },
+      yilin: {
+        name: "黄艺琳",
+        titles: [
+          "MATS Scholar，研究中美 AI 治理与协调。",
+          "合著的 AI 评测报告规范论文入选 NeurIPS Spotlight，曾负责前沿 AI 治理课程的中文本土化并带领学员研讨。",
+        ],
+      },
+      andy: {
+        name: "Andy",
+        titles: ["复旦大学博士", "曾在公共部门从事大模型监管与互联网治理工作，关注 AI 治理研究与实务。"],
+      },
+      liem: {
+        name: "关静同（Liem Guan）",
+        titles: [
+          "巴黎政治学院 AI Safety Hub 主席",
+          "曾任法国人工智能安全中心（CeSIA）Research Fellow",
+          "参与欧盟《人工智能法》配套行为准则的合规追踪研究。",
+        ],
+      },
+      vincent: {
+        name: "Vincent",
+        titles: ["Google DeepMind Staff Research Engineer"],
+      },
+      guanghui: {
+        name: "李光辉",
+        titles: ["布兰矩阵创始人兼 CEO", "曾任腾讯科恩实验室安全产品经理"],
+      },
+      tricia: {
+        name: "Tricia",
+        titles: ["前 ByteDance Seed 团队成员"],
+      },
+      pascal: {
+        name: "Pascal Berrang",
+        titles: ["伯明翰大学计算机安全副教授", "新加坡 AI 安全中心（SASH）AI 核验技术负责人"],
+      },
+      cynthia: {
+        name: "Xin Cynthia Chen",
+        titles: ["苏黎世联邦理工学院博士研究生", "Solaris Research 联合创始人"],
+      },
+      jiaxing: {
+        name: "吴家兴",
+        titles: ["复旦大学、上海创智学院博士生", "研究语言模型的机制可解释性，关注模型在预训练过程中如何形成概念。"],
+      },
+      sarah: {
+        name: "Sarah Sun",
+        titles: ["牛津大学马丁学院 AI 治理研究成员", "安澜奇点 CEO", "国际安全与伦理人工智能协会（IASEAI）成员机构活动工作组联合主席"],
+      },
+      yuxin: {
+        name: "宋雨鑫",
+        titles: ["清华大学人工智能国际治理研究院助理研究员", "清华大学公共管理学院博士后"],
+      },
+      scott: {
+        name: "Scott",
+        titles: ["大模型公司合规负责人"],
+      },
+      adrian: {
+        name: "Adrian",
+        titles: [
+          "香港大学未来媒体学院兼职讲师",
+        ],
+      },
+      zeng: {
+        name: "曾承",
+        titles: ["在方寸跃迁做 AI 安全解决方案。", "往期课程学员"],
+      },
+    } satisfies Record<Contributor, Profile>,
     learningItems: [
-      { title: "中文小班研讨", body: "助教参与选编阅读材料和制作课件。学员课前读论文和案例、准备作业。研讨时可以向主讲同学提问，导师补充背景，和大家一起检查材料里的假设。" },
-      { title: "每周专题讲座", body: "讲座结合当周主题，讨论模型训练、安全评测和标准如何用于实践。欢迎带着阅读或作业中的问题来交流。具体讲题以课程通知为准。" },
-      { title: "北京周末交流", body: "课程后段拟安排线下分享和圆桌，供两个方向的学员交流。时间和地点另行通知。" },
+      { title: "线上研讨", body: "学员课前阅读论文和案例，课上轮流讲解，和导师一起核对证据。" },
+      { title: "专题讲座", body: "嘉宾结合当周主题，讲解模型训练、安全评测或技术标准在实践中的应用。" },
+      { title: "北京线下交流", body: "课程后期拟安排两个方向的学员在北京参加周末分享和圆桌讨论，时间、地点待定。" },
     ],
     finish: "学完你能带走什么",
-    finishIntro: "通过研讨和作业，你会练习用证据说明自己对一个 AI 安全问题的判断，并找出下一步值得研究的问题。",
     finishItems: [
       { title: "结课证明", body: "达到结课要求的学员可获得 OCASC 出具的结课证明。" },
       { title: "全额奖学金", body: "课程结束后，教学团队将根据学员的作业质量、研讨贡献和学习进步，在技术安全和前沿治理两个方向各评选一名优秀学员。我们将向两名获奖学员全额返还学费。" },
       { title: "研究与职业路径", body: "课程介绍 MATS Scholars、Anthropic Fellows 等研究项目，也讲如何积累研究经历、准备项目作品。方向匹配且有合适机会时，社区可推荐。录取和招聘由相关机构独立决定。" },
     ],
-    curriculumCredit: "部分课纲参考 BlueDot Impact 的公开课程材料。",
+    faqTitle: "常见问题",
+    faq: [
+      {
+        question: "谁负责授课？",
+        answer: "两个方向的大部分课都由课程导师讲授。导师选编论文和案例、制作课件，带学员核对评测结果、比较治理方案。部分导师也受邀担任讲座嘉宾。",
+      },
+      {
+        question: "谁可以参加专题讲座？",
+        answer: "讲座仅向已录取并付费的学员开放。具体讲题和时间以课程通知为准。",
+      },
+      {
+        question: "谁主办课程？课纲来自哪里？",
+        answer: "本期课程由 OCASC 独立运营，部分课纲参考 BlueDot Impact 的公开课程材料。",
+      },
+    ],
     feedbackTitle: "首期学员反馈",
     feedbackNote: "首期中文共学结课问卷，匿名节选。",
     feedbackQuotes: [
@@ -114,110 +250,187 @@ export const winterCourse = {
       "我觉得有关前沿AI发展速度、事件驱动的治理思路、中国治理措施梳理等，都很有价值。",
     ],
     application: "申请流程",
-    applicationSteps: [
-      { title: "提交申请", body: "在腾讯问卷填写申请，说明参与动机和可投入的时间。" },
-      { title: "滚动录取", body: "计划从 1 月 7 日起审核，综合考虑申请背景、关注方向和参与时间。" },
-      { title: "接收录取通知", body: "录取及后续安排另行通知。每周上课时间和研讨安排以报名说明及通知为准。" },
-    ],
+    applicationSteps: ["填写申请", "滚动审核", "录取通知"],
+    reviewNote: "计划从 1 月 7 日起审核申请，滚动录取，录满即止。",
     navLabel: "课程章节",
     home: "首页",
   },
   en: {
-    season: "Winter 2026 · Taught in Chinese",
+    startsLabel: "Starts",
+    tuition: "Tuition applies. After the course, one participant in each track receives a full scholarship.",
+    feeContact: "Ask about tuition and refunds by email",
+    commitment: "Set aside seven Saturdays for online seminars. Each week, read papers and cases in advance, take turns presenting and complete the assignments.",
+    examples: {
+      technical: "Sample research plan: Test one model on the same tasks. Which errors do reviewers miss with and without access to the model’s action logs?",
+      governance: "Sample case: A company requires human approval for high-risk actions. Which records would you check? How would you spot actions that bypassed approval?",
+    },
     title: winterCourseBrief.en.title,
-    intro: "Read papers, discuss cases and do assignments. Take turns presenting readings, check evidence of model risks with a facilitator, and find a question to pursue.",
+    intro: "Read papers, discuss cases and do assignments. Take turns presenting readings, check evidence of model risks with a course mentor, and find a question to pursue.",
     apply: "Open application form",
     applyPlatform: "Tencent Survey · In Chinese · About 10 minutes",
-    syllabusLink: "View the six-week syllabus",
+    syllabusLink: "View the syllabus",
     glance: "Course at a glance",
-    startLabel: "First session",
     starts: winterCourseBrief.en.starts,
-    admissions: winterCourseBrief.en.admissions,
+    choice: "Technical AI Safety or Frontier AI Governance",
     formatLabel: "Course format",
-    format: "6 weeks · Online on weekends, Beijing time",
+    format: "Online in Chinese on seven Saturdays (Beijing time)",
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
-    study: "Choose your track",
-    studyIntro: "Choose one track for all six weeks.",
+    study: "Seven-week syllabus",
+    studyIntro: "The schedule is provisional. Talk topics and times are still to be confirmed.",
     trackNavLabel: "Compare tracks",
     track: [
       {
         id: "track-technical",
         name: "Technical AI Safety",
-        summary: "For readers with an ML, computing or maths background. Judge what model evaluations can detect or miss.",
-        fit: "For readers with a background in machine learning, computer science or mathematics who want to work on AI safety research or engineering. Use cases from China to judge what model evaluations can detect or miss.",
+        summary: "For students with a background in machine learning, computer science or maths who want to work in AI safety research or engineering.",
+        stream: "technical",
         weeks: [
-          ["Technical challenges in AI safety", "Learn what alignment, evaluation, interpretability and control each aim to address."],
-          ["Training for safety", "Compare data filtering, reinforcement learning from human feedback and scalable oversight, including their limits."],
-          ["Detecting and verifying risks", "Use cases including DeepSeek to ask what safety evaluations can detect and what they might miss."],
-          ["Understanding model internals", "Read interpretability research and judge how well its evidence explains model behaviour."],
-          ["Constraining AI agents", "Study AI Control and the conditions under which oversight and restricted permissions can reduce harm."],
-          ["Getting started in research", "Frame a research question that fits your background and explore ways to contribute to research and open-source projects."],
+          ["AI safety challenges", "How can an agent learn the wrong goal?"],
+          ["Safety training", "Which behaviours change when people give a model feedback?"],
+          ["Dangerous capabilities", "Will a model always use a capability it has?"],
+          ["Model internals", "Why did the model give this answer?"],
+          ["Agent safeguards", "When should an agent need human approval to act?"],
+          ["Verification methods", "What can a zero-knowledge proof establish?"],
+          ["Starting research", "How can an evaluation question become a one-page research plan?"],
         ],
       },
       {
         id: "track-governance",
         name: "Frontier AI Governance",
-        summary: "For readers interested in frontier AI risk. Compare Chinese standards and regulatory approaches through cases.",
-        fit: "For readers interested in frontier AI risk, including people working in policy, law, public affairs or investment. Use cases from China to compare what technical standards and regulations can each address.",
+        summary: "For anyone interested in frontier AI risks, especially those with a background in policy, law, public affairs or investment.",
+        stream: "governance",
         weeks: [
-          ["Where frontier AI stands", "Read capability claims and evaluations to separate evidence, forecasts and open questions."],
-          ["Who shapes AI development?", "Examine what governments, companies and researchers can do, and when policy might make a difference."],
-          ["Governance tools", "Compare the aims, requirements and practical hurdles of standards, domestic regulation and international mechanisms."],
-          ["Governing faster-moving R&D", "Discuss the practical challenges of monitoring and intervening as the pace of higher-risk research changes."],
-          ["Current governance debates", "Compare views on open weights, the pace of development and international verification across China, the US and the EU."],
-          ["Working on AI governance in China", "Explore where to contribute through the work of public bodies, research institutes, universities and firms."],
+          ["Frontier AI today", "Do the evaluations support the claims in the model card?"],
+          ["Who shapes AI?", "Who enforces the same safety requirement in China, the US and the EU?"],
+          ["Policy tools", "How does a team put compliance requirements into practice in a product?"],
+          ["Faster R&D", "How can China and the US cooperate as AI research accelerates?"],
+          ["Governance debates", "Should model weights be open?"],
+          ["Verification evidence", "What evidence do we need beyond the company’s own tests?"],
+          ["AI governance in China", "Where would you start on an AI governance team?"],
         ],
       },
     ],
     learning: "Course format",
-    taTitle: "Teaching assistants",
-    taPlaceholderLabel: "Gray placeholder silhouette, not a photo of the teaching assistant",
-    taPortraitLabel: "Illustrated teaching assistant portrait",
-    taTracks: [
-      ["Technical AI Safety", [
-        ["Jie Zhang", "He helped develop PACEbench, a benchmark for assessing how well large language models can carry out cyberattacks.", "ta-technical-01-cel", ["Jie studies frontier AI risks at Shanghai AI Laboratory."]],
-        ["Qianwei Sun", "Qianwei previously worked at Huawei.", null, ["AI safety engineer at a financial services group"]],
-      ]],
-      ["Frontier AI Governance", [
-        ["Yilin Huang", "Yilin helped translate and facilitate a Chinese-language course on frontier AI governance.", "ta-governance-01-cel", ["MATS Scholar studying US–China AI governance and coordination"]],
-        ["Andy", "Andy previously worked in the public sector on the regulation of large AI models and internet governance. He focuses on AI governance research and practice.", null, ["PhD, Fudan University"]],
-        ["Liem Guan (关静同)", "As a research fellow at CeSIA in France, he helped build a database to track compliance with the Code of Practice under the EU AI Act.", "ta-governance-03-cel", ["President of the AI Safety Hub at Sciences Po"]],
-      ]],
-    ],
-    speakersTitle: "Guest speakers",
-    speakersIntro: "In the guest sessions, researchers and practitioners will share what they’ve learned in their work.",
-    placeholderLabel: "Gray placeholder silhouette, not a photo of the speaker",
-    portraitLabel: "Illustrated speaker portrait",
-    speakerTracks: [
-      ["Technical AI Safety", [
-        ["Vincent", "Evaluating AI misuse and cybersecurity risks", "deepmind-cel", ["Google DeepMind Staff Research Engineer"]],
-        ["李光辉", "Agent safety: practical examples and safeguards", "branematrix-2019-v3", ["Founder and CEO, BraneMatrix", "Former Security Product Manager, Tencent Keen Security Lab"]],
-        ["Tricia", "Model training and alignment methods", "seed-rose-v5", ["Former ByteDance Seed team member"]],
-        ["Pascal Berrang", "AI safety verification and zero-knowledge proofs", "birmingham-cel", ["Associate Professor of Computer Security, University of Birmingham", "Lead Researcher, Verification (SASH)"]],
-        ["Xin Cynthia Chen", "Safety constraints and evaluations for large models", "eth-cel", ["PhD student, ETH Zurich", "Co-founder, Solaris Research"]],
-        ["Jiaxing Wu", "Studies mechanistic interpretability and alignment in language models.", null, ["PhD student, Fudan University and Shanghai Innovation Institute"]],
-      ]],
-      ["Frontier AI Governance", [
-        ["Sarah Sun", "Introduction to technical AI safety and frontier AI governance", "ocasc-cel", ["Research Affiliate, Oxford Martin AI Governance Initiative", "CEO, Beijing Anlan Singularity Technology Co., Ltd.", "Co-chair, Affiliate Programming Working Group, IASEAI"]],
-        ["宋雨鑫", "AI verification and governance", "tsinghua-cel", ["Assistant Researcher, Institute for AI International Governance, Tsinghua University", "Postdoctoral Researcher, School of Public Policy and Management, Tsinghua University"]],
-        ["Mystery guest", "Putting AI compliance into practice", null, ["Compliance Lead at an LLM Company"]],
-        ["曾承", "Putting AI governance into practice in industry", "fangcun-v3", ["Fangcun AI · AI safety solution", "Past course participant"]],
-      ]],
-    ],
+    breakNote: "We plan to break for Lunar New Year on 6 and 13 February, with no required seminars or assignment deadlines, and resume during the day on 20 February.",
+    roles: {
+      lead: "Course Lead",
+      mentor: "Course Mentor",
+      speaker: "Guest Speaker",
+    },
+    portraitLabel: "Illustrated portrait",
+    placeholderLabel: "Grey silhouette, not a photo",
+    people: {
+      long: {
+        name: "Long Yi",
+        titles: [
+          "Long works on hardware verification through SPAR.",
+          "He previously worked on databases at Roblox, then co-founded a Y Combinator-backed startup and served as its CTO.",
+        ],
+      },
+      jie: {
+        name: "Jie Zhang",
+        titles: [
+          "Principal Investigator, Shanghai AI Laboratory",
+          "Jie studies frontier AI risks. He is a co-first author of the PACEbench paper on evaluating language models’ cyberattack capabilities.",
+        ],
+      },
+      gavin: {
+        name: "Gavin Sun",
+        titles: ["AI safety engineer at a financial services group", "Gavin previously worked at Huawei."],
+      },
+      yilin: {
+        name: "Yilin Huang",
+        titles: [
+          "MATS Scholar studying US–China AI governance and coordination.",
+          "She co-authored a NeurIPS Spotlight paper on AI evaluation reporting standards. She led the Chinese adaptation of the Frontier AI Governance course and facilitated student discussions.",
+        ],
+      },
+      andy: {
+        name: "Andy",
+        titles: ["PhD, Fudan University", "Previously worked on large language model regulation and internet governance in the public sector. Focuses on AI governance research and practice."],
+      },
+      liem: {
+        name: "Liem Guan (关静同)",
+        titles: [
+          "President of the AI Safety Hub at Sciences Po",
+          "Former Research Fellow, CeSIA, France",
+          "Helped build a database to track compliance with the Code of Practice under the EU AI Act.",
+        ],
+      },
+      vincent: {
+        name: "Vincent",
+        titles: ["Google DeepMind Staff Research Engineer"],
+      },
+      guanghui: {
+        name: "李光辉",
+        titles: ["Founder and CEO, BraneMatrix", "Former Security Product Manager, Tencent Keen Security Lab"],
+      },
+      tricia: {
+        name: "Tricia",
+        titles: ["Former ByteDance Seed team member"],
+      },
+      pascal: {
+        name: "Pascal Berrang",
+        titles: ["Associate Professor of Computer Security, University of Birmingham", "Lead Researcher, Verification (SASH)"],
+      },
+      cynthia: {
+        name: "Xin Cynthia Chen",
+        titles: ["PhD student, ETH Zurich", "Co-founder, Solaris Research"],
+      },
+      jiaxing: {
+        name: "Jiaxing Wu",
+        titles: ["PhD student, Fudan University and Shanghai Innovation Institute", "Studies mechanistic interpretability in language models, focusing on how they form concepts during pretraining."],
+      },
+      sarah: {
+        name: "Sarah Sun",
+        titles: ["Research Affiliate, Oxford Martin AI Governance Initiative", "CEO, Beijing Anlan Singularity Technology Co., Ltd.", "Co-chair, Affiliate Programming Working Group, IASEAI"],
+      },
+      yuxin: {
+        name: "宋雨鑫",
+        titles: ["Assistant Researcher, Institute for AI International Governance, Tsinghua University", "Postdoctoral Researcher, School of Public Policy and Management, Tsinghua University"],
+      },
+      scott: {
+        name: "Scott",
+        titles: ["Compliance Lead at an LLM Company"],
+      },
+      adrian: {
+        name: "Adrian",
+        titles: [
+          "Adjunct Lecturer, School of Future Media, The University of Hong Kong",
+        ],
+      },
+      zeng: {
+        name: "曾承",
+        titles: ["Works on AI safety solutions at Fangcun AI.", "Past course participant"],
+      },
+    } satisfies Record<Contributor, Profile>,
     learningItems: [
-      { title: "Small-group seminars", body: "Teaching assistants help select readings and prepare slides. Read papers and cases and prepare assignments before each seminar. Ask the presenter questions. The facilitator adds context and helps the group examine assumptions." },
-      { title: "Weekly guest sessions", body: "Talks link the readings to research and practice in model training, safety evaluation and standards. Bring questions from your readings, assignments or other work. Final talk topics will be announced separately." },
-      { title: "A weekend in Beijing", body: "In-person talks and roundtables are planned for both tracks later in the course. The time and venue will be announced once confirmed." },
+      { title: "Online seminars", body: "Read papers and cases in advance, then take turns presenting and examining the evidence with a course mentor." },
+      { title: "Guest talks", body: "Guest speakers draw on the week’s topic to explain how they train models, evaluate safety or apply technical standards." },
+      { title: "In person in Beijing", body: "We plan to bring both tracks together for weekend talks and roundtables later in the course, with dates and venues to be confirmed." },
     ],
     finish: "What you’ll take away",
-    finishIntro: "In seminars and assignments, you’ll practise using evidence to explain your judgement on a specific AI safety question and decide what to investigate next.",
     finishItems: [
       { title: "Certificate of completion", body: "OCASC issues a certificate of completion to participants who meet the course requirements." },
-      { title: "Full scholarships", body: "After the course, the teaching team will select one participant from each track based on the quality of their assignments, their contributions to seminar discussions and their progress over the six weeks. Both recipients will receive a full tuition refund." },
+      { title: "Full scholarships", body: "After the course, the teaching team will select one participant from each track based on the quality of their assignments, their contributions to seminar discussions and their progress during the course. Both recipients will receive a full tuition refund." },
       { title: "Research and career paths", body: "Learn about MATS Scholars, Anthropic Fellows and other research programmes, and how to build research experience and prepare work samples. OCASC may make referrals when there’s a suitable opportunity and a good fit. Each organisation decides whom to admit or hire." },
     ],
-    curriculumCredit: "Parts of the syllabus draw on BlueDot Impact’s public course materials.",
+    faqTitle: "FAQ",
+    faq: [
+      {
+        question: "Who teaches the course?",
+        answer: "Course mentors lead most sessions in both tracks. They select papers and cases, prepare slides and help students check evaluation results and compare governance proposals. Some mentors have also been invited to give guest talks.",
+      },
+      {
+        question: "Who can attend guest talks?",
+        answer: "Only students who have been admitted and paid the course fee can attend. The course team will confirm the topics and times.",
+      },
+      {
+        question: "Who runs the course? What sources does it use?",
+        answer: "OCASC runs the course independently. Parts of the syllabus draw on BlueDot Impact’s public course materials.",
+      },
+    ],
     feedbackTitle: "From our first cohort",
     feedbackNote: "Anonymous excerpts from the end-of-course survey, translated from Chinese.",
     feedbackQuotes: [
@@ -226,11 +439,8 @@ export const winterCourse = {
       "I found several things really valuable: the pace of frontier AI development, how specific events can inform governance, and the overview of governance measures in China.",
     ],
     application: "How to apply",
-    applicationSteps: [
-      { title: "Submit an application", body: "Use Tencent Survey to tell us why you want to join and how much time you can commit." },
-      { title: "Rolling admissions", body: "We plan to start reviewing on 7 January. We consider your background, interests and availability." },
-      { title: "Admissions notification", body: "Admitted applicants will receive further details. See the application instructions and notices for session times and arrangements." },
-    ],
+    applicationSteps: ["Apply", "Rolling review", "Admission decision"],
+    reviewNote: "We plan to start reviewing applications on 7 January. Rolling admissions until places are filled.",
     navLabel: "On this page",
     home: "Home",
   },
@@ -241,7 +451,10 @@ export function winterCourseMetadata(language: Language): Metadata {
   const course = winterCourse[language];
   const path = en ? `/en${COURSE_PATH}` : COURSE_PATH;
   const title = en ? `${course.title} | OCASC` : `安澜奇点 · ${course.title} | OCASC`;
-  const image = en ? OG_IMAGE_EN : OG_IMAGE;
+  const image = {
+    url: `/course/winter-2027-${language}.png`, width: 1200, height: 630,
+    alt: [course.title, course.starts, ...course.track.map(({ name }) => name)].join(" · "),
+  };
   return {
     title,
     description: course.intro,

@@ -44,7 +44,8 @@ npm run dev          # http://localhost:3000
 npm run build && npm run start
 ```
 
-`scripts/` 下有两个小脚本（`npm run test:github` / `test:markdown`）用来单独验证 GitHub 拉取与 Markdown 解析。
+`npm run test:github` 和 `npm run test:markdown` 会先将活动解析器及依赖编译到 `build/events/`，再验证 GitHub 拉取和 Markdown 解析。
+每日工作流只验证 `ocasc/doc` 数据，未解析到活动时会失败。线上活动缓存由网站的 `/api/events` 在请求时更新。
 GitHub token 的申请与作用域见 [`docs/github-setup.md`](docs/github-setup.md)。
 
 ## 部署
