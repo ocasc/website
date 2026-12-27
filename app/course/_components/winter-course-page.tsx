@@ -1,7 +1,7 @@
 import { BrandMark } from "@/components/brand-mark";
 import { IcpNotice } from "@/components/icp-notice";
 import { JoinCta } from "@/components/join-cta";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { CourseLanguageSwitch, TrackNav } from "./course-navigation";
 import { type Language, translations } from "@/lib/i18n";
 import { localePath } from "@/lib/locale";
 import { CONTACT_EMAIL, OPERATOR_NAME } from "@/lib/site";
@@ -39,7 +39,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
             [...technical, ...governance].some((member) => member === key),
           );
           return (
-            <li className={styles.speaker} key={key} data-contributor={key}>
+            <li className={styles.speaker} key={key} data-contributor={key} data-repeat={week > firstWeek || undefined}>
               {portrait ? (
                 <Image unoptimized className={styles.avatar} data-avatar="portrait" src={`/course/portraits/${portrait}.webp`} width={56} height={56} alt={c.portraitLabel} />
               ) : (
@@ -73,7 +73,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
           <nav className={`${site.navLinks} ${styles.headerLinks}`} aria-label={en ? "Main navigation" : "站点导航"}>
             {siteLinks.map(([href, title]) => <a key={href} href={href}>{title}</a>)}
           </nav>
-          <div className={site.langSlot}><LanguageSwitcher /></div>
+          <div className={site.langSlot}><CourseLanguageSwitch english={en} /></div>
           <JoinCta src="course-nav" label={t.home.hero.joinCta} className={styles.navJoin} small />
         </div>
         <nav className={`${site.wrap} ${site.mobileNav}`} aria-label={en ? "Main navigation" : "站点导航"}>
@@ -84,9 +84,13 @@ export function WinterCoursePage({ language }: { language: Language }) {
       <main className={site.wrap} id="course-main">
         <div className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.season}>{c.season}</p>
+            <p className={styles.season}>
+              {en && `${c.startsLabel} `}<time dateTime={COURSE_START}>{c.starts}</time>{!en && c.startsLabel}
+              {en ? " · Taught in Chinese" : " · 中文研讨"}
+            </p>
             <h1 className={en ? styles.titleEn : styles.title}>{c.title}</h1>
             <p className={styles.lede}>{c.intro}</p>
+            <p className={styles.review}>{c.reviewNote}</p>
             <div className={styles.actions}>
               <a id="course-form" className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
               <a className={styles.jumpLink} href="#syllabus">{c.syllabusLink}</a>
@@ -96,10 +100,11 @@ export function WinterCoursePage({ language }: { language: Language }) {
           <aside className={styles.facts} aria-labelledby="course-glance">
             <h2 id="course-glance">{c.glance}</h2>
             <dl>
-              <div><dt>{c.startLabel}</dt><dd><time dateTime={COURSE_START}>{c.starts}</time></dd></div>
+              <div><dt>{en ? "Choose one" : "选择方向"}</dt><dd>{c.choice}</dd></div>
               <div><dt>{c.formatLabel}</dt><dd>{c.format}</dd></div>
-              <div><dt>{c.placesLabel}</dt><dd>{c.places}<small>{c.admissions}</small></dd></div>
+              <div><dt>{c.placesLabel}</dt><dd>{c.places}</dd></div>
             </dl>
+            <a className={styles.feeLink} href="#apply">{en ? "Tuition and scholarships" : "学费与全额奖学金"}</a>
           </aside>
         </div>
 
@@ -118,11 +123,11 @@ export function WinterCoursePage({ language }: { language: Language }) {
             <p>{c.studyIntro}</p>
           </div>
           {c.track.map((track) => <span className={styles.trackAnchor} id={track.id} key={track.id} />)}
-          <nav className={styles.columnHead} id="course-track-overview" aria-label={c.trackNavLabel} data-track-head="">
+          <TrackNav label={c.trackNavLabel}>
             {c.track.map((track) => (
               <a key={track.id} id={`${track.id}-title`} aria-describedby={`${track.id}-fit`} href={`#${track.id}`}>{track.name}</a>
             ))}
-          </nav>
+          </TrackNav>
           <div className={styles.trackSummaries}>
             {c.track.map((track) => (
               <p key={track.id} id={`${track.id}-fit`} data-fit={track.stream}>{track.summary}</p>
@@ -142,6 +147,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
                       <div className={styles.track} key={track.id} data-session={track.stream} role="group" aria-labelledby={`${track.id}-title`}>
                         <h4>{title}</h4>
                         <p className={styles.question}>{question}</p>
+                        {i === 6 && <p className={styles.example} data-example={track.stream}>{c.examples[track.stream]}</p>}
                         {renderPeople(slot[track.stream], i)}
                       </div>
                     );
@@ -200,6 +206,10 @@ export function WinterCoursePage({ language }: { language: Language }) {
         <section className={`${styles.section} ${styles.editorial}`} id="apply" aria-labelledby="apply-title">
           <h2 id="apply-title">{c.application}</h2>
           <div>
+            <div className={styles.commitment}>
+              <p>{c.commitment}</p>
+              <p><strong>{c.tuition}</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{c.feeContact}</a></p>
+            </div>
             <ol className={styles.steps} role="list">
               {c.applicationSteps.map((step, i) => (
                 <li key={step}>
@@ -210,7 +220,7 @@ export function WinterCoursePage({ language }: { language: Language }) {
             </ol>
             <div className={styles.closingAction}>
               <a className={`${site.btn} ${site.btnSolid} ${styles.primary}`} href={COURSE_FORM}>{c.apply}</a>
-              <p className={styles.closingNote}>{c.reviewNote}</p>
+              <p className={styles.closingNote}>{c.applyPlatform}</p>
             </div>
           </div>
         </section>

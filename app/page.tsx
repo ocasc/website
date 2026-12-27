@@ -208,18 +208,20 @@ export default function HomePage() {
               <p className={styles.state}>{home.events.empty}</p>
             ) : (
               visible.map((ev) => {
-                // 报名表优先（即将开始的活动），其次公众号原文，最后文档
-                const href =
-                  ev.signupLink || ev.articleLink || ev.documentLink || ev.videoLink;
                 const dayKey = ev.date.replace(/-/g, "/").replace(
                   /^(\d{4})\/(\d)\//,
                   "$1/0$2/",
                 );
                 const isFuture = todayKey !== null && dayKey > todayKey;
+                const workshop = ev.id === "seminar-05-verification-field-building-md";
+                const past = todayKey !== null && dayKey < todayKey;
+                const archive = workshop ? (language === "en" ? "/workshop/en" : "/workshop") : undefined;
+                const href = (!past && !workshop && ev.signupLink) || ev.articleLink || ev.videoLink || archive || ev.documentLink;
                 const evTitle =
                   language === "en" && ev.titleEn ? ev.titleEn : ev.title;
-                const evPlace =
-                  language === "en" && ev.locationEn ? ev.locationEn : ev.location;
+                const evPlace = workshop
+                  ? (language === "en" ? "Shenzhen · Past event" : "深圳 · 已结束")
+                  : (language === "en" && ev.locationEn ? ev.locationEn : ev.location);
                 return (
                   <a
                     key={ev.id}

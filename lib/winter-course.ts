@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Language } from "@/lib/i18n";
-import { OG_IMAGE, OG_IMAGE_EN, SITE_URL } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
 
 import { COURSE_PATH, COURSE_START, winterCourseBrief } from "@/lib/winter-course-brief";
 
@@ -25,7 +25,7 @@ export const portraits = {
   yuxin: "tsinghua-cel",
   scott: null,
   adrian: "ta-governance-04-cel",
-  long: null,
+  long: "ta-technical-03-cel",
   zeng: "fangcun-v3",
 } as const;
 
@@ -67,22 +67,28 @@ export const schedule = [
 
 export const winterCourse = {
   zh: {
-    season: "2026 冬季 · 中文研讨",
+    startsLabel: "开课",
+    tuition: "本课程收取学费。结课后，每个方向各评选一名全额奖学金获得者。",
+    feeContact: "邮件咨询学费与退费安排",
+    commitment: "请为七个周六的线上研讨留出时间。每周还需要提前阅读论文和案例，轮流讲解材料，并完成作业。",
+    examples: {
+      technical: "研究计划示例：用同一组任务测试同一个模型。一组评审者能看操作记录，另一组只能看结果。两组各漏掉了哪些错误？",
+      governance: "案例分析示例：一家企业承诺高风险操作须经人工批准。你会查哪些审批记录？怎样发现绕过审批的操作？",
+    },
     title: winterCourseBrief.zh.title,
     intro: "读论文、讨论案例、做作业。学员轮流讲解材料，和导师一起核对证据，判断模型风险，找出值得研究的问题。",
     apply: "填写报名表",
     applyPlatform: "腾讯问卷 · 约 10 分钟",
     syllabusLink: "查看七周课纲",
     glance: "课程安排",
-    startLabel: "开课日期",
     starts: winterCourseBrief.zh.starts,
-    admissions: winterCourseBrief.zh.admissions,
+    choice: "技术安全与前沿治理，任选一个方向",
     formatLabel: "课程形式",
-    format: "七个周六 · 线上研讨（北京时间）",
+    format: "七个周六 · 中文线上研讨（北京时间）",
     placesLabel: "计划名额",
     places: "每方向约 20 人，共约 40 人",
     study: "七周课纲",
-    studyIntro: "报名时请选择一个方向。以下为暂定课表，讲题和具体时间待确认。",
+    studyIntro: "以下为暂定课表，讲题和具体时间待确认。",
     trackNavLabel: "比较学习方向",
     track: [
       {
@@ -207,7 +213,7 @@ export const winterCourse = {
       },
       zeng: {
         name: "曾承",
-        titles: ["方寸跃迁 · AI safety solution", "往期课程学员"],
+        titles: ["在方寸跃迁做 AI 安全解决方案。", "往期课程学员"],
       },
     } satisfies Record<Contributor, Profile>,
     learningItems: [
@@ -245,27 +251,33 @@ export const winterCourse = {
     ],
     application: "申请流程",
     applicationSteps: ["填写申请", "滚动审核", "录取通知"],
-    reviewNote: "计划从 1 月 7 日起审核，录满即止。",
+    reviewNote: "计划从 1 月 7 日起审核申请，滚动录取，录满即止。",
     navLabel: "课程章节",
     home: "首页",
   },
   en: {
-    season: "Winter 2026 · Taught in Chinese",
+    startsLabel: "Starts",
+    tuition: "Tuition applies. After the course, one participant in each track receives a full scholarship.",
+    feeContact: "Ask about tuition and refunds by email",
+    commitment: "Set aside seven Saturdays for online seminars. Each week, read papers and cases in advance, take turns presenting and complete the assignments.",
+    examples: {
+      technical: "Sample research plan: Test one model on the same tasks. Which errors do reviewers miss with and without access to the model’s action logs?",
+      governance: "Sample case: A company requires human approval for high-risk actions. Which records would you check? How would you spot actions that bypassed approval?",
+    },
     title: winterCourseBrief.en.title,
     intro: "Read papers, discuss cases and do assignments. Take turns presenting readings, check evidence of model risks with a course mentor, and find a question to pursue.",
     apply: "Open application form",
     applyPlatform: "Tencent Survey · In Chinese · About 10 minutes",
     syllabusLink: "View the syllabus",
     glance: "Course at a glance",
-    startLabel: "First session",
     starts: winterCourseBrief.en.starts,
-    admissions: winterCourseBrief.en.admissions,
+    choice: "Technical AI Safety or Frontier AI Governance",
     formatLabel: "Course format",
-    format: "Online seminars on seven Saturdays (Beijing time)",
+    format: "Online in Chinese on seven Saturdays (Beijing time)",
     placesLabel: "Planned places",
     places: "About 20 per track, around 40 in total",
     study: "Seven-week syllabus",
-    studyIntro: "Choose one track when you apply. The schedule is provisional, with talk topics and times still to be confirmed.",
+    studyIntro: "The schedule is provisional. Talk topics and times are still to be confirmed.",
     trackNavLabel: "Compare tracks",
     track: [
       {
@@ -390,7 +402,7 @@ export const winterCourse = {
       },
       zeng: {
         name: "曾承",
-        titles: ["Fangcun AI · AI safety solution", "Past course participant"],
+        titles: ["Works on AI safety solutions at Fangcun AI.", "Past course participant"],
       },
     } satisfies Record<Contributor, Profile>,
     learningItems: [
@@ -428,7 +440,7 @@ export const winterCourse = {
     ],
     application: "How to apply",
     applicationSteps: ["Apply", "Rolling review", "Admission decision"],
-    reviewNote: "We plan to review applications from 7 January until places are filled.",
+    reviewNote: "We plan to start reviewing applications on 7 January. Rolling admissions until places are filled.",
     navLabel: "On this page",
     home: "Home",
   },
@@ -439,7 +451,10 @@ export function winterCourseMetadata(language: Language): Metadata {
   const course = winterCourse[language];
   const path = en ? `/en${COURSE_PATH}` : COURSE_PATH;
   const title = en ? `${course.title} | OCASC` : `安澜奇点 · ${course.title} | OCASC`;
-  const image = en ? OG_IMAGE_EN : OG_IMAGE;
+  const image = {
+    url: `/course/winter-2027-${language}.png`, width: 1200, height: 630,
+    alt: [course.title, course.starts, ...course.track.map(({ name }) => name)].join(" · "),
+  };
   return {
     title,
     description: course.intro,

@@ -4,7 +4,7 @@
 .course .navJoin:hover { background: transparent; border-color: transparent; color: var(--home-crimson); }
 .hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(315px, 1fr); gap: clamp(32px, 6vw, 76px); align-items: start; padding-block: clamp(44px, 7vw, 91px) 48px; }
 .heroCopy { min-width: 0; }
-.season { color: var(--home-crimson); font-size: 13px; font-weight: 760; letter-spacing: .06em; margin: 0 0 15px; }
+.season { color: var(--home-crimson); font-size: 16px; font-weight: 760; letter-spacing: .015em; margin: 0 0 15px; }
 .title, .titleEn { font: 800 clamp(40px, 5.8vw, 77px)/1.07 var(--font-manrope), sans-serif; letter-spacing: -.055em; margin: 0; }
 .titleEn { font-size: clamp(40px, 5.5vw, 70px); text-wrap: balance; }
 .lede { max-width: 38em; font-size: clamp(16px, 1.65vw, 19px); line-height: 1.72; color: var(--course-muted); margin: 22px 0 0; }
@@ -69,7 +69,8 @@
 .columnHead, .trackSummaries, .tracks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: calc(clamp(26px, 4vw, 56px) + var(--track-spread));
+  --track-gap: calc(clamp(26px, 4vw, 56px) + var(--track-spread));
+  column-gap: var(--track-gap);
 }
 .columnHead {
   position: sticky;
@@ -100,13 +101,13 @@
 }
 .chapter:last-child { padding-bottom: 0; }
 .byline { display: grid; gap: 5px; margin: 0; font-size: 18px; line-height: 1.45; font-weight: 760; font-variant-numeric: tabular-nums; }
-.byline time { color: var(--course-muted); font-size: 14px; font-weight: 500; text-wrap: pretty; }
-.breakNote { grid-column: 2; margin: 24px 0 0; padding-top: 18px; border-top: 1px dashed var(--course-divider); color: var(--course-muted); font-size: 14px; line-height: 1.65; text-wrap: pretty; }
+.byline time { color: var(--course-muted); font-size: 15px; font-weight: 500; text-wrap: pretty; }
+.breakNote { grid-column: 2; margin: 24px 0 0; padding: 13px 16px; background: #ebe6e3; color: var(--home-ink); font-size: 15px; line-height: 1.65; text-wrap: pretty; }
 .creditLine { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px clamp(6px, 2vw, 10px); }
 .creditLine span { color: var(--home-crimson); font-size: clamp(12px, 3.5vw, 13px); font-weight: 690; line-height: 1.45; white-space: nowrap; }
 .track { min-width: 0; }
 .track h4 { margin: 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 740; line-height: 1.4; text-wrap: pretty; }
-.question { margin: 5px 0 0; font-size: 16px; font-weight: 500; line-height: 1.55; text-wrap: pretty; }
+.question { margin: 6px 0 0; font-size: 17px; font-weight: 610; line-height: 1.55; text-wrap: pretty; }
 .track .speakerList { align-content: start; }
 .speakerList { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 15px; }
 .speaker { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 13px; align-items: start; min-width: 0; overflow-wrap: anywhere; }
@@ -150,17 +151,17 @@
   .columnHead { padding-left: 0; column-gap: 0; }
   .columnHead a { padding: 10px 4px; justify-content: center; font-size: 16px; text-align: center; text-wrap: balance; }
   .columnHead a:last-child,
-  .trackAnchor[id="track-governance"]:target ~ .columnHead a:first-child { color: var(--course-muted); border-color: var(--course-divider); font-weight: 550; }
-  .trackAnchor[id="track-governance"]:target ~ .columnHead a:last-child { color: var(--home-crimson); border-color: currentColor; font-weight: 760; }
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .columnHead a:first-child { color: var(--course-muted); border-color: var(--course-divider); font-weight: 550; }
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .columnHead a:last-child { color: var(--home-crimson); border-color: currentColor; font-weight: 760; }
   .chapter { display: block; padding-block: 20px; scroll-margin-top: calc(var(--header-offset) + 68px); }
   .byline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; margin-bottom: 8px; color: var(--course-muted); font-size: 15px; }
   .tracks { display: block; }
   .trackSummaries [data-fit="governance"],
-  .trackAnchor[id="track-governance"]:target ~ .trackSummaries [data-fit="technical"],
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .trackSummaries [data-fit="technical"],
   .weekList [data-session="governance"],
-  .trackAnchor[id="track-governance"]:target ~ .weekList [data-session="technical"] { display: none; }
-  .trackAnchor[id="track-governance"]:target ~ .trackSummaries [data-fit="governance"],
-  .trackAnchor[id="track-governance"]:target ~ .weekList [data-session="governance"] { display: block; }
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .weekList [data-session="technical"] { display: none; }
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .trackSummaries [data-fit="governance"],
+  :is(.syllabus[data-selected="governance"], .syllabus:not([data-selected]):has(.trackAnchor[id="track-governance"]:target)) .weekList [data-session="governance"] { display: block; }
   .editorial { grid-template-columns: 1fr; gap: 13px; }
   .editorial h2 { max-width: none; }
   .rows .row { grid-template-columns: 1fr; gap: 5px; }
@@ -186,4 +187,26 @@
   .course .headerNav { gap: 8px; }
   .course .compactWordmark { font-size: 12px; }
   .facts dl { column-gap: 10px; }
+}
+.review { margin: 16px 0 0; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.feeLink, .commitment a { text-decoration: underline; text-underline-offset: .2em; }
+.feeLink { display: inline-block; margin-top: 12px; font-size: 14px; }
+.commitment { display: grid; gap: 10px; margin-bottom: 22px; max-width: 43em; }
+.commitment p, .example { margin: 0; font-size: 15px; line-height: 1.7; text-wrap: pretty; }
+.example { margin-top: 14px; color: var(--course-muted); }
+.speaker[data-repeat] { grid-template-columns: 38px minmax(0, 1fr); gap: 11px; }
+.speaker[data-repeat] strong { font-size: 15px; }
+
+/* Shared Week 1 lead across the two desktop columns. Each phone track
+   retains its own accessible lead and full biography. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 769px) {
+    .chapter[data-week="1"] .track { grid-row: span 4; }
+    .chapter[data-week="1"] .speakerList { display: grid; grid-row: 3 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 0; }
+    .chapter[data-week="1"] .speaker:last-child { grid-row: 2; margin-top: 16px; }
+    .chapter[data-week="1"] [data-session="technical"] [data-contributor="sarah"] {
+      width: calc(200% + var(--track-gap)); grid-row: 1; padding-bottom: 16px; border-bottom: 1px solid var(--course-divider);
+    }
+    .chapter[data-week="1"] [data-session="governance"] [data-contributor="sarah"] { display: none; }
+  }
 }
